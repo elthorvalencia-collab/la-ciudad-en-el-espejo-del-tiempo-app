@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila y firma el APK v1.5 sin Gradle: aapt2 + javac + d8 + zipalign + apksigner.
+# Compila y firma el APK v1.6 sin Gradle: aapt2 + javac + d8 + zipalign + apksigner.
 # © 2026 Héctor Valencia. La llave vive en keys/ (fuera del repo); nunca se imprime la contraseña.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -16,7 +16,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 mkdir -p "$WORK/assets" "$WORK/classes" "$WORK/dex" "$WORK/compiled"
 # Sitio PWA como assets (sin código Android, scripts, llaves ni material de difusión)
-for item in index.html descarga.html privacidad.html terminos.html eliminacion-datos.html \
+for item in index.html hv-intro.js descarga.html privacidad.html terminos.html eliminacion-datos.html \
             manifest.webmanifest sw.js LICENSE AUTORIA.md README.md \
             kit-para-compartir.md icon-192.png icon-512.png arte; do
   cp -r "$ROOT/$item" "$WORK/assets/"

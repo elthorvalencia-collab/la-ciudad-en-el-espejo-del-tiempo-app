@@ -1,9 +1,9 @@
 {
   "name": "La Ciudad en el Espejo del Tiempo",
   "short_name": "Espejo del Tiempo",
-  "description": "20 zonas de Tampico, Ciudad Madero y Altamira de 1950 a 2100 con recreaciones fotorrealistas originales. Invento original de Héctor Valencia. v1.5 con pantallas fáciles, satélite real legal y voz de lectura en español.",
+  "description": "20 zonas de Tampico, Ciudad Madero y Altamira de 1950 a 2100 con recreaciones fotorrealistas originales. Invento original de Héctor Valencia. v1.6 con intro oficial Héctor Valencia, pantallas fáciles, satélite real legal y voz de lectura en español.",
   "lang": "es-MX",
-  "version": "1.5",
+  "version": "1.6",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

@@ -1,4 +1,6 @@
-# La Ciudad en el Espejo del Tiempo · v1.5 «pantallas fáciles + satélite real legal»
+# La Ciudad en el Espejo del Tiempo · v1.6 «intro oficial Héctor Valencia»
+
+La v1.6 abre con el intro oficial de Héctor Valencia v22.3 (`hv-intro.js`): un solo ovni, música «Brisa del Golfo», sin saludo, final suave, orientación automática, sonido al primer toque y botón Saltar. © 2026 Héctor Valencia.
 
 Invento original de **Héctor Valencia** · © 2026 Héctor Valencia · Todos los derechos reservados.
 
@@ -85,10 +87,10 @@ aproximadas; terceros solo públicos/con permiso y crédito (INEGI, Sentinel-2 E
 ## Publicación
 
 - App web / iPhone: https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/
-- APK Android v1.5: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.5/la-ciudad-en-el-espejo-del-tiempo.apk
+- APK Android v1.6: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.6/la-ciudad-en-el-espejo-del-tiempo.apk
   (versionCode 5, firmado con la misma llave fija de esta app, guardada fuera
   del repo; trae las 20 zonas adentro y funciona sin internet).
 - Repo: `elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app`
-  (GitHub Pages desde `main` vía Actions, release `v1.5`).
+  (GitHub Pages desde `main` vía Actions, release `v1.6`).
 - Google: registrado a nombre de Héctor Valencia y encendido.
   Facebook: sigue «en registro».

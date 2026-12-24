@@ -1,6 +1,6 @@
-/* La Ciudad en el Espejo del Tiempo · service worker v1.5 · © 2026 Héctor Valencia */
-const CACHE = "espejo-del-tiempo-v1.5";
-const ASSETS = ["./", "index.html", "descarga.html", "privacidad.html", "terminos.html",
+/* La Ciudad en el Espejo del Tiempo · service worker v1.6 · © 2026 Héctor Valencia */
+const CACHE = "espejo-del-tiempo-v1.6";
+const ASSETS = ["./", "index.html", "hv-intro.js", "descarga.html", "privacidad.html", "terminos.html",
   "eliminacion-datos.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "arte/portada.webp", "arte/mini/portada.webp"];
 self.addEventListener("install", e => {

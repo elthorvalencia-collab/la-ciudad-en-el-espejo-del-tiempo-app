@@ -1,7 +1,7 @@
 # Autoría — La Ciudad en el Espejo del Tiempo
 
-- **Obra:** «La Ciudad en el Espejo del Tiempo» (app v1.5, archivo `index.html`;
-  v1.0 creada el 2026-12-24, v1.1, v1.2 «sin límite» y v1.3 «fotorrealista», v1.3.1 «voz de lectura» y v1.5 «pantallas fáciles + satélite real legal» construidas sobre el mismo proyecto)
+- **Obra:** «La Ciudad en el Espejo del Tiempo» (app v1.6, archivo `index.html` + intro oficial `hv-intro.js` v22.3;
+  v1.0 creada el 2026-12-24, v1.1, v1.2 «sin límite» y v1.3 «fotorrealista», v1.3.1 «voz de lectura» v1.5 «pantallas fáciles + satélite real legal» y v1.6 «intro oficial» construidas sobre el mismo proyecto)
 - **Autor y titular:** Héctor Valencia
 - **Aviso:** © 2026 Héctor Valencia. Todos los derechos reservados.
 - **Fecha de creación registrada:** 2026-12-24

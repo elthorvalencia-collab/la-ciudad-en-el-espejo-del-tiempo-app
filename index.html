@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073b4c">
 <meta name="description" content="La Ciudad en el Espejo del Tiempo: mira 20 zonas de Tampico, Ciudad Madero y Altamira de 1950 a 2100 con recreaciones fotorrealistas originales. Invento original de Héctor Valencia.">
-<title>La Ciudad en el Espejo del Tiempo · v1.5</title>
+<title>La Ciudad en el Espejo del Tiempo · v1.6</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -266,7 +266,7 @@ body.abuelo15 .desc{font-size:22px}
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">¿Quién va a viajar en el tiempo hoy? Elige tu perfil o crea uno nuevo.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas · v1.5 pantallas fáciles</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas · v1.6 · intro oficial Héctor Valencia</div>
 </header>
 <section>
 <h2>👋 Tus perfiles en este celular</h2>
@@ -315,7 +315,7 @@ body.abuelo15 .desc{font-size:22px}
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">Párate en una esquina de Tampico, Madero o Altamira y mueve la palanca: mira tu calle antes, hoy… y cómo <b>podría</b> verse mañana.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.5</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.6</div>
 <div id="profileBar"></div>
 </header>
 <p class="catHint">👇 Toca un botón de <b>abajo</b> para cambiar de pantalla. Ya no tienes que bajar y bajar para encontrar las cosas.</p>
@@ -684,7 +684,7 @@ body.abuelo15 .desc{font-size:22px}
 <section id="dueno15"></section>
 <section id="planes">
 <h2>💛 Precios justos y accesibles</h2>
-<p>En esta v1.5 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
+<p>En esta v1.6 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
 <div class="plans">
 <div class="plan"><h3>Gratis</h3><div class="price">$0</div><p>Explorar las 20 zonas y la palanca continua del tiempo</p></div>
 <div class="plan hot"><h3>Vecino</h3><div class="price" id="priceVecino">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
@@ -699,9 +699,9 @@ body.abuelo15 .desc{font-size:22px}
 <h2>📜 Créditos y honestidad</h2>
 <p>Cada zona se muestra con su <b>recreación fotorrealista original basada en la zona</b>, hecha para esta app: no son fotos históricas ni fotos reales del lugar. Donde una zona solo tiene imagen de hoy, la época se <b>simula con luz y capas</b> sobre la misma recreación, y así se etiqueta en pantalla. El satélite del tiempo combina el río Pánuco en recreación fotorrealista con capas ilustradas del crecimiento. Cualquier dato no confirmado va como «por confirmar». El futuro es escenario «podría».</p>
 <p>🛰️ <b>Satélite real (v1.5)</b>, solo de fuentes públicas con licencia clara: ortofoto nítida, <b>Fuente: INEGI, Ortofotos 1:10 000 (Mapa Digital de México)</b>, términos de libre uso del INEGI (fecha de vuelo por confirmar); base rápida <b>Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</b>, licencia CC BY 4.0 (es 2016–2017, no hoy); respaldo <b>Imagery: NASA EOSDIS GIBS · Landsat WELD courtesy of the U.S. Geological Survey</b>, dominio público. Calles: © <b>OpenStreetMap</b> contributors. Google Maps solo se abre como enlace externo; no copiamos sus imágenes ni las de Esri sin llave. Ubicaciones aproximadas (por confirmar).</p>
-<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.5</p>
+<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.6</p>
 </section>
-<footer>La Ciudad en el Espejo del Tiempo · v1.5<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
+<footer>La Ciudad en el Espejo del Tiempo · v1.6<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
 <p class="footLinks"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="eliminacion-datos.html">Eliminación de datos</a> · <a href="descarga.html">Descargar la app</a></p></footer>
 </div>
 
@@ -1879,10 +1879,10 @@ function qrMatrix(text){
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
    if(!sessionStorage.getItem("espejo_v12_aviso")){sessionStorage.setItem("espejo_v12_aviso","1");
-    toast("✨ ¡Nueva versión v1.5 lista! Cierra y abre la app para verla completita")}});
+    toast("✨ ¡Nueva versión v1.6 lista! Cierra y abre la app para verla completita")}});
  }
  const seen=localStorage.getItem("espejo_version_seen");
- if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.5! Ahora todo va por pantallas fáciles 👇"),900);
+ if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.6! Ahora abre con el intro oficial de Héctor Valencia 🎬"),900);
  localStorage.setItem("espejo_version_seen","1.2");
 })();
 </script>
@@ -2411,9 +2411,9 @@ window.__v13={places:Object.keys(PLACES),artAt:artAt,paintArt:paintArt,meta:ZONE
 (function(){
  if(localStorage.getItem("espejo_v14_seen")!=="1"){
   localStorage.setItem("espejo_v14_seen","1");localStorage.setItem("espejo_v131_seen","1");
-  setTimeout(()=>toast("✨ ¡v1.5 lista! Panel de dueño 👑 en Cuenta y letra gigante en Espejo 👇"),1000);
+  setTimeout(()=>toast("✨ ¡v1.6 lista! Intro oficial al abrir y panel de dueño 👑 en Cuenta y letra gigante en Espejo 👇"),1000);
  }
- localStorage.setItem("espejo_version_seen","1.5");
+ localStorage.setItem("espejo_version_seen","1.6");
 })();
 
 </script>
@@ -3483,5 +3483,7 @@ window.__v15={cfg:function(){return CFG},sesion:function(){return{activa:sesion.
 })();
 </script>
 
+<!-- Intro oficial Héctor Valencia v22.3 · © 2026 Héctor Valencia: un solo ovni, «Brisa del Golfo», sin saludo, final suave, orientación auto, sonido al primer toque, botón Saltar, no bloquea la app -->
+<script src="hv-intro.js" data-auto="on" data-sound="on" data-greeting="off" data-orientation="auto"></script>
 </body>
 </html>
