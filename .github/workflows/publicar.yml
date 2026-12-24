@@ -1,4 +1,4 @@
-name: Publicar La Ciudad en el Espejo del Tiempo v1.1
+name: Publicar La Ciudad en el Espejo del Tiempo v1.2
 
 on:
   push:
@@ -49,15 +49,15 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Publicar APK Android v1.1
+      - name: Publicar APK Android v1.2
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1
-          name: La Ciudad en el Espejo del Tiempo v1.1
+          tag_name: v1.2
+          name: La Ciudad en el Espejo del Tiempo v1.2
           body: |
-            Descarga para Android de La Ciudad en el Espejo del Tiempo v1.1.
+            Descarga para Android de La Ciudad en el Espejo del Tiempo v1.2.
             App original © 2026 Héctor Valencia. Todos los derechos reservados.
-            Mira Tampico, Madero y Altamira en 1950, 1980, hoy, 2050 y 2100.
+            Mira Tampico, Madero y Altamira en 1950, 1980, hoy, 2050 y 2100. v1.2 «sin límite»: arte realista, espejo con cámara, satélite del tiempo (recreación), biblioteca de abuelos, respaldo cifrado con PIN, ranking por barrios, cartel QR por negocio y modo escuela.
             Pasado = recreación ilustrada original; futuro = escenario «podría».
             Prueba gratis. Planes accesibles: Gratis / Vecino $29 / Familia $49 / Negocio $149 al mes.
             SHA-256 del APK: ver archivo apk-sha256.txt adjunto.
