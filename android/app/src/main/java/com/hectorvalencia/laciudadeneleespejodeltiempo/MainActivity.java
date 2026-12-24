@@ -29,7 +29,7 @@ import java.io.FileOutputStream;
 import java.io.OutputStream;
 
 /**
- * La Ciudad en el Espejo del Tiempo v1.1 — © 2026 Héctor Valencia.
+ * La Ciudad en el Espejo del Tiempo v1.2 — © 2026 Héctor Valencia.
  * WebView con foto (selector de archivos), micrófono (voces de los abuelos),
  * ubicación opcional (mapa de hoy) y descarga de la imagen Antes/Después.
  * Todo el contenido vive en assets; nada se sube a ningún servidor.
@@ -68,10 +68,12 @@ public class MainActivity extends Activity {
                 fileCallback = callback;
                 Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
-                intent.setType("image/*");
+                intent.setType("*/*");
+                intent.putExtra(Intent.EXTRA_MIME_TYPES,
+                        new String[]{"image/*", "application/json", "text/plain"});
                 try {
                     startActivityForResult(
-                            Intent.createChooser(intent, "Elige una foto"), REQ_FILE);
+                            Intent.createChooser(intent, "Elige una foto o tu respaldo"), REQ_FILE);
                 } catch (Exception e) {
                     fileCallback = null;
                     return false;
@@ -81,15 +83,20 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPermissionRequest(final PermissionRequest request) {
-                // Micrófono para grabar las voces de los abuelos (getUserMedia).
+                // Micrófono (voces) y cámara (espejo con cámara) vía getUserMedia.
                 runOnUiThread(() -> {
-                    if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
-                            == PackageManager.PERMISSION_GRANTED) {
+                    boolean wantsCamera = false;
+                    for (String r : request.getResources()) {
+                        if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) wantsCamera = true;
+                    }
+                    String needed = wantsCamera
+                            ? Manifest.permission.CAMERA
+                            : Manifest.permission.RECORD_AUDIO;
+                    if (checkSelfPermission(needed) == PackageManager.PERMISSION_GRANTED) {
                         request.grant(request.getResources());
                     } else {
                         pendingPermission = request;
-                        requestPermissions(
-                                new String[]{Manifest.permission.RECORD_AUDIO}, REQ_AUDIO);
+                        requestPermissions(new String[]{needed}, REQ_AUDIO);
                     }
                 });
             }
@@ -226,7 +233,7 @@ public class MainActivity extends Activity {
             } else {
                 pendingPermission.deny();
                 Toast.makeText(this,
-                        "Sin permiso de micrófono no se puede grabar la voz.",
+                        "Sin ese permiso no se puede usar la cámara o el micrófono.",
                         Toast.LENGTH_LONG).show();
             }
             pendingPermission = null;

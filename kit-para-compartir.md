@@ -1,8 +1,8 @@
-# Kit para compartir — La Ciudad en el Espejo del Tiempo v1.1
+# Kit para compartir — La Ciudad en el Espejo del Tiempo v1.2
 
-© 2026 Héctor Valencia. v1.1 publicada y lista para compartir.
+© 2026 Héctor Valencia. v1.2 publicada y lista para compartir.
 App: https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/
-Android: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.1/la-ciudad-en-el-espejo-del-tiempo.apk
+Android: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.2/la-ciudad-en-el-espejo-del-tiempo.apk
 
 ## WhatsApp (familia)
 
@@ -35,7 +35,7 @@ El pasado es recreación ilustrada con cariño y el futuro es escenario
 para la zona.
 
 👉 https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/
-🤖 Android: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.1/la-ciudad-en-el-espejo-del-tiempo.apk
+🤖 Android: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.2/la-ciudad-en-el-espejo-del-tiempo.apk
 
 #Tampico #CiudadMadero #Altamira #Tamaulipas #EspejoDelTiempo
 
@@ -45,3 +45,10 @@ para la zona.
 en el Espejo del Tiempo» cada negocio va por separado: cómo era su calle,
 cómo es hoy y cómo sueña mañana. Mensualidad accesible propuesta: $149/mes,
 sin descuentos inventados. Mírala aquí: https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/
+
+## Negocios locales (cartel QR v1.2)
+
+🏪 En la app, sección Negocios: escribe el nombre de tu negocio y genera tu
+cartel QR ($149/mes, cada negocio por separado). El QR abre tu espejo
+personalizado para que tus clientes miren tu calle en 1950, hoy y mañana
+«podría». Sin descuentos inventados: el beneficio lo confirmas tú.
