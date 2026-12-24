@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073b4c">
 <meta name="description" content="La Ciudad en el Espejo del Tiempo: mira 20 zonas de Tampico, Ciudad Madero y Altamira de 1950 a 2100 con recreaciones fotorrealistas originales. Invento original de Héctor Valencia.">
-<title>La Ciudad en el Espejo del Tiempo · v1.3.1</title>
+<title>La Ciudad en el Espejo del Tiempo · v1.4</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -202,6 +202,50 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 #voiceFallback{margin-top:12px;background:#fff8e7;border:2px solid var(--gold);border-radius:14px;padding:12px}
 #voiceFallback p,#voiceFallback li{line-height:1.55}
 #voiceBigText{font-size:22px;line-height:1.55;font-weight:700;background:#fff;border-radius:12px;padding:14px;margin-top:10px;overflow-wrap:anywhere}
+
+/* ===== v1.4 · navegación por categorías/pantallas · © 2026 Héctor Valencia =====
+   Barra fija abajo con botones grandes (icono + texto): en celular van en
+   dos filas para que se lean sin lupa y sin desplazar de lado; en pantallas
+   anchas van en una sola fila. Solo se ve una pantalla a la vez. */
+.wrap{padding-bottom:calc(186px + env(safe-area-inset-bottom))}
+.catScreen{display:none}
+.catScreen.on{display:block;animation:catIn .25s ease}
+@keyframes catIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.catScreen.on{animation:none}}
+.catHint{background:var(--navy);color:#fff;border:2px solid var(--gold);
+ border-radius:18px;padding:13px 16px;font-size:16px;line-height:1.5;text-align:center;margin:14px 0 0}
+.catHead{color:#fff;text-align:center;padding:24px 6px 4px}
+.catTitle{font-size:34px;font-weight:900;line-height:1.15}
+.catSub{opacity:.94;font-size:17px;line-height:1.45;margin:8px auto 0;max-width:520px}
+.catBack{display:inline-block;background:var(--gold);color:#4a3200;border:0;border-radius:999px;
+ padding:14px 26px;font-size:18px;font-weight:900;min-height:56px;cursor:pointer;
+ font-family:inherit;margin-top:14px;box-shadow:0 6px 18px rgba(7,59,76,.35)}
+.catBack:active{transform:scale(.97)}
+button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-radius:999px;
+ padding:14px;font-size:17px;font-weight:900;min-height:54px;cursor:pointer;font-family:inherit}
+.catNav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;gap:6px;
+ padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+ background:#073b4c;border-top:3px solid var(--gold);
+ box-shadow:0 -6px 24px rgba(7,59,76,.35)}
+.catBtn{flex:1 1 17%;min-width:0;min-height:60px;border:2px solid rgba(255,255,255,.28);
+ background:rgba(255,255,255,.10);color:#fff;border-radius:16px;cursor:pointer;
+ font-family:inherit;font-weight:800;font-size:13.5px;line-height:1.15;padding:6px 2px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.catBtn .catIco{font-size:25px;line-height:1}
+.catBtn.on{background:var(--gold);color:#4a3200;border-color:#fff;
+ box-shadow:0 0 0 2px rgba(255,183,3,.5)}
+.catBtn:active{transform:scale(.97)}
+.catBtn:focus-visible,.catBack:focus-visible,button.topBtn:focus-visible{
+ outline:3px solid #fff;outline-offset:2px}
+.toast{bottom:calc(156px + env(safe-area-inset-bottom));z-index:70;
+ transform:translateX(-50%) translateY(calc(100% + 176px))}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(min-width:760px){
+ .wrap{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+ .catBtn{flex:1 1 9%;min-height:64px;font-size:14px}
+ .catBtn .catIco{font-size:27px}
+ .toast{bottom:calc(96px + env(safe-area-inset-bottom))}}
+@media print{.catNav,.catHead,.catHint{display:none}}
 </style>
 </head>
 <body>
@@ -212,7 +256,7 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">¿Quién va a viajar en el tiempo hoy? Elige tu perfil o crea uno nuevo.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas · v1.3.1 voz arreglada</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas · v1.4 pantallas fáciles</div>
 </header>
 <section>
 <h2>👋 Tus perfiles en este celular</h2>
@@ -236,7 +280,7 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <div id="waField" style="display:none">
 <label for="newWa">Tu número de WhatsApp (solo vive en este celular)</label>
 <input type="tel" id="newWa" inputmode="tel" placeholder="Ejemplo: 833 000 0000" autocomplete="off" style="width:100%;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fffdf6">
-<p class="small">Solo se mostrarán los últimos 4 números. No se manda ningún mensaje ni se verifica nada en esta v1.3.1.</p>
+<p class="small">Solo se mostrarán los últimos 4 números. No se manda ningún mensaje ni se verifica nada en esta v1.4.</p>
 </div>
 <label>Elige tu avatar</label>
 <div class="emojiBtns" id="emojiBtns"></div>
@@ -255,17 +299,16 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 </div>
 
 <div class="wrap" id="inicio">
+<!-- ===== Pantalla 🪞 Espejo (v1.4) ===== -->
+<div class="catScreen on" data-cat="espejo" role="tabpanel" aria-label="Espejo">
 <header>
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">Párate en una esquina de Tampico, Madero o Altamira y mueve la palanca: mira tu calle antes, hoy… y cómo <b>podría</b> verse mañana.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.3.1</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.4</div>
 <div id="profileBar"></div>
 </header>
-<nav>
-<a href="#espejo">🪞 Espejo</a><a href="#mapa">🗺️ Mapa de hoy</a><a href="#antesdespues">📸 Antes/Después</a><a href="#abuelo">👴 Abuelo</a><a href="#voces">🎙️ Voces</a><a href="#album">🔐 Álbum</a><a href="#capsula">💌 Cápsula</a><a href="#futuro">🌱 Futuro</a><a href="#camara">📷 Cámara</a><a href="#satelite">🛰️ Satélite</a><a href="#biblioteca">📚 Biblioteca</a><a href="#respaldo">🛟 Respaldo</a><a href="#escuela">🎒 Escuela</a><a href="#reto">🏅 Reto</a><a href="#negocios">🏪 Negocios</a><a href="#planes">💛 Planes</a>
-</nav>
-
+<p class="catHint">👇 Toca un botón de <b>abajo</b> para cambiar de pantalla. Ya no tienes que bajar y bajar para encontrar las cosas.</p>
 <section id="espejo">
 <h2>🪞 La palanca mágica del tiempo</h2>
 <p>Elige una de las <b>20 zonas</b> de Tampico, Ciudad Madero y Altamira y arrastra la palanca despacito, año por año: la imagen cambia <b>poco a poco, sin cortes</b>, con su luz, su agua, sus pájaros y su sonido de época.</p>
@@ -315,29 +358,6 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <h3>⭐ Mis lugares favoritos</h3>
 <div id="favList"><p class="small">Todavía no marcas favoritos en este perfil.</p></div>
 </section>
-
-<section id="mapa">
-<h2>🗺️ Mapa de hoy</h2>
-<p>Las <b>20 zonas</b> en el mapa real de hoy. Toca un marcador para abrir su espejo del tiempo. Las ubicaciones son <b>aproximadas (por confirmar)</b>.</p>
-<div id="mapBox">
-<div id="mapTiles"></div>
-<div id="mapMarkers"></div>
-<div id="gpsDot" title="Tu ubicación"></div>
-<div id="mapFallback">🗺️ El mapa con internet no cargó ahorita. No pasa nada: usa la lista de lugares de abajo, todo lo demás funciona sin internet.</div>
-<div id="mapCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
-</div>
-<div class="mapBtns">
-<button class="btn ghost smallBtn" id="mapZoomIn">➕ Acercar</button>
-<button class="btn ghost smallBtn" id="mapZoomOut">➖ Alejar</button>
-<button class="btn smallBtn" id="gpsBtn">📍 Mi ubicación</button>
-<button class="btn gold smallBtn" id="gmapsBtn">🧭 Abrir en Google Maps</button>
-</div>
-<p class="honest">🌐 El mapa necesita internet para cargar sus cuadritos (tiles de OpenStreetMap, con su crédito). <b>Todo lo demás de la app funciona sin internet.</b> Tu ubicación GPS solo se usa si tocas «Mi ubicación» y aceptas el permiso; no se guarda ni se manda a ningún lado.</p>
-<h3>📍 Lugares (ubicación aproximada)</h3>
-<div id="mapList"></div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
-</section>
-
 <section id="antesdespues">
 <h2>📸 Antes / Después para compartir</h2>
 <p>Elige dos épocas del lugar que estás viendo y crea tu imagen lista para WhatsApp o Facebook.</p>
@@ -356,9 +376,102 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <button class="btn ghost" id="fbBtn">📘 Facebook</button>
 </div>
 <p class="small">Tip: primero descarga la imagen y luego pégala en tu chat. La imagen lleva el nombre del lugar y las dos épocas.</p>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
+<section id="futuro">
+<h2>🌱 Futuro Honesto</h2>
+<p id="futureText"></p>
+<h3>💡 Soluciones que sí ayudan</h3>
+<p id="futureSolutions"></p>
+<p class="honest">El futuro de esta app es un <b>escenario «podría»</b> con ideas de ciencia pública, nunca una certeza y nunca para dar miedo. Lo que hagamos hoy —árboles, sombra, cuidar el agua y el manglar— cambia la historia.</p>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
+</section>
+</div>
 
+<!-- ===== Pantalla 🗺️ Zonas (v1.4) ===== -->
+<div class="catScreen" data-cat="zonas" role="tabpanel" aria-label="Zonas">
+<div class="catHead"><div class="catTitle">🗺️ Zonas</div><p class="catSub">El mapa de hoy y el satélite del tiempo, en una sola pantalla.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
+<section id="mapa">
+<h2>🛰️ Mapa y satélite real</h2>
+<p>Las <b>20 zonas</b> sobre <b>satélite real</b>: Sentinel-2 2016–2017 al instante y, al acercar, la <b>ortofoto nítida del INEGI</b> encima (detalle de calle). Toca un marcador para abrir su espejo del tiempo. Las ubicaciones son <b>aproximadas (por confirmar)</b>.</p>
+<div id="mapBox">
+<div id="mapTiles"></div>
+<div id="mapMarkers"></div>
+<div id="gpsDot" title="Tu ubicación"></div>
+<div id="mapFallback">🛰️ Sin internet ahorita: el satélite real necesita conexión. No pasa nada: usa la lista de lugares de abajo; el arte de época y todo lo demás funciona sin internet.</div>
+<div id="mapCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+</div>
+<div class="mapBtns">
+<button class="btn ghost smallBtn" id="mapZoomIn">➕ Acercar</button>
+<button class="btn ghost smallBtn" id="mapZoomOut">➖ Alejar</button>
+<button class="btn smallBtn" id="gpsBtn">📍 Mi ubicación</button>
+<button class="btn gold smallBtn" id="gmapsBtn">🧭 Abrir en Google Maps</button>
+</div>
+<div class="row" id="satModoBtns" style="margin-top:0">
+<button type="button" class="btn smallBtn on" data-satmodo="eox" aria-pressed="true">🛰️ Satélite real</button>
+<button type="button" class="btn ghost smallBtn" data-satmodo="osm" aria-pressed="false">🗺️ Calles</button>
+<p class="small" id="satEstado" aria-live="polite" style="flex:1 1 100%;margin:2px 0 0">🛰️ Satélite real Sentinel-2 2016–2017. Acerca el mapa para ver la ortofoto nítida del INEGI.</p>
+</div>
+<p class="honest">🌐 El satélite necesita internet y carga <b>solo cuando abres esta pantalla</b>. Honesto: Sentinel-2 es de <b>2016–2017, no de hoy</b> (10 m: se ven manzanas, lagunas y el río); el detalle de calle lo da la ortofoto del INEGI, cuya fecha de vuelo va <b>por confirmar</b> y tarda unos segundos. Google Maps solo se abre como enlace externo, no se copia. <b>Todo lo demás de la app funciona sin internet.</b> Tu ubicación GPS solo se usa si tocas «Mi ubicación» y aceptas el permiso; no se guarda ni se manda a ningún lado.</p>
+<h3>📍 Lugares (ubicación aproximada)</h3>
+<div id="mapList"></div>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
+</section>
+<!-- SATELITE-V14 integrado: satélite real legal (INEGI + Sentinel-2 EOX + Landsat NASA) y comparador foto real vs época. © 2026 Héctor Valencia -->
+<section id="satelite">
+<h2>🪞 Comparador: foto real vs época</h2>
+<p>Desliza y compara la <b>foto real desde arriba</b> (ortofoto del INEGI) contra la <b>recreación de la época</b> que elegiste en el Espejo. Cambia de zona aquí mismo; el año se cambia con la palanca del Espejo.</p>
+<label for="satComparePlace">📍 Zona para comparar</label>
+<select id="satComparePlace" style="width:100%;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fffdf6"></select>
+<div id="satCompare" style="position:relative;border-radius:20px;overflow:hidden;border:3px solid var(--navy);aspect-ratio:800/520;background:#8fd0a8;margin-top:12px">
+<img id="satCompareArt" alt="Recreación fotorrealista original de la época elegida" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img id="satCompareReal" alt="Ortofoto real del INEGI de la zona" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s;opacity:0">
+<div id="satCompareTag" style="position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:rgba(7,59,76,.88);color:#fff;font-weight:700;font-size:12px;line-height:1.35;padding:6px 10px;border-radius:12px">◀ Foto real INEGI (fecha por confirmar) · recreación de época ▶</div>
+</div>
+<input type="range" id="satCompareRange" min="0" max="100" value="50" aria-label="Comparar foto real contra recreación de época" style="width:100%">
+<p class="small" id="satCompareNote">Fuente: INEGI, Ortofotos 1:10 000 (Mapa Digital de México). La foto real tarda unos segundos y necesita internet; sin internet se ve la recreación de época. Si el INEGI no carga, se muestra Sentinel-2 cloudless 2016–2017 (EOX/Copernicus, CC BY 4.0).</p>
+<h2 style="margin-top:26px">🛰️ Satélite del tiempo</h2>
+<p>Así <b>pudo</b> crecer nuestra zona década a década, y así <b>podría</b> seguir si cuidamos el agua y el verde. Mueve la palanca del satélite.</p>
+<p class="honest">🛰️ Esta palanca es <b>recreación ilustrada</b> del crecimiento (no foto satelital histórica). La <b>foto real</b> está arriba: satélite Sentinel-2 2016–2017 y ortofoto del INEGI, fuentes públicas con licencia clara y crédito en pantalla. Nunca copiamos cuadritos de Google ni de Esri sin llave.</p>
+<div class="satBox"><div id="satScene"></div><div id="satTag">2026 · HOY · recreación</div></div>
+<input type="range" id="satLever" min="1950" max="2100" step="1" value="2026" aria-label="Palanca del satélite del tiempo, año">
+<div class="leverLabels"><span>1950</span><span>1980</span><span>HOY</span><span>2050</span><span>2100</span></div>
+<div class="desc" id="satDesc"></div>
+<div class="row"><button class="btn gold" id="satToday">🗺️ Ver el mapa real de hoy</button></div>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
+</section>
+</div>
+
+<!-- ===== Pantalla 📷 Cámara (v1.4) ===== -->
+<div class="catScreen" data-cat="camara" role="tabpanel" aria-label="Cámara">
+<div class="catHead"><div class="catTitle">📷 Cámara</div><p class="catSub">Párate frente a la cámara y mírate en otra época.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
+<section id="camara">
+<h2>📷 Espejo con cámara</h2>
+<p>Apunta tu cámara a tu calle y mírala con el velo de otra época encima. Captura tu <b>antes / después</b> y guárdalo en tu álbum.</p>
+<p class="honest">🔒 La cámara solo se enciende si tocas el botón y aceptas el permiso. <b>Nada sale de este celular</b>: no se sube ni se manda. Al salir de esta parte, la cámara se apaga sola.</p>
+<label for="camEra">Época del velo</label>
+<select id="camEra"><option value="1950">1950 · sepia de los abuelos</option><option value="1980">1980 · color de antes</option><option value="2026" selected>HOY · 2026</option><option value="2050">2050 · verde «podría»</option><option value="2100">2100 · futuro «podría»</option></select>
+<div class="camBox"><video id="camVideo" autoplay playsinline muted></video><img id="camPhoto" alt="Foto elegida para el espejo con cámara"><div id="camVeil"></div><div id="camTag">HOY · 2026</div></div>
+<div class="row">
+<button class="btn gold" id="camStart">📷 Encender cámara trasera</button>
+<button class="btn ghost" id="camStop" disabled>⏹️ Apagar cámara</button>
+</div>
+<label for="camFile">…o sube una foto de tu calle (respaldo sin cámara)</label>
+<input type="file" id="camFile" accept="image/*">
+<div class="row"><button class="btn coral" id="camCapture" disabled>✨ Capturar antes / después</button></div>
+<canvas id="camCanvas" width="1080" height="1080" style="display:none;width:100%;height:auto;border-radius:18px;border:2px solid var(--line);margin-top:12px"></canvas>
+<div class="row">
+<button class="btn" id="camSave" disabled>💾 Guardar en mi álbum</button>
+<button class="btn ghost" id="camDownload" disabled>⬇️ Descargar PNG</button>
+<button class="btn coral" id="camShare" disabled>📤 Compartir</button>
+</div>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
+</section>
+</div>
+
+<!-- ===== Pantalla 👵 Abuelos (v1.4) ===== -->
+<div class="catScreen" data-cat="abuelos" role="tabpanel" aria-label="Abuelos">
+<div class="catHead"><div class="catTitle">👵 Abuelos</div><p class="catSub">La foto de los abuelos, sus voces y su biblioteca.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="abuelo">
 <h2>👴 Modo Abuelo</h2>
 <p>Sube una foto familiar viejita y mírala sobre la escena de hoy, como un espejo de recuerdos.</p>
@@ -371,9 +484,8 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <button class="btn gold" id="abueloToday">Ver sobre HOY</button>
 <button class="btn ghost" id="abueloRemove">Quitar foto</button>
 </div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
-
 <section id="voces">
 <h2>🎙️ Voces de los abuelos</h2>
 <p>Graba a tu abuelo o abuela contando cómo era su calle, y guarda su voz en tu perfil, en este celular.</p>
@@ -389,9 +501,24 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <button class="btn gold" id="voiceSave" disabled>💾 Guardar voz</button>
 </div>
 <div id="voiceList"></div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
+<section id="biblioteca">
+<h2>📚 Biblioteca de abuelos</h2>
+<p>Historias contadas por la familia, guardadas por colonia y lugar en tu perfil. Graba arriba en «Voces» y aquí escúchalas ordenadas, o comparte una historia.</p>
+<p class="honest">💛 Solo historias reales grabadas <b>con permiso</b> de quien cuenta. Los ejemplos de abajo dicen <b>EJEMPLO</b> en grande: son guiones leídos por la voz de la app, <b>nunca testimonios reales</b>.</p>
+<label for="bibFilter">Filtrar por lugar</label>
+<select id="bibFilter"><option value="">Todos los lugares</option></select>
+<div id="bibList"></div>
+<h3>🎧 Ejemplos para inspirarte</h3>
+<div id="bibExamples"></div>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
+</section>
+</div>
 
+<!-- ===== Pantalla 💌 Cápsula (v1.4) ===== -->
+<div class="catScreen" data-cat="capsula" role="tabpanel" aria-label="Cápsula">
+<div class="catHead"><div class="catTitle">💌 Cápsula</div><p class="catSub">Tu álbum privado, tu cápsula del tiempo y tu respaldo.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="album">
 <h2>🔐 Álbum familiar privado</h2>
 <p>Guarda notas y tus imágenes Antes/Después en tu perfil. Solo vive en este celular.</p>
@@ -416,9 +543,8 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <div id="albumList"></div>
 <div class="row"><button class="btn coral" id="lockAlbum">🔒 Cerrar álbum</button></div>
 </div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
-
 <section id="capsula">
 <h2>💌 Cápsula del tiempo</h2>
 <p>Guarda un mensaje, una foto y tu voz para tu familia del futuro. Se guarda cerrada en tu perfil, en este celular, y se abre en el año que elijas.</p>
@@ -437,18 +563,29 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <select id="capsuleYear"><option value="2030">2030</option><option value="2040">2040</option><option value="2050" selected>2050</option></select>
 <div class="row"><button class="btn gold" id="saveCapsule">💌 Guardar mi cápsula</button></div>
 <div id="capsuleView"></div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
-
-<section id="futuro">
-<h2>🌱 Futuro Honesto</h2>
-<p id="futureText"></p>
-<h3>💡 Soluciones que sí ayudan</h3>
-<p id="futureSolutions"></p>
-<p class="honest">El futuro de esta app es un <b>escenario «podría»</b> con ideas de ciencia pública, nunca una certeza y nunca para dar miedo. Lo que hagamos hoy —árboles, sombra, cuidar el agua y el manglar— cambia la historia.</p>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<section id="respaldo">
+<h2>🛟 Respaldo que no se pierde</h2>
+<p>Guarda una copia <b>cifrada con tu PIN</b> de tu álbum, cápsula, voces y perfil. Si cambias de celular, la restauras aquí mismo.</p>
+<p class="honest">🔐 El archivo se cifra en tu celular (AES-GCM con tu PIN). Sin tu PIN nadie lo abre, ni nosotros. Guárdalo en un lugar seguro y no olvides tu PIN: sin PIN no hay forma de abrirlo.</p>
+<label for="bkPin">PIN del respaldo (mínimo 4 números)</label>
+<input type="password" id="bkPin" inputmode="numeric" placeholder="••••" autocomplete="off">
+<div class="row">
+<button class="btn gold" id="bkExport">⬇️ Crear y descargar mi respaldo</button>
+<button class="btn coral" id="bkShare">📤 Compartir respaldo</button>
+</div>
+<label for="bkFile">Restaurar un respaldo (.espejo)</label>
+<input type="file" id="bkFile" accept=".espejo,application/json,text/plain">
+<div class="row"><button class="btn" id="bkImport">🛟 Restaurar en este celular</button></div>
+<p class="small" id="bkStatus"></p>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
+</div>
 
+<!-- ===== Pantalla 🏆 Reto (v1.4) ===== -->
+<div class="catScreen" data-cat="reto" role="tabpanel" aria-label="Reto">
+<div class="catHead"><div class="catTitle">🏆 Reto</div><p class="catSub">Reto de la semana, sellos, capítulos y puntos.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="reto">
 <h2>🏅 Reto de la semana y sellos</h2>
 <p>Completa misiones viajando en el tiempo y junta tus sellos en tu perfil.</p>
@@ -463,9 +600,13 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <h3>🏙️ Ranking de la ciudad por barrios</h3>
 <div id="cityRanking"></div>
 <div class="row"><button class="btn gold" id="shareResult">💬 Compartir mi resultado</button><button class="btn ghost" id="copyResult">📋 Copiar mi código</button></div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
+</div>
 
+<!-- ===== Pantalla 🏪 Negocios (v1.4) ===== -->
+<div class="catScreen" data-cat="negocios" role="tabpanel" aria-label="Negocios">
+<div class="catHead"><div class="catTitle">🏪 Negocios</div><p class="catSub">El cartel QR de tu negocio, cada negocio por separado.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="negocios">
 <h2>🏪 Negocios en el tiempo</h2>
 <p>Cada negocio cuenta su historia: cómo era su calle, cómo es hoy y cómo sueña mañana. Cada negocio va por separado, con mensualidad accesible propuesta de <b>$149/mes</b>.</p>
@@ -484,87 +625,13 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <canvas id="bizCanvas" width="900" height="1200"></canvas>
 <p class="small" id="bizLink" style="overflow-wrap:anywhere"></p>
 <div class="row"><button class="btn" id="bizDownload" disabled>⬇️ Descargar cartel PNG</button><button class="btn coral" id="bizShare" disabled>📤 Compartir</button><button class="btn ghost" id="bizOpen" disabled>🪞 Probar mi espejo</button></div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
-
-<section id="planes">
-<h2>💛 Precios justos y accesibles</h2>
-<p>En esta v1.3.1 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
-<div class="plans">
-<div class="plan"><h3>Gratis</h3><div class="price">$0</div><p>Explorar las 20 zonas y la palanca continua del tiempo</p></div>
-<div class="plan hot"><h3>Vecino</h3><div class="price">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
-<div class="plan"><h3>Familia</h3><div class="price">$49<span class="small">/mes</span></div><p>Perfiles para toda la familia</p></div>
-<div class="plan"><h3>Negocio</h3><div class="price">$149<span class="small">/mes</span></div><p>Tu negocio en el tiempo, por separado</p></div>
 </div>
-<p class="small">Nada de precios altos: ganar por muchos vecinos contentos, no cobrando caro.</p>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
-</section>
 
-<!-- ===== v1.3 «sin límite» · © 2026 Héctor Valencia ===== -->
-<section id="camara">
-<h2>📷 Espejo con cámara</h2>
-<p>Apunta tu cámara a tu calle y mírala con el velo de otra época encima. Captura tu <b>antes / después</b> y guárdalo en tu álbum.</p>
-<p class="honest">🔒 La cámara solo se enciende si tocas el botón y aceptas el permiso. <b>Nada sale de este celular</b>: no se sube ni se manda. Al salir de esta parte, la cámara se apaga sola.</p>
-<label for="camEra">Época del velo</label>
-<select id="camEra"><option value="1950">1950 · sepia de los abuelos</option><option value="1980">1980 · color de antes</option><option value="2026" selected>HOY · 2026</option><option value="2050">2050 · verde «podría»</option><option value="2100">2100 · futuro «podría»</option></select>
-<div class="camBox"><video id="camVideo" autoplay playsinline muted></video><img id="camPhoto" alt="Foto elegida para el espejo con cámara"><div id="camVeil"></div><div id="camTag">HOY · 2026</div></div>
-<div class="row">
-<button class="btn gold" id="camStart">📷 Encender cámara trasera</button>
-<button class="btn ghost" id="camStop" disabled>⏹️ Apagar cámara</button>
-</div>
-<label for="camFile">…o sube una foto de tu calle (respaldo sin cámara)</label>
-<input type="file" id="camFile" accept="image/*">
-<div class="row"><button class="btn coral" id="camCapture" disabled>✨ Capturar antes / después</button></div>
-<canvas id="camCanvas" width="1080" height="1080" style="display:none;width:100%;height:auto;border-radius:18px;border:2px solid var(--line);margin-top:12px"></canvas>
-<div class="row">
-<button class="btn" id="camSave" disabled>💾 Guardar en mi álbum</button>
-<button class="btn ghost" id="camDownload" disabled>⬇️ Descargar PNG</button>
-<button class="btn coral" id="camShare" disabled>📤 Compartir</button>
-</div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
-</section>
-
-<section id="satelite">
-<h2>🛰️ Satélite del tiempo</h2>
-<p>Así <b>pudo</b> crecer nuestra zona década a década, y así <b>podría</b> seguir si cuidamos el agua y el verde. Mueve la palanca del satélite.</p>
-<p class="honest">🛰️ <b>Recreación ilustrada</b> del crecimiento de la ciudad (no es foto satelital histórica): las capas satelitales históricas públicas revisadas exigen licencia de su proveedor, así que no usamos cuadritos sin licencia clara. El mapa real de <b>hoy</b> está arriba, con crédito a OpenStreetMap y GPS opcional.</p>
-<div class="satBox"><div id="satScene"></div><div id="satTag">2026 · HOY · recreación</div></div>
-<input type="range" id="satLever" min="1950" max="2100" step="1" value="2026" aria-label="Palanca del satélite del tiempo, año">
-<div class="leverLabels"><span>1950</span><span>1980</span><span>HOY</span><span>2050</span><span>2100</span></div>
-<div class="desc" id="satDesc"></div>
-<div class="row"><button class="btn gold" id="satToday">🗺️ Ver el mapa real de hoy</button></div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
-</section>
-
-<section id="biblioteca">
-<h2>📚 Biblioteca de abuelos</h2>
-<p>Historias contadas por la familia, guardadas por colonia y lugar en tu perfil. Graba arriba en «Voces» y aquí escúchalas ordenadas, o comparte una historia.</p>
-<p class="honest">💛 Solo historias reales grabadas <b>con permiso</b> de quien cuenta. Los ejemplos de abajo dicen <b>EJEMPLO</b> en grande: son guiones leídos por la voz de la app, <b>nunca testimonios reales</b>.</p>
-<label for="bibFilter">Filtrar por lugar</label>
-<select id="bibFilter"><option value="">Todos los lugares</option></select>
-<div id="bibList"></div>
-<h3>🎧 Ejemplos para inspirarte</h3>
-<div id="bibExamples"></div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
-</section>
-
-<section id="respaldo">
-<h2>🛟 Respaldo que no se pierde</h2>
-<p>Guarda una copia <b>cifrada con tu PIN</b> de tu álbum, cápsula, voces y perfil. Si cambias de celular, la restauras aquí mismo.</p>
-<p class="honest">🔐 El archivo se cifra en tu celular (AES-GCM con tu PIN). Sin tu PIN nadie lo abre, ni nosotros. Guárdalo en un lugar seguro y no olvides tu PIN: sin PIN no hay forma de abrirlo.</p>
-<label for="bkPin">PIN del respaldo (mínimo 4 números)</label>
-<input type="password" id="bkPin" inputmode="numeric" placeholder="••••" autocomplete="off">
-<div class="row">
-<button class="btn gold" id="bkExport">⬇️ Crear y descargar mi respaldo</button>
-<button class="btn coral" id="bkShare">📤 Compartir respaldo</button>
-</div>
-<label for="bkFile">Restaurar un respaldo (.espejo)</label>
-<input type="file" id="bkFile" accept=".espejo,application/json,text/plain">
-<div class="row"><button class="btn" id="bkImport">🛟 Restaurar en este celular</button></div>
-<p class="small" id="bkStatus"></p>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
-</section>
-
+<!-- ===== Pantalla 🎓 Escuela (v1.4) ===== -->
+<div class="catScreen" data-cat="escuela" role="tabpanel" aria-label="Escuela">
+<div class="catHead"><div class="catTitle">🎓 Escuela</div><p class="catSub">Misiones para la escuela, hoja para imprimir y certificado.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="escuela">
 <h2>🎒 Modo escuela</h2>
 <p>Misiones por edad para aprender jugando con la palanca del tiempo. Imprime la hoja, complétala en familia o en clase y gana tu certificado.</p>
@@ -581,9 +648,13 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <button class="btn" id="certBtn">🏅 Descargar mi certificado PNG</button>
 </div>
 <div id="printArea"></div>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
+</div>
 
+<!-- ===== Pantalla 👤 Cuenta (v1.4) ===== -->
+<div class="catScreen" data-cat="cuenta" role="tabpanel" aria-label="Cuenta">
+<div class="catHead"><div class="catTitle">👤 Cuenta</div><p class="catSub">Tu perfil, tus datos, los planes y los créditos.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="perfil">
 <h2>👤 Mi perfil y mis datos</h2>
 <div id="profileInfo"></div>
@@ -593,17 +664,42 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 </div>
 <div class="row"><button class="btn coral" id="deleteProfile">🗑️ Borrar este perfil y sus datos de este celular</button></div>
 <p class="small">Borrar es para siempre en este celular: álbum, voces, cápsula, sellos y favoritos de este perfil desaparecen.</p>
-<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
-
+<section id="planes">
+<h2>💛 Precios justos y accesibles</h2>
+<p>En esta v1.4 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
+<div class="plans">
+<div class="plan"><h3>Gratis</h3><div class="price">$0</div><p>Explorar las 20 zonas y la palanca continua del tiempo</p></div>
+<div class="plan hot"><h3>Vecino</h3><div class="price">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
+<div class="plan"><h3>Familia</h3><div class="price">$49<span class="small">/mes</span></div><p>Perfiles para toda la familia</p></div>
+<div class="plan"><h3>Negocio</h3><div class="price">$149<span class="small">/mes</span></div><p>Tu negocio en el tiempo, por separado</p></div>
+</div>
+<p class="small">Nada de precios altos: ganar por muchos vecinos contentos, no cobrando caro.</p>
+<button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
+</section>
 <section id="creditos">
 <h2>📜 Créditos y honestidad</h2>
 <p>Cada zona se muestra con su <b>recreación fotorrealista original basada en la zona</b>, hecha para esta app: no son fotos históricas ni fotos reales del lugar. Donde una zona solo tiene imagen de hoy, la época se <b>simula con luz y capas</b> sobre la misma recreación, y así se etiqueta en pantalla. El satélite del tiempo combina el río Pánuco en recreación fotorrealista con capas ilustradas del crecimiento. Cualquier dato no confirmado va como «por confirmar». El futuro es escenario «podría».</p>
-<p>El mapa de hoy usa cuadritos de <b>OpenStreetMap</b> (© OpenStreetMap contributors) con ubicaciones aproximadas. Satélites, clima o fotos de terceros solo se usarán de fuentes públicas o con permiso, siempre con crédito.</p>
-<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.3.1</p>
+<p>🛰️ <b>Satélite real (v1.4)</b>, solo de fuentes públicas con licencia clara: ortofoto nítida, <b>Fuente: INEGI, Ortofotos 1:10 000 (Mapa Digital de México)</b>, términos de libre uso del INEGI (fecha de vuelo por confirmar); base rápida <b>Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</b>, licencia CC BY 4.0 (es 2016–2017, no hoy); respaldo <b>Imagery: NASA EOSDIS GIBS · Landsat WELD courtesy of the U.S. Geological Survey</b>, dominio público. Calles: © <b>OpenStreetMap</b> contributors. Google Maps solo se abre como enlace externo; no copiamos sus imágenes ni las de Esri sin llave. Ubicaciones aproximadas (por confirmar).</p>
+<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.4</p>
 </section>
-<footer>La Ciudad en el Espejo del Tiempo · v1.3.1<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
+<footer>La Ciudad en el Espejo del Tiempo · v1.4<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
 <p class="footLinks"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="eliminacion-datos.html">Eliminación de datos</a> · <a href="descarga.html">Descargar la app</a></p></footer>
+</div>
+
+<!-- Barra de categorías v1.4: fija abajo, botones grandes, sin bajar y bajar -->
+<div class="catNav" role="tablist" aria-label="Pantallas de la app">
+<button type="button" class="catBtn on" data-go="espejo" role="tab" aria-selected="true" aria-label="Pantalla Espejo"><span class="catIco" aria-hidden="true">🪞</span>Espejo</button>
+<button type="button" class="catBtn" data-go="zonas" role="tab" aria-selected="false" aria-label="Pantalla Zonas"><span class="catIco" aria-hidden="true">🗺️</span>Zonas</button>
+<button type="button" class="catBtn" data-go="camara" role="tab" aria-selected="false" aria-label="Pantalla Cámara"><span class="catIco" aria-hidden="true">📷</span>Cámara</button>
+<button type="button" class="catBtn" data-go="abuelos" role="tab" aria-selected="false" aria-label="Pantalla Abuelos"><span class="catIco" aria-hidden="true">👵</span>Abuelos</button>
+<button type="button" class="catBtn" data-go="capsula" role="tab" aria-selected="false" aria-label="Pantalla Cápsula"><span class="catIco" aria-hidden="true">💌</span>Cápsula</button>
+<button type="button" class="catBtn" data-go="reto" role="tab" aria-selected="false" aria-label="Pantalla Reto"><span class="catIco" aria-hidden="true">🏆</span>Reto</button>
+<button type="button" class="catBtn" data-go="negocios" role="tab" aria-selected="false" aria-label="Pantalla Negocios"><span class="catIco" aria-hidden="true">🏪</span>Negocios</button>
+<button type="button" class="catBtn" data-go="escuela" role="tab" aria-selected="false" aria-label="Pantalla Escuela"><span class="catIco" aria-hidden="true">🎓</span>Escuela</button>
+<button type="button" class="catBtn" data-go="cuenta" role="tab" aria-selected="false" aria-label="Pantalla Cuenta"><span class="catIco" aria-hidden="true">👤</span>Cuenta</button>
+</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -977,7 +1073,7 @@ function renderPlaces(){$("places").innerHTML=Object.keys(PLACES).map(k=>
  document.querySelectorAll(".place").forEach(b=>b.onclick=()=>selectPlace(b.dataset.place,false))}
 function selectPlace(k,scroll){state.place=k;render();
  if(state.vib&&navigator.vibrate)navigator.vibrate(25);toast(placeLabel());
- if(scroll)document.querySelector("#espejo").scrollIntoView({behavior:"smooth"})}
+ if(scroll&&window.goCat)goCat("espejo","espejo")}
 function render(){
  $("scene").innerHTML=sceneSVG(state.place,state.year);
  $("yearBig").textContent=state.year===2026?"HOY · 2026":state.year;
@@ -1056,10 +1152,10 @@ $("fbBtn").onclick=()=>window.open("https://www.facebook.com/sharer/sharer.php?u
 $("abueloFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
  const img=$("abueloImg");if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src);
  img.src=URL.createObjectURL(f);img.style.display="block";img.style.opacity=$("abueloOpacity").value/100;
- animateTo(2026);document.querySelector("#espejo").scrollIntoView({behavior:"smooth"});
+ animateTo(2026);if(window.goCat)goCat("espejo","espejo");
  toast("👴 Tu foto familiar sobre HOY. No salió de tu celular.")});
 $("abueloOpacity").addEventListener("input",e=>{$("abueloImg").style.opacity=e.target.value/100});
-$("abueloToday").onclick=()=>{animateTo(2026);document.querySelector("#espejo").scrollIntoView({behavior:"smooth"})};
+$("abueloToday").onclick=()=>{animateTo(2026);if(window.goCat)goCat("espejo","espejo")};
 $("abueloRemove").onclick=()=>{const img=$("abueloImg");img.style.display="none";if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src);img.removeAttribute("src");$("abueloFile").value="";toast("Foto quitada de la pantalla")};
 
 /* ---------- IndexedDB local (voces y audio de cápsula) ---------- */
@@ -1177,7 +1273,7 @@ $("capsulePhoto").addEventListener("change",e=>{const f=e.target.files[0];if(!f)
   URL.revokeObjectURL(url);toast("📷 Foto lista para tu cápsula")};
  img.src=url});
 $("saveCapsule").onclick=async()=>{if(!activeProfile)return;
- if(!albumUnlocked){toast("Primero abre tu álbum con tu PIN 🔐");document.querySelector("#album").scrollIntoView({behavior:"smooth"});return}
+ if(!albumUnlocked){toast("Primero abre tu álbum con tu PIN 🔐");if(window.goCat)goCat("capsula","album");return}
  const txt=$("capsuleText").value.trim();
  if(!txt&&!pendingCapsulePhoto&&!pendingCapsuleAudio){toast("Escribe un mensaje, elige una foto o graba tu voz 💌");return}
  const cap={id:uid(),text:txt,year:+$("capsuleYear").value,saved:new Date().toISOString(),photo:pendingCapsulePhoto||null,hasAudio:!!pendingCapsuleAudio};
@@ -1215,6 +1311,7 @@ function worldPx(lat,lon,z){const W=256*Math.pow(2,z);
  const s=Math.sin(lat*Math.PI/180);
  const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*W;return{x,y,W}}
 function renderMap(){const box=$("mapBox"),tiles=$("mapTiles");if(!box||!tiles)return;
+ if(document.body.dataset.cat!=="zonas"){renderMapMarkers();renderMapList();return}
  const w=box.clientWidth||360,h=box.clientHeight||380,z=mapState.zoom;
  const c=worldPx(mapState.lat,mapState.lon,z);
  const ox=c.x-w/2,oy=c.y-h/2;
@@ -1277,7 +1374,7 @@ window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setT
 
 /* ---------- Arranque ---------- */
 function refreshAll(){render();refreshAlbumUI();renderVoices();renderMissions();renderProfileBar();renderMap()}
-renderProfileList();renderMap();
+renderProfileList();/* v1.4: el mapa/satélite carga solo al abrir Zonas */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
  navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
@@ -1359,8 +1456,8 @@ function eraOf(y){return nearestEra(y)}
   if(n&&n.trim()){const name=n.trim().slice(0,60);
    const banner=document.createElement("section");banner.id="negocioBanner";
    banner.innerHTML='<h2>🏪 '+escapeHtml(name)+' en el espejo del tiempo</h2><p>Bienvenido al espejo de <b>'+escapeHtml(name)+'</b>: mira cómo era su calle, cómo es hoy y cómo <b>podría</b> verse mañana. Mueve la palanca de abajo 👇</p><p class="honest">Cada negocio va por separado · $149/mes · sin descuentos inventados: el beneficio lo confirma el propio negocio.</p><div class="row"><button class="btn gold" id="negocioGo">🪞 Ver su calle en el tiempo</button></div>';
-   const nav=document.querySelector("nav");nav.parentNode.insertBefore(banner,nav.nextSibling);
-   $("negocioGo").onclick=()=>{$("espejo").scrollIntoView({behavior:"smooth"});toast("🏪 Espejo de "+name)};
+   const espSec=$("espejo");espSec.parentNode.insertBefore(banner,espSec);
+   $("negocioGo").onclick=()=>{if(window.goCat)goCat("espejo","espejo");toast("🏪 Espejo de "+name)};
    document.title=name+" · La Ciudad en el Espejo del Tiempo";
   }}catch(e){}
 })();
@@ -1460,7 +1557,7 @@ function eraOf(y){return nearestEra(y)}
   let best=keys[0];for(const k of keys)if(Math.abs(k-y)<Math.abs(best-y))best=k;
   $("satDesc").textContent=desc[best]}
  $("satLever").addEventListener("input",renderSat);renderSat();
- $("satToday").onclick=()=>$("mapa").scrollIntoView({behavior:"smooth"});
+ $("satToday").onclick=()=>{if(window.goCat)goCat("zonas","mapa")};
 })();
 </script>
 <script>
@@ -1765,10 +1862,10 @@ function qrMatrix(text){
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
    if(!sessionStorage.getItem("espejo_v12_aviso")){sessionStorage.setItem("espejo_v12_aviso","1");
-    toast("✨ ¡Nueva versión v1.3.1 lista! Cierra y abre la app para verla completita")}});
+    toast("✨ ¡Nueva versión v1.4 lista! Cierra y abre la app para verla completita")}});
  }
  const seen=localStorage.getItem("espejo_version_seen");
- if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.3.1! Voz de lectura arreglada 🔊"),900);
+ if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.4! Ahora todo va por pantallas fáciles 👇"),900);
  localStorage.setItem("espejo_version_seen","1.2");
 })();
 </script>
@@ -2290,16 +2387,16 @@ $("voicePlace").innerHTML=Object.keys(PLACES).map(k=>'<option value="'+k+'">'+PL
 $("bibFilter").innerHTML='<option value="">Todos los lugares</option>'+Object.keys(PLACES).map(k=>'<option value="'+k+'">'+PLACES[k].icon+" "+PLACES[k].name+"</option>").join("");
 if(window.__v12Bib)$("bibFilter").onchange=window.__v12Bib;
 preloadPlace(state.place);
-render();renderMap();renderZoneStamps();
+render();renderZoneStamps();/* v1.4: satélite perezoso, solo en Zonas */
 if(activeProfile)renderMissions();
 window.__v13={places:Object.keys(PLACES),artAt:artAt,paintArt:paintArt,meta:ZONE_META,
  etiqueta:ETIQUETA_FOTO,titleOf:titleOf};
 (function(){
- if(localStorage.getItem("espejo_v131_seen")!=="1"){
-  localStorage.setItem("espejo_v131_seen","1");
-  setTimeout(()=>toast("✨ ¡v1.3.1 lista! Voz de lectura arreglada: toca «Escuchar la historia» o «Probar la voz» 🔊"),1000);
+ if(localStorage.getItem("espejo_v14_seen")!=="1"){
+  localStorage.setItem("espejo_v14_seen","1");localStorage.setItem("espejo_v131_seen","1");
+  setTimeout(()=>toast("✨ ¡v1.4 lista! Toca los botones de abajo para cambiar de pantalla 👇"),1000);
  }
- localStorage.setItem("espejo_version_seen","1.3.1");
+ localStorage.setItem("espejo_version_seen","1.4");
 })();
 
 </script>
@@ -2461,6 +2558,256 @@ if("speechSynthesis" in window){
 if(hayNativa()){let n=0;const iv=setInterval(()=>{pintarDiag();
  if(estadoNativo().indexOf("preparando")!==0||++n>12)clearInterval(iv)},1000)}
 window.__voz={leerTexto:window.leerTexto,detener:window.detenerLectura,diagnostico:diagnostico};
+})();
+</script>
+
+<script>
+"use strict";
+/* ===== v1.4 · navegación por categorías · © 2026 Héctor Valencia =====
+   Una pantalla a la vez. goCat(nombre) cambia de pantalla; goCat(nombre, id)
+   además baja hasta esa sección. Los enlaces viejos (#mapa, #album…) siguen
+   abriendo su pantalla. No cambia ninguna clave de datos guardados. */
+(function(){
+ var LEGACY={inicio:"espejo",espejo:"espejo",antesdespues:"espejo",futuro:"espejo",
+  mapa:"zonas",satelite:"zonas",camara:"camara",abuelo:"abuelos",voces:"abuelos",
+  biblioteca:"abuelos",album:"capsula",capsula:"capsula",respaldo:"capsula",
+  reto:"reto",negocios:"negocios",escuela:"escuela",perfil:"cuenta",
+  planes:"cuenta",creditos:"cuenta"};
+ var screens={},btns={};
+ document.querySelectorAll(".catScreen").forEach(function(el){screens[el.dataset.cat]=el});
+ document.querySelectorAll(".catBtn").forEach(function(b){btns[b.dataset.go]=b});
+ function show(name,target,updateHash){
+  if(!screens[name])name="espejo";
+  Object.keys(screens).forEach(function(k){screens[k].classList.toggle("on",k===name)});
+  Object.keys(btns).forEach(function(k){
+   btns[k].classList.toggle("on",k===name);
+   btns[k].setAttribute("aria-selected",k===name?"true":"false")});
+  document.body.dataset.cat=name;
+  if(updateHash!==false){try{history.replaceState(null,"","#cat-"+name)}catch(e){}}
+  if(name==="zonas"&&typeof renderMap==="function"){
+   /* el mapa se dibuja ya visible, con su tamaño real */
+   requestAnimationFrame(function(){try{renderMap()}catch(e){}})}
+  var el=target&&document.getElementById(target);
+  if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth",block:"start"})},60);
+  else window.scrollTo(0,0);
+ }
+ window.goCat=function(name,target){show(name,target,true)};
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-go]");
+  if(b)show(b.dataset.go,null,true)});
+ function fromHash(){
+  var h=(location.hash||"").replace(/^#/,"");
+  if(h.indexOf("cat-")===0&&screens[h.slice(4)])show(h.slice(4),null,false);
+  else if(LEGACY[h])show(LEGACY[h],h==="inicio"?null:h,false);
+  else if(h)show("espejo",null,false);
+ }
+ window.addEventListener("hashchange",fromHash);
+ fromHash();
+})();
+</script>
+
+<script>
+"use strict";
+/* ===== v1.4 Satélite real legal · © 2026 Héctor Valencia =====
+   Base rápida: Sentinel-2 cloudless 2016 (EOX/Copernicus, CC BY 4.0).
+   Nítida encima: ortofoto INEGI 1:10 000 (libre uso, con crédito).
+   Respaldo: Landsat WELD NASA GIBS/USGS (dominio público).
+   Calles: OpenStreetMap. Google solo enlace externo; Esri sin llave NO.
+   Carga perezosa: nada se pide hasta abrir la pantalla Zonas. */
+(function(){
+var LAYERS={
+  eox:{nombre:"Sentinel-2 real 2016–2017",maxNative:14,
+    url:function(z,x,y){return "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/"+z+"/"+y+"/"+x+".jpg"},
+    credito:'<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless - https://s2maps.eu</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017) · CC BY 4.0'},
+  gibs:{nombre:"Landsat real (respaldo)",maxNative:12,
+    url:function(z,x,y){return "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual/default/2000-12-01/GoogleMapsCompatible_Level12/"+z+"/"+y+"/"+x+".jpg"},
+    credito:'Imagery: NASA EOSDIS GIBS · Landsat WELD courtesy of the U.S. Geological Survey'},
+  osm:{nombre:"Calles",maxNative:19,
+    url:function(z,x,y){return "https://tile.openstreetmap.org/"+z+"/"+x+"/"+y+".png"},
+    credito:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}
+};
+var modo="eox", errores=0, total=0, inegiTimer=null, inegiSeq=0;
+var rafPendiente=false, compPlace="", compTimer=null;
+function enZonas(){return document.body.dataset.cat==="zonas"}
+
+function credito(){
+  var c=$("mapCredit");if(!c)return;
+  c.innerHTML=LAYERS[modo].credito+(modo==="eox"?' · Ortofoto nítida: Fuente: INEGI, Ortofotos 1:10 000 (Mapa Digital de México)':'');
+  c.style.cssText="position:absolute;right:6px;bottom:6px;z-index:9;background:rgba(255,255,255,.9);"+
+    "color:#17323f;font-size:10px;line-height:1.3;padding:3px 6px;border-radius:8px;max-width:94%";
+}
+function estado(txt){var e=$("satEstado");if(e)e.textContent=txt}
+/* Tiles con acercamiento digital: si zoom>maxNative se escala el tile padre
+   (más grande, NO más nítido; así lo dice la etiqueta en pantalla). */
+function tilesHTML(lat,lon,z,w,h,capa){
+  var L=LAYERS[capa],tz=Math.min(z,L.maxNative),esc=Math.pow(2,z-tz),tam=256*esc;
+  var c=worldPx(lat,lon,tz),ox=c.x-w/(2*esc),oy=c.y-h/(2*esc);
+  var tx0=Math.floor(ox/256),tx1=Math.floor((ox+w/esc)/256),
+      ty0=Math.floor(oy/256),ty1=Math.floor((oy+h/esc)/256),maxT=Math.pow(2,tz),html="";
+  total=0;
+  for(var tx=tx0;tx<=tx1;tx++)for(var ty=ty0;ty<=ty1;ty++){
+    if(ty<0||ty>=maxT)continue;var wx=((tx%maxT)+maxT)%maxT;total++;
+    html+='<img alt="" draggable="false" loading="lazy" decoding="async" src="'+L.url(tz,wx,ty)+
+      '" style="position:absolute;left:'+((tx*256-ox)*esc)+'px;top:'+((ty*256-oy)*esc)+
+      'px;width:'+tam+'px;height:'+tam+'px;max-width:none" onerror="SatV14.tileError()">';
+  }
+  return html;
+}
+function merc(lat,lon){var R=6378137;
+  return[R*lon*Math.PI/180,R*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))];}
+function inegiURL(lat,lon,z,w,h){
+  var mpp=156543.03392*Math.cos(lat*Math.PI/180)/Math.pow(2,z);
+  var c=merc(lat,lon),hx=mpp*w/2,hy=mpp*h/2;
+  var W=Math.min(1024,Math.max(384,Math.round(w*1.5))),H=Math.round(W*h/w);
+  return "https://gaia.inegi.org.mx/NLB/tunnel/wms/wms61?SERVICE=WMS&VERSION=1.3.0"+
+    "&REQUEST=GetMap&LAYERS=Ortofotos&STYLES=&CRS=EPSG:3857&BBOX="+
+    [c[0]-hx,c[1]-hy,c[0]+hx,c[1]+hy].join(",")+
+    "&WIDTH="+W+"&HEIGHT="+H+"&FORMAT=image/jpeg";
+}
+/* Ortofoto INEGI: UNA imagen por vista, con espera tras mover (tarda ~10 s;
+   debajo siempre va Sentinel rápido). */
+function pideINEGI(){
+  var box=$("mapBox");if(!box)return;
+  clearTimeout(inegiTimer);
+  var img=$("inegiImg");
+  if(modo==="osm"){if(img)img.style.opacity="0";return}
+  if(img)img.style.opacity="0";
+  if(mapState.zoom<12){estado("🛰️ Sentinel-2 real 2016–2017 (10 m, no es de hoy). Acerca a zoom 12+ para la ortofoto nítida del INEGI.");return}
+  if(!navigator.onLine){estado("🛰️ Sin internet: el satélite real necesita conexión. El arte de época sigue funcionando.");return}
+  estado("🛰️ Sentinel-2 real 2016–2017 · cargando ortofoto nítida del INEGI… (tarda unos segundos)");
+  var seq=++inegiSeq,lat=mapState.lat,lon=mapState.lon,z=mapState.zoom,
+      w=box.clientWidth||360,h=box.clientHeight||380;
+  inegiTimer=setTimeout(function(){
+    if(seq!==inegiSeq||!navigator.onLine||!enZonas())return;
+    var im=$("inegiImg");
+    if(!im){im=document.createElement("img");im.id="inegiImg";im.alt="Ortofoto real del INEGI";
+      im.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"+
+        "opacity:0;transition:opacity .5s;pointer-events:none;z-index:2";
+      box.insertBefore(im,$("mapMarkers"));}
+    im.onload=function(){if(seq===inegiSeq){im.style.opacity="1";
+      estado("📷 Ortofoto real del INEGI (detalle de calle; fecha de vuelo por confirmar) sobre "+(modo==="gibs"?"Landsat de respaldo.":"Sentinel-2 2016–2017."));}};
+    im.onerror=function(){if(seq===inegiSeq)estado("🛰️ Sentinel-2 real 2016–2017 (la ortofoto del INEGI no cargó ahorita; sigue el satélite).");};
+    im.src=inegiURL(lat,lon,z,w,h);
+  },900);
+}
+function renderSatMapReal(){
+  var box=$("mapBox"),tiles=$("mapTiles");if(!box||!tiles)return;
+  renderMapMarkers();renderMapList();
+  if(!enZonas())return; /* perezoso: sin pedir red fuera de Zonas */
+  var w=box.clientWidth||360,h=box.clientHeight||380;
+  errores=0;tiles.innerHTML=tilesHTML(mapState.lat,mapState.lon,mapState.zoom,w,h,modo);
+  $("mapFallback").style.display=navigator.onLine?"none":"block";
+  credito();renderMapMarkers();pideINEGI();
+}
+/* Coalesce arrastres: un solo repintado por cuadro (fluidez moto e32). */
+function renderSatMap(){
+  if(rafPendiente)return;rafPendiente=true;
+  requestAnimationFrame(function(){rafPendiente=false;renderSatMapReal()});
+}
+function tileError(){
+  errores++;
+  if(total&&errores>=Math.ceil(total*0.6)){
+    if(modo==="eox"){modo="gibs";estado("🛰️ Respaldo Landsat real (NASA/USGS, dominio público) porque Sentinel no cargó.");renderSatMap()}
+    else{$("mapFallback").style.display="block";
+      estado("Sin internet ahorita: el satélite necesita conexión. El arte de época y todo lo demás sigue funcionando.");}
+  }
+}
+function setModo(m){
+  modo=m;
+  document.querySelectorAll("[data-satmodo]").forEach(function(b){
+    var on=b.dataset.satmodo===m||(m==="gibs"&&b.dataset.satmodo==="eox");
+    b.classList.toggle("on",on);b.classList.toggle("ghost",!on);
+    b.setAttribute("aria-pressed",on?"true":"false")});
+  if(m==="osm")estado("🗺️ Calles de OpenStreetMap. Toca «Satélite real» para volver a la foto desde arriba.");
+  renderSatMap();
+}
+document.querySelectorAll("[data-satmodo]").forEach(function(b){
+  b.onclick=function(){setModo(b.dataset.satmodo)}});
+if($("mapZoomIn"))$("mapZoomIn").onclick=function(){
+  mapState.zoom=Math.min(16,mapState.zoom+1);renderSatMap();
+  if(mapState.zoom>=15)estado("🔎 Zoom "+mapState.zoom+": acercamiento digital, no hay detalle nuevo más allá del real.");};
+if($("mapZoomOut"))$("mapZoomOut").onclick=function(){
+  mapState.zoom=Math.max(9,mapState.zoom-1);renderSatMap();};
+window.addEventListener("offline",function(){
+  var f=$("mapFallback");if(f&&enZonas())f.style.display="block";
+  estado("🛰️ Sin internet: el satélite real necesita conexión. Todo lo demás sigue funcionando.")});
+window.addEventListener("online",function(){if(enZonas()){renderSatMap();pintaComparador()}});
+
+/* --- Comparador: foto real (INEGI/Sentinel) vs recreación de época --- */
+function pintaComparador(){
+  var arte=$("satCompareArt"),real=$("satCompareReal"),tag=$("satCompareTag"),
+      nota=$("satCompareNote"),sel=$("satComparePlace");
+  if(!arte||!real)return;
+  var a=artAt(state.place,state.year);
+  arte.src="arte/"+a.base+".webp";
+  if(sel&&sel.value!==state.place)sel.value=state.place;
+  var nombre=PLACES[state.place].name;
+  if(!enZonas())return; /* la foto real solo se pide en Zonas */
+  if(compPlace===state.place&&real.dataset.cargada==="1"){
+    if(tag)tag.textContent="◀ "+(real.dataset.fuente||"Foto real INEGI (fecha por confirmar)")+" · "+nombre+" "+state.year+": recreación de época ▶";
+    return;
+  }
+  if(real.dataset.fallo&&Date.now()-+real.dataset.fallo<20000)return;
+  clearTimeout(compTimer);
+  compTimer=setTimeout(function(){
+    if(!enZonas())return;
+    compPlace=state.place;
+    var c=COORDS[state.place]||[22.25,-97.85];
+    real.dataset.cargada="";real.style.opacity="0";
+    if(tag)tag.textContent="◀ Cargando foto real del INEGI… (tarda unos segundos) · "+nombre+" "+state.year+": recreación de época ▶";
+    if(!navigator.onLine){
+      if(tag)tag.textContent="◀ Sin internet: foto real no disponible ahorita · "+nombre+" "+state.year+": recreación de época ▶";
+      return;
+    }
+    real.onload=function(){real.style.opacity="1";real.dataset.cargada="1";real.dataset.fallo="";
+      if(tag)tag.textContent="◀ "+(real.dataset.fuente||"Foto real INEGI (fecha por confirmar)")+" · "+nombre+" "+state.year+": recreación de época ▶";};
+    real.onerror=function(){ /* respaldo Sentinel-2 z14 de la zona */
+      var n=Math.pow(2,14),x=Math.floor((c[1]+180)/360*n),
+          y=Math.floor((1-Math.asinh(Math.tan(c[0]*Math.PI/180))/Math.PI)/2*n);
+      real.dataset.fuente="Sentinel-2 real 2016–2017 (respaldo, 10 m)";
+      real.onerror=function(){real.style.opacity="0";real.dataset.cargada="";real.dataset.fallo=Date.now();
+        if(tag)tag.textContent="◀ Sin internet ahorita: foto real no disponible, toca Zonas otra vez para reintentar · "+nombre+" "+state.year+": recreación de época ▶";};
+      real.src=LAYERS.eox.url(14,x,y);};
+    real.dataset.fuente="Foto real INEGI (fecha por confirmar)";
+    real.src=inegiURL(c[0],c[1],15,720,468);
+  },450);
+}
+(function comparador(){
+  var sel=$("satComparePlace"),range=$("satCompareRange"),real=$("satCompareReal");
+  if(sel){
+    sel.innerHTML=Object.keys(PLACES).map(function(k){
+      return '<option value="'+k+'">'+PLACES[k].icon+" "+PLACES[k].name+"</option>"}).join("");
+    sel.value=state.place;
+    sel.onchange=function(){selectPlace(sel.value,false);pintaComparador()};
+  }
+  if(range&&real){
+    var aplica=function(){real.style.clipPath="inset(0 "+(100-range.value)+"% 0 0)"};
+    range.addEventListener("input",aplica);aplica();
+  }
+  var origRender=render;
+  render=function(){origRender();pintaComparador()};
+})();
+
+/* Carga perezosa: el satélite despierta solo cuando Zonas se ve. */
+function alAbrirZonas(){renderSatMap();pintaComparador()}
+if("IntersectionObserver" in window&&$("mapBox")){
+  new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)alAbrirZonas()});
+  },{threshold:0.05}).observe($("mapBox"));
+}else{
+  document.addEventListener("click",function(e){
+    var b=e.target.closest&&e.target.closest("[data-go]");
+    if(b&&b.dataset.go==="zonas")setTimeout(alAbrirZonas,80)});
+}
+if(document.body.dataset.cat==="zonas")setTimeout(alAbrirZonas,80);
+
+/* El mapa existente (arrastrar, marcadores 20 zonas, GPS opcional y botón
+   externo de Google Maps) sigue igual: solo cambia su fondo. */
+renderMap=renderSatMap;
+window.SatV14={tileError:tileError,setModo:setModo,render:renderSatMap,
+  pintaComparador:pintaComparador,inegiURL:inegiURL,LAYERS:LAYERS,
+  modo:function(){return modo},abierta:enZonas};
+credito();
 })();
 </script>
 </body>
