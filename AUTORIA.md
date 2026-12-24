@@ -1,7 +1,7 @@
 # Autoría — La Ciudad en el Espejo del Tiempo
 
-- **Obra:** «La Ciudad en el Espejo del Tiempo» (app v1.4, archivo `index.html`;
-  v1.0 creada el 2026-12-24, v1.1, v1.2 «sin límite» y v1.3 «fotorrealista», v1.3.1 «voz de lectura» y v1.4 «pantallas fáciles + satélite real legal» construidas sobre el mismo proyecto)
+- **Obra:** «La Ciudad en el Espejo del Tiempo» (app v1.5, archivo `index.html`;
+  v1.0 creada el 2026-12-24, v1.1, v1.2 «sin límite» y v1.3 «fotorrealista», v1.3.1 «voz de lectura» y v1.5 «pantallas fáciles + satélite real legal» construidas sobre el mismo proyecto)
 - **Autor y titular:** Héctor Valencia
 - **Aviso:** © 2026 Héctor Valencia. Todos los derechos reservados.
 - **Fecha de creación registrada:** 2026-12-24
@@ -32,7 +32,7 @@
 - Perfiles, PIN (hash SHA-256, nunca en claro), número de WhatsApp (solo últimos 4
   visibles), álbum, voces de los abuelos, cápsula (mensaje/foto/audio), sellos,
   favoritos y colonia viven **solo en el celular del usuario**; no se suben a
-  ningún servidor propio en esta v1.4 (Google registrado a nombre de Héctor Valencia, encendido con Client ID público, sin client secret ni token guardado).
+  ningún servidor propio en esta v1.5 (Google registrado a nombre de Héctor Valencia, encendido con Client ID público, sin client secret ni token guardado).
 - Google **registrado a nombre de Héctor Valencia** (consentimiento externo en
   producción) y encendido; Facebook sigue «en registro», sin simular
   ningún inicio de sesión.
@@ -41,7 +41,7 @@
 
 Precios bajos, justos y accesibles para la zona. Gratis para explorar; planes
 propuestos: Vecino $29/mes, Familia $49/mes, Negocio $149/mes (cada negocio por
-separado). En la v1.4 de prueba todo es gratis; no se cobra nada.
+separado). En la v1.5 de prueba todo es gratis; no se cobra nada.
 
 ## Pendiente formal (cuando el autor lo decida)
 

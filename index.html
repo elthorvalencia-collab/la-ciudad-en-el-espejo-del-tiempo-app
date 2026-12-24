@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073b4c">
 <meta name="description" content="La Ciudad en el Espejo del Tiempo: mira 20 zonas de Tampico, Ciudad Madero y Altamira de 1950 a 2100 con recreaciones fotorrealistas originales. Invento original de Héctor Valencia.">
-<title>La Ciudad en el Espejo del Tiempo · v1.4</title>
+<title>La Ciudad en el Espejo del Tiempo · v1.5</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -203,7 +203,7 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 #voiceFallback p,#voiceFallback li{line-height:1.55}
 #voiceBigText{font-size:22px;line-height:1.55;font-weight:700;background:#fff;border-radius:12px;padding:14px;margin-top:10px;overflow-wrap:anywhere}
 
-/* ===== v1.4 · navegación por categorías/pantallas · © 2026 Héctor Valencia =====
+/* ===== v1.5 · navegación por categorías/pantallas · © 2026 Héctor Valencia =====
    Barra fija abajo con botones grandes (icono + texto): en celular van en
    dos filas para que se lean sin lupa y sin desplazar de lado; en pantallas
    anchas van en una sola fila. Solo se ve una pantalla a la vez. */
@@ -246,6 +246,16 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
  .catBtn .catIco{font-size:27px}
  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}}
 @media print{.catNav,.catHead,.catHint{display:none}}
+/* v1.5 panel de dueño + modo abuelo letra gigante */
+body.abuelo15{font-size:20px}
+body.abuelo15 p,body.abuelo15 .small{font-size:19px;line-height:1.65}
+body.abuelo15 h2{font-size:30px}body.abuelo15 h3{font-size:24px}
+body.abuelo15 .btn{font-size:20px;min-height:64px;padding:18px 22px}
+body.abuelo15 input,body.abuelo15 textarea,body.abuelo15 select{font-size:21px;padding:18px}
+body.abuelo15 .catBtn{font-size:16px;min-height:72px}
+body.abuelo15 .desc{font-size:22px}
+#dueno15{border:3px solid var(--gold)}
+#dueno15 input[type=password]{letter-spacing:6px;font-size:24px;text-align:center}
 </style>
 </head>
 <body>
@@ -256,13 +266,13 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">¿Quién va a viajar en el tiempo hoy? Elige tu perfil o crea uno nuevo.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas · v1.4 pantallas fáciles</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas · v1.5 pantallas fáciles</div>
 </header>
 <section>
 <h2>👋 Tus perfiles en este celular</h2>
 <div id="profileList"></div>
 <div class="row"><button class="btn gold" id="quickGuest">▶️ Seguir como invitado</button></div>
-<p class="honest">🔒 <b>Privacidad:</b> tus perfiles, álbum, voces, cápsula, sellos y favoritos viven <b>solo en este celular</b>. Nada se sube a un servidor. El PIN se guarda cifrado (hash), nunca en claro. Tu número de WhatsApp, si lo pones, solo vive aquí y solo se ven sus últimos 4 números.</p>
+<p class="honest">🔒 <b>Privacidad:</b> tus perfiles, álbum, voces, cápsula, sellos y favoritos viven <b>solo en este celular</b>. Nada se sube a un servidor sin que tú lo compartas: solo el ranking (nombre de juego, barrio y puntos) y las historias de abuelos que tú envíes con permiso, cuando el servidor esté encendido. El PIN se guarda cifrado (hash), nunca en claro. Tu número de WhatsApp, si lo pones, solo vive aquí y solo se ven sus últimos 4 números.</p>
 </section>
 <section>
 <h2>✨ Crear un perfil nuevo</h2>
@@ -280,7 +290,7 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 <div id="waField" style="display:none">
 <label for="newWa">Tu número de WhatsApp (solo vive en este celular)</label>
 <input type="tel" id="newWa" inputmode="tel" placeholder="Ejemplo: 833 000 0000" autocomplete="off" style="width:100%;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fffdf6">
-<p class="small">Solo se mostrarán los últimos 4 números. No se manda ningún mensaje ni se verifica nada en esta v1.4.</p>
+<p class="small">Solo se mostrarán los últimos 4 números. No se manda ningún mensaje ni se verifica nada en esta v1.5.</p>
 </div>
 <label>Elige tu avatar</label>
 <div class="emojiBtns" id="emojiBtns"></div>
@@ -299,16 +309,18 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 </div>
 
 <div class="wrap" id="inicio">
-<!-- ===== Pantalla 🪞 Espejo (v1.4) ===== -->
+<!-- ===== Pantalla 🪞 Espejo (v1.5) ===== -->
 <div class="catScreen on" data-cat="espejo" role="tabpanel" aria-label="Espejo">
 <header>
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">Párate en una esquina de Tampico, Madero o Altamira y mueve la palanca: mira tu calle antes, hoy… y cómo <b>podría</b> verse mañana.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.4</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.5</div>
 <div id="profileBar"></div>
 </header>
 <p class="catHint">👇 Toca un botón de <b>abajo</b> para cambiar de pantalla. Ya no tienes que bajar y bajar para encontrar las cosas.</p>
+<div id="anuncio15"></div>
+<section id="mejoras15"></section>
 <section id="espejo">
 <h2>🪞 La palanca mágica del tiempo</h2>
 <p>Elige una de las <b>20 zonas</b> de Tampico, Ciudad Madero y Altamira y arrastra la palanca despacito, año por año: la imagen cambia <b>poco a poco, sin cortes</b>, con su luz, su agua, sus pájaros y su sonido de época.</p>
@@ -388,7 +400,7 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 </section>
 </div>
 
-<!-- ===== Pantalla 🗺️ Zonas (v1.4) ===== -->
+<!-- ===== Pantalla 🗺️ Zonas (v1.5) ===== -->
 <div class="catScreen" data-cat="zonas" role="tabpanel" aria-label="Zonas">
 <div class="catHead"><div class="catTitle">🗺️ Zonas</div><p class="catSub">El mapa de hoy y el satélite del tiempo, en una sola pantalla.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="mapa">
@@ -412,6 +424,7 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 <button type="button" class="btn ghost smallBtn" data-satmodo="osm" aria-pressed="false">🗺️ Calles</button>
 <p class="small" id="satEstado" aria-live="polite" style="flex:1 1 100%;margin:2px 0 0">🛰️ Satélite real Sentinel-2 2016–2017. Acerca el mapa para ver la ortofoto nítida del INEGI.</p>
 </div>
+<div id="miEsquina15"></div>
 <p class="honest">🌐 El satélite necesita internet y carga <b>solo cuando abres esta pantalla</b>. Honesto: Sentinel-2 es de <b>2016–2017, no de hoy</b> (10 m: se ven manzanas, lagunas y el río); el detalle de calle lo da la ortofoto del INEGI, cuya fecha de vuelo va <b>por confirmar</b> y tarda unos segundos. Google Maps solo se abre como enlace externo, no se copia. <b>Todo lo demás de la app funciona sin internet.</b> Tu ubicación GPS solo se usa si tocas «Mi ubicación» y aceptas el permiso; no se guarda ni se manda a ningún lado.</p>
 <h3>📍 Lugares (ubicación aproximada)</h3>
 <div id="mapList"></div>
@@ -442,7 +455,7 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 </section>
 </div>
 
-<!-- ===== Pantalla 📷 Cámara (v1.4) ===== -->
+<!-- ===== Pantalla 📷 Cámara (v1.5) ===== -->
 <div class="catScreen" data-cat="camara" role="tabpanel" aria-label="Cámara">
 <div class="catHead"><div class="catTitle">📷 Cámara</div><p class="catSub">Párate frente a la cámara y mírate en otra época.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="camara">
@@ -469,7 +482,7 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 </section>
 </div>
 
-<!-- ===== Pantalla 👵 Abuelos (v1.4) ===== -->
+<!-- ===== Pantalla 👵 Abuelos (v1.5) ===== -->
 <div class="catScreen" data-cat="abuelos" role="tabpanel" aria-label="Abuelos">
 <div class="catHead"><div class="catTitle">👵 Abuelos</div><p class="catSub">La foto de los abuelos, sus voces y su biblioteca.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="abuelo">
@@ -512,11 +525,12 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 <div id="bibList"></div>
 <h3>🎧 Ejemplos para inspirarte</h3>
 <div id="bibExamples"></div>
+<div id="historias15"></div>
 <button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
 </div>
 
-<!-- ===== Pantalla 💌 Cápsula (v1.4) ===== -->
+<!-- ===== Pantalla 💌 Cápsula (v1.5) ===== -->
 <div class="catScreen" data-cat="capsula" role="tabpanel" aria-label="Cápsula">
 <div class="catHead"><div class="catTitle">💌 Cápsula</div><p class="catSub">Tu álbum privado, tu cápsula del tiempo y tu respaldo.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="album">
@@ -583,7 +597,7 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 </section>
 </div>
 
-<!-- ===== Pantalla 🏆 Reto (v1.4) ===== -->
+<!-- ===== Pantalla 🏆 Reto (v1.5) ===== -->
 <div class="catScreen" data-cat="reto" role="tabpanel" aria-label="Reto">
 <div class="catHead"><div class="catTitle">🏆 Reto</div><p class="catSub">Reto de la semana, sellos, capítulos y puntos.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="reto">
@@ -599,25 +613,26 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 <div id="ranking"></div>
 <h3>🏙️ Ranking de la ciudad por barrios</h3>
 <div id="cityRanking"></div>
+<div id="ranking15"></div>
 <div class="row"><button class="btn gold" id="shareResult">💬 Compartir mi resultado</button><button class="btn ghost" id="copyResult">📋 Copiar mi código</button></div>
 <button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
 </div>
 
-<!-- ===== Pantalla 🏪 Negocios (v1.4) ===== -->
+<!-- ===== Pantalla 🏪 Negocios (v1.5) ===== -->
 <div class="catScreen" data-cat="negocios" role="tabpanel" aria-label="Negocios">
 <div class="catHead"><div class="catTitle">🏪 Negocios</div><p class="catSub">El cartel QR de tu negocio, cada negocio por separado.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="negocios">
 <h2>🏪 Negocios en el tiempo</h2>
-<p>Cada negocio cuenta su historia: cómo era su calle, cómo es hoy y cómo sueña mañana. Cada negocio va por separado, con mensualidad accesible propuesta de <b>$149/mes</b>.</p>
-<div class="biz">
-<div class="bizCard"><span>🏪</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · $149/mes</p></div>
-<div class="bizCard"><span>🍞</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · $149/mes</p></div>
-<div class="bizCard"><span>✂️</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · $149/mes</p></div>
-<div class="bizCard"><span>🌮</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · $149/mes</p></div>
+<p>Cada negocio cuenta su historia: cómo era su calle, cómo es hoy y cómo sueña mañana. Cada negocio va por separado, con mensualidad accesible propuesta de <b class="bizPriceTxt">$149/mes</b>.</p>
+<div class="biz" id="bizCards">
+<div class="bizCard"><span>🏪</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · <span class="bizPriceTxt">$149/mes</span></p></div>
+<div class="bizCard"><span>🍞</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · <span class="bizPriceTxt">$149/mes</span></p></div>
+<div class="bizCard"><span>✂️</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · <span class="bizPriceTxt">$149/mes</span></p></div>
+<div class="bizCard"><span>🌮</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · <span class="bizPriceTxt">$149/mes</span></p></div>
 </div>
 <p class="small">Sin negocios inventados y sin descuentos inventados: cada espacio se llena solo con el negocio real que lo pida.</p>
-<h3>🏪 Crea el cartel QR de tu negocio ($149/mes, por separado)</h3>
+<h3>🏪 Crea el cartel QR de tu negocio (<span class="bizPriceTxt">$149/mes</span>, por separado)</h3>
 <p>Escribe el nombre tal como lo quieres en tu cartel. El QR abre <b>tu espejo personalizado</b> y se genera aquí mismo, en tu celular, sin internet.</p>
 <label for="bizName">Nombre de tu negocio</label>
 <input type="text" id="bizName" placeholder="Ejemplo: Panadería La Esquina" maxlength="50">
@@ -629,7 +644,7 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 </section>
 </div>
 
-<!-- ===== Pantalla 🎓 Escuela (v1.4) ===== -->
+<!-- ===== Pantalla 🎓 Escuela (v1.5) ===== -->
 <div class="catScreen" data-cat="escuela" role="tabpanel" aria-label="Escuela">
 <div class="catHead"><div class="catTitle">🎓 Escuela</div><p class="catSub">Misiones para la escuela, hoja para imprimir y certificado.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="escuela">
@@ -652,7 +667,7 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 </section>
 </div>
 
-<!-- ===== Pantalla 👤 Cuenta (v1.4) ===== -->
+<!-- ===== Pantalla 👤 Cuenta (v1.5) ===== -->
 <div class="catScreen" data-cat="cuenta" role="tabpanel" aria-label="Cuenta">
 <div class="catHead"><div class="catTitle">👤 Cuenta</div><p class="catSub">Tu perfil, tus datos, los planes y los créditos.</p><button type="button" class="catBack" data-go="espejo">🪞 Volver al Espejo</button></div>
 <section id="perfil">
@@ -666,29 +681,31 @@ button.topBtn{width:100%;background:#eef6f6;border:2px solid var(--teal);border-
 <p class="small">Borrar es para siempre en este celular: álbum, voces, cápsula, sellos y favoritos de este perfil desaparecen.</p>
 <button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
+<section id="dueno15"></section>
 <section id="planes">
 <h2>💛 Precios justos y accesibles</h2>
-<p>En esta v1.4 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
+<p>En esta v1.5 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
 <div class="plans">
 <div class="plan"><h3>Gratis</h3><div class="price">$0</div><p>Explorar las 20 zonas y la palanca continua del tiempo</p></div>
-<div class="plan hot"><h3>Vecino</h3><div class="price">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
-<div class="plan"><h3>Familia</h3><div class="price">$49<span class="small">/mes</span></div><p>Perfiles para toda la familia</p></div>
-<div class="plan"><h3>Negocio</h3><div class="price">$149<span class="small">/mes</span></div><p>Tu negocio en el tiempo, por separado</p></div>
+<div class="plan hot"><h3>Vecino</h3><div class="price" id="priceVecino">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
+<div class="plan"><h3>Familia</h3><div class="price" id="priceFamilia">$49<span class="small">/mes</span></div><p>Perfiles para toda la familia</p></div>
+<div class="plan"><h3>Negocio</h3><div class="price" id="priceNegocio">$149<span class="small">/mes</span></div><p>Tu negocio en el tiempo, por separado</p></div>
 </div>
+<div id="pagos15"></div>
 <p class="small">Nada de precios altos: ganar por muchos vecinos contentos, no cobrando caro.</p>
 <button type="button" class="topBtn" data-go="espejo">🪞 Volver al Espejo</button>
 </section>
 <section id="creditos">
 <h2>📜 Créditos y honestidad</h2>
 <p>Cada zona se muestra con su <b>recreación fotorrealista original basada en la zona</b>, hecha para esta app: no son fotos históricas ni fotos reales del lugar. Donde una zona solo tiene imagen de hoy, la época se <b>simula con luz y capas</b> sobre la misma recreación, y así se etiqueta en pantalla. El satélite del tiempo combina el río Pánuco en recreación fotorrealista con capas ilustradas del crecimiento. Cualquier dato no confirmado va como «por confirmar». El futuro es escenario «podría».</p>
-<p>🛰️ <b>Satélite real (v1.4)</b>, solo de fuentes públicas con licencia clara: ortofoto nítida, <b>Fuente: INEGI, Ortofotos 1:10 000 (Mapa Digital de México)</b>, términos de libre uso del INEGI (fecha de vuelo por confirmar); base rápida <b>Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</b>, licencia CC BY 4.0 (es 2016–2017, no hoy); respaldo <b>Imagery: NASA EOSDIS GIBS · Landsat WELD courtesy of the U.S. Geological Survey</b>, dominio público. Calles: © <b>OpenStreetMap</b> contributors. Google Maps solo se abre como enlace externo; no copiamos sus imágenes ni las de Esri sin llave. Ubicaciones aproximadas (por confirmar).</p>
-<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.4</p>
+<p>🛰️ <b>Satélite real (v1.5)</b>, solo de fuentes públicas con licencia clara: ortofoto nítida, <b>Fuente: INEGI, Ortofotos 1:10 000 (Mapa Digital de México)</b>, términos de libre uso del INEGI (fecha de vuelo por confirmar); base rápida <b>Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</b>, licencia CC BY 4.0 (es 2016–2017, no hoy); respaldo <b>Imagery: NASA EOSDIS GIBS · Landsat WELD courtesy of the U.S. Geological Survey</b>, dominio público. Calles: © <b>OpenStreetMap</b> contributors. Google Maps solo se abre como enlace externo; no copiamos sus imágenes ni las de Esri sin llave. Ubicaciones aproximadas (por confirmar).</p>
+<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.5</p>
 </section>
-<footer>La Ciudad en el Espejo del Tiempo · v1.4<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
+<footer>La Ciudad en el Espejo del Tiempo · v1.5<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
 <p class="footLinks"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="eliminacion-datos.html">Eliminación de datos</a> · <a href="descarga.html">Descargar la app</a></p></footer>
 </div>
 
-<!-- Barra de categorías v1.4: fija abajo, botones grandes, sin bajar y bajar -->
+<!-- Barra de categorías v1.5: fija abajo, botones grandes, sin bajar y bajar -->
 <div class="catNav" role="tablist" aria-label="Pantallas de la app">
 <button type="button" class="catBtn on" data-go="espejo" role="tab" aria-selected="true" aria-label="Pantalla Espejo"><span class="catIco" aria-hidden="true">🪞</span>Espejo</button>
 <button type="button" class="catBtn" data-go="zonas" role="tab" aria-selected="false" aria-label="Pantalla Zonas"><span class="catIco" aria-hidden="true">🗺️</span>Zonas</button>
@@ -1374,7 +1391,7 @@ window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setT
 
 /* ---------- Arranque ---------- */
 function refreshAll(){render();refreshAlbumUI();renderVoices();renderMissions();renderProfileBar();renderMap()}
-renderProfileList();/* v1.4: el mapa/satélite carga solo al abrir Zonas */
+renderProfileList();/* v1.5: el mapa/satélite carga solo al abrir Zonas */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
  navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
@@ -1455,7 +1472,7 @@ function eraOf(y){return nearestEra(y)}
  try{const n=new URLSearchParams(location.search).get("negocio");
   if(n&&n.trim()){const name=n.trim().slice(0,60);
    const banner=document.createElement("section");banner.id="negocioBanner";
-   banner.innerHTML='<h2>🏪 '+escapeHtml(name)+' en el espejo del tiempo</h2><p>Bienvenido al espejo de <b>'+escapeHtml(name)+'</b>: mira cómo era su calle, cómo es hoy y cómo <b>podría</b> verse mañana. Mueve la palanca de abajo 👇</p><p class="honest">Cada negocio va por separado · $149/mes · sin descuentos inventados: el beneficio lo confirma el propio negocio.</p><div class="row"><button class="btn gold" id="negocioGo">🪞 Ver su calle en el tiempo</button></div>';
+   banner.innerHTML='<h2>🏪 '+escapeHtml(name)+' en el espejo del tiempo</h2><p>Bienvenido al espejo de <b>'+escapeHtml(name)+'</b>: mira cómo era su calle, cómo es hoy y cómo <b>podría</b> verse mañana. Mueve la palanca de abajo 👇</p><p class="honest">Cada negocio va por separado · <span class="bizPriceTxt">$149/mes</span> · sin descuentos inventados: el beneficio lo confirma el propio negocio.</p><div class="row"><button class="btn gold" id="negocioGo">🪞 Ver su calle en el tiempo</button></div>';
    const espSec=$("espejo");espSec.parentNode.insertBefore(banner,espSec);
    $("negocioGo").onclick=()=>{if(window.goCat)goCat("espejo","espejo");toast("🏪 Espejo de "+name)};
    document.title=name+" · La Ciudad en el Espejo del Tiempo";
@@ -1862,10 +1879,10 @@ function qrMatrix(text){
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
    if(!sessionStorage.getItem("espejo_v12_aviso")){sessionStorage.setItem("espejo_v12_aviso","1");
-    toast("✨ ¡Nueva versión v1.4 lista! Cierra y abre la app para verla completita")}});
+    toast("✨ ¡Nueva versión v1.5 lista! Cierra y abre la app para verla completita")}});
  }
  const seen=localStorage.getItem("espejo_version_seen");
- if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.4! Ahora todo va por pantallas fáciles 👇"),900);
+ if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.5! Ahora todo va por pantallas fáciles 👇"),900);
  localStorage.setItem("espejo_version_seen","1.2");
 })();
 </script>
@@ -2285,7 +2302,7 @@ window.__v12Ranking=function(){
  const rows=Object.keys(byZone).map(b=>({b,pts:byZone[b]})).sort((a,b)=>b.pts-a.pts);
  box.innerHTML=(rows.length?rows.map((r,i)=>'<div class="rankRow"><b>'+(i+1)+'.</b><div class="who">🏘️ '+escapeHtml(r.b)+'</div><b>⭐ '+r.pts+"</b></div>").join("")
   :'<p class="small">Todavía no hay perfiles en este celular.</p>')+
-  '<p class="honest">🏙️ Ranking <b>local de este celular</b> por zona (según tu lugar favorito, entre las 20 zonas). No inventamos participantes: solo cuentan los perfiles guardados aquí. El ranking en vivo con servidor llegará después, con permiso y sin inventar gente.</p>';
+  '<p class="honest">🏙️ Ranking <b>local de este celular</b> por zona (según tu lugar favorito, entre las 20 zonas). No inventamos participantes: solo cuentan los perfiles guardados aquí. El ranking en vivo está preparado abajo: se enciende con el servidor, con permiso y sin inventar gente.</p>';
 };
 $("shareResult").onclick=()=>{
  if(!activeProfile){toast("Entra con tu perfil primero 👤");return}
@@ -2387,16 +2404,16 @@ $("voicePlace").innerHTML=Object.keys(PLACES).map(k=>'<option value="'+k+'">'+PL
 $("bibFilter").innerHTML='<option value="">Todos los lugares</option>'+Object.keys(PLACES).map(k=>'<option value="'+k+'">'+PLACES[k].icon+" "+PLACES[k].name+"</option>").join("");
 if(window.__v12Bib)$("bibFilter").onchange=window.__v12Bib;
 preloadPlace(state.place);
-render();renderZoneStamps();/* v1.4: satélite perezoso, solo en Zonas */
+render();renderZoneStamps();/* v1.5: satélite perezoso, solo en Zonas */
 if(activeProfile)renderMissions();
 window.__v13={places:Object.keys(PLACES),artAt:artAt,paintArt:paintArt,meta:ZONE_META,
  etiqueta:ETIQUETA_FOTO,titleOf:titleOf};
 (function(){
  if(localStorage.getItem("espejo_v14_seen")!=="1"){
   localStorage.setItem("espejo_v14_seen","1");localStorage.setItem("espejo_v131_seen","1");
-  setTimeout(()=>toast("✨ ¡v1.4 lista! Toca los botones de abajo para cambiar de pantalla 👇"),1000);
+  setTimeout(()=>toast("✨ ¡v1.5 lista! Panel de dueño 👑 en Cuenta y letra gigante en Espejo 👇"),1000);
  }
- localStorage.setItem("espejo_version_seen","1.4");
+ localStorage.setItem("espejo_version_seen","1.5");
 })();
 
 </script>
@@ -2563,7 +2580,7 @@ window.__voz={leerTexto:window.leerTexto,detener:window.detenerLectura,diagnosti
 
 <script>
 "use strict";
-/* ===== v1.4 · navegación por categorías · © 2026 Héctor Valencia =====
+/* ===== v1.5 · navegación por categorías · © 2026 Héctor Valencia =====
    Una pantalla a la vez. goCat(nombre) cambia de pantalla; goCat(nombre, id)
    además baja hasta esa sección. Los enlaces viejos (#mapa, #album…) siguen
    abriendo su pantalla. No cambia ninguna clave de datos guardados. */
@@ -2608,7 +2625,7 @@ window.__voz={leerTexto:window.leerTexto,detener:window.detenerLectura,diagnosti
 
 <script>
 "use strict";
-/* ===== v1.4 Satélite real legal · © 2026 Héctor Valencia =====
+/* ===== v1.5 Satélite real legal · © 2026 Héctor Valencia =====
    Base rápida: Sentinel-2 cloudless 2016 (EOX/Copernicus, CC BY 4.0).
    Nítida encima: ortofoto INEGI 1:10 000 (libre uso, con crédito).
    Respaldo: Landsat WELD NASA GIBS/USGS (dominio público).
@@ -2810,5 +2827,661 @@ window.SatV14={tileError:tileError,setModo:setModo,render:renderSatMap,
 credito();
 })();
 </script>
+<script>
+/* ===== v1.5 · Panel de dueño 👑 + mejoras · © 2026 Héctor Valencia =====
+   Honesto: el servidor compartido de Héctor ya existe (el mismo de sus
+   otras apps) pero las tablas espejo_* se encienden pegando
+   servidor/schema-espejo.sql en Supabase. Mientras tanto el panel trabaja
+   en modo LOCAL reforzado en este celular y así lo dice en pantalla.
+   El PIN nunca se guarda en claro: en servidor va con bcrypt y en local
+   con sal + SHA-256 repetido. Nunca se pide por chat. */
+(function(){
+"use strict";
+var SB_URL="https://vweddychhwlahzvaeziw.supabase.co", SB_KEY="sb_publishable_C83NrGFHtGO40ve5fly8Iw_7I37UXb1";
+var APP15="https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/";
+function esc(s){return escapeHtml(s==null?"":s)}
+function ls(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet15(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var CFG_DEF={planes:{vecino:29,familia:49,negocio:149},anuncio:"",negocios:[],
+  pagos:{link:"",ult4:"",nota:""},ajustes:{sesionMin:30,gratisPrueba:true}};
+var CFG=JSON.parse(JSON.stringify(CFG_DEF));
+(function(){var c=ls("espejo_owner_cfg",null);if(c)mergeCfg(c)})();
+function mergeCfg(c){
+  if(!c||typeof c!=="object")return;
+  if(c.planes)["vecino","familia","negocio"].forEach(function(k){var n=Number(c.planes[k]);
+    if(isFinite(n)&&n>=0&&n<=100000)CFG.planes[k]=Math.round(n)});
+  if(typeof c.anuncio==="string")CFG.anuncio=c.anuncio.slice(0,300);
+  if(c.anuncio&&typeof c.anuncio==="object"&&typeof c.anuncio.texto==="string")CFG.anuncio=c.anuncio.texto.slice(0,300);
+  if(Array.isArray(c.negocios))CFG.negocios=c.negocios.slice(0,60).filter(function(n){return n&&n.nombre})
+    .map(function(n){return{nombre:String(n.nombre).slice(0,60),zona:String(n.zona||"").slice(0,60),
+      texto:String(n.texto||"").slice(0,160)}});
+  if(c.pagos)CFG.pagos={link:String(c.pagos.link||"").slice(0,300),
+    ult4:String(c.pagos.ult4||"").replace(/\D/g,"").slice(-4),nota:String(c.pagos.nota||"").slice(0,160)};
+  if(c.ajustes)CFG.ajustes={sesionMin:[10,30,60,120].indexOf(Number(c.ajustes.sesionMin))>=0?Number(c.ajustes.sesionMin):30,
+    gratisPrueba:c.ajustes.gratisPrueba!==false};
+}
+/* métricas reales de este celular (contadas, nunca inventadas) */
+(function(){var m=ls("espejo_metrics15",{aperturas:0,primera:null,ultima:null});
+  m.aperturas=(m.aperturas||0)+1;if(!m.primera)m.primera=new Date().toISOString();
+  m.ultima=new Date().toISOString();lsSet15("espejo_metrics15",m)})();
+
+/* ---------- servidor (espejo_*) ---------- */
+var serverState="desconocido"; /* ok | sin-tablas | sin-conexion */
+function sbFetch(path,opts){
+  opts=opts||{};var ctrl=("AbortController" in window)?new AbortController():null;
+  var id=ctrl?setTimeout(function(){ctrl.abort()},9000):null;
+  var h={"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"};
+  return fetch(SB_URL.replace(/\/+$/,"")+path,{method:opts.method||"GET",headers:h,
+    body:opts.body?JSON.stringify(opts.body):undefined,signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){if(id)clearTimeout(id);
+      if(r.status===404){serverState="sin-tablas";var e=new Error("sin-tablas");e.code="sin-tablas";throw e}
+      if(!r.ok){var e2=new Error("servidor "+r.status);e2.code="http";throw e2}
+      serverState="ok";return r.text().then(function(t){return t?JSON.parse(t):null})})
+    .catch(function(e){if(id)clearTimeout(id);
+      if(e&&e.code)throw e;serverState="sin-conexion";var e3=new Error("sin-conexion");e3.code="sin-conexion";throw e3});
+}
+function rpc(nombre,cuerpo){return sbFetch("/rest/v1/rpc/"+nombre,{method:"POST",body:cuerpo||{}})}
+function cargarConfigServidor(){
+  return sbFetch("/rest/v1/espejo_configuracion?select=clave,valor").then(function(rows){
+    if(!Array.isArray(rows))return;
+    rows.forEach(function(row){var o={};o[row.clave]=row.valor;mergeCfg(o)});
+    lsSet15("espejo_owner_cfg",CFG);aplicarCfg();
+  }).catch(function(){/* honesto: quedan valores locales/por defecto */});
+}
+
+/* ---------- aplicar configuración a la app ---------- */
+function aplicarCfg(){
+  var p=CFG.planes;
+  var set=function(id,txt){var el=$(id);if(el)el.innerHTML=txt};
+  set("priceVecino","$"+p.vecino+'<span class="small">/mes</span>');
+  set("priceFamilia","$"+p.familia+'<span class="small">/mes</span>');
+  set("priceNegocio","$"+p.negocio+'<span class="small">/mes</span>');
+  document.querySelectorAll(".bizPriceTxt").forEach(function(el){el.textContent="$"+p.negocio+"/mes"});
+  var an=$("anuncio15");
+  if(an)an.innerHTML=CFG.anuncio?'<section style="border:3px solid var(--gold)"><h2>📣 Aviso del dueño</h2><p>'+esc(CFG.anuncio)+"</p></section>":"";
+  var cards=$("bizCards");
+  if(cards){
+    if(CFG.negocios.length){
+      cards.innerHTML=CFG.negocios.map(function(n){
+        return '<div class="bizCard" style="border-style:solid"><span>🏪</span>'+esc(n.nombre)+
+        '<p class="small">'+esc(n.zona||"Tampico · Madero · Altamira")+" · $"+p.negocio+"/mes</p>"+
+        (n.texto?'<p class="small">'+esc(n.texto)+"</p>":"")+"</div>"}).join("");
+    }
+  }
+  var pg=$("pagos15");
+  if(pg){
+    var link=CFG.pagos.link,ult4=CFG.pagos.ult4;
+    pg.innerHTML='<div class="honest"><b>💳 Pagos:</b> '+
+      (CFG.ajustes.gratisPrueba?"todo <b>gratis en prueba</b> ahorita. ":"")+
+      (link?'<a href="'+esc(link)+'" target="_blank" rel="noopener">Pagar seguro en línea</a>. '
+           :"enlace de cobro <b>por confirmar</b> (se activa con la cuenta segura del dueño). ")+
+      (ult4?"Transferencia a cuenta terminada en <b>····"+esc(ult4)+"</b> (el número completo lo confirma el dueño en persona, nunca va en la app). "
+           :"Datos de transferencia <b>por confirmar</b>. ")+
+      (CFG.pagos.nota?esc(CFG.pagos.nota):"")+"</div>";
+  }
+}
+
+/* ---------- PIN local reforzado (sal + SHA-256 x5000) ---------- */
+function b64(bytes){var s="";bytes.forEach(function(b){s+=String.fromCharCode(b)});return btoa(s)}
+function unb64(s){var bin=atob(s),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
+async function hashLocal(pin,saltB64){
+  var enc=new TextEncoder(),data=enc.encode("espejo-dueno:"+pin);
+  var salt=unb64(saltB64),buf=new Uint8Array(salt.length+data.length);
+  buf.set(salt);buf.set(data,salt.length);
+  var h=await crypto.subtle.digest("SHA-256",buf);
+  for(var i=0;i<5000;i++)h=await crypto.subtle.digest("SHA-256",h);
+  return b64(new Uint8Array(h));
+}
+function pinValido(pin){
+  if(!/^\d{6,8}$/.test(pin))return "El PIN debe ser de 6 a 8 números.";
+  if(/^(\d)\1+$/.test(pin))return "Ese PIN es demasiado fácil (todo el mismo número). Elige otro.";
+  if("0123456789".indexOf(pin)>=0||"9876543210".indexOf(pin)>=0)return "Ese PIN es demasiado fácil (seguido). Elige otro.";
+  return "";
+}
+function localOwner(){return ls("espejo_owner_local",null)}
+async function reclamarLocal(pin){
+  if(localOwner())return false;
+  var salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+  var hash=await hashLocal(pin,salt);
+  return lsSet15("espejo_owner_local",{salt:salt,hash:hash,creado:new Date().toISOString()});
+}
+async function verificarLocal(pin){
+  var o=localOwner();if(!o)return false;
+  return (await hashLocal(pin,o.salt))===o.hash;
+}
+/* bloqueo tras intentos fallidos */
+function bloqueoSeg(){
+  var b=ls("espejo_owner_intentos",{n:0,hasta:0});
+  var e=Math.ceil(((b.hasta||0)-Date.now())/1000);return e>0?e:0;
+}
+function falloPin(){
+  var b=ls("espejo_owner_intentos",{n:0,hasta:0});b.n=(b.n||0)+1;
+  var seg=b.n>=5?Math.min(900,Math.pow(2,b.n-5)*60):0;
+  b.hasta=Date.now()+seg*1000;lsSet15("espejo_owner_intentos",b);return seg;
+}
+function okPin(){try{localStorage.removeItem("espejo_owner_intentos")}catch(e){}}
+
+/* ---------- sesión de dueño (solo memoria, con caducidad) ---------- */
+var sesion={activa:false,pin:null,modo:null,expira:0,timer:null};
+function abrirSesion(pin,modo){
+  sesion.activa=true;sesion.pin=pin;sesion.modo=modo;
+  sesion.expira=Date.now()+CFG.ajustes.sesionMin*60000;okPin();
+  clearInterval(sesion.timer);
+  sesion.timer=setInterval(function(){
+    if(Date.now()>sesion.expira){cerrarSesion("⏰ Tu sesión de dueño caducó. Entra otra vez con tu PIN 👑")}
+    else{var el=$("sesionInfo15");if(el)el.textContent="Sesión de dueño abierta · caduca en "+
+      Math.max(1,Math.round((sesion.expira-Date.now())/60000))+" min · modo "+(sesion.modo==="servidor"?"servidor 🌐":"local en este celular 📱")}},20000);
+  renderDueno();
+}
+function cerrarSesion(msg){
+  sesion.activa=false;sesion.pin=null;sesion.modo=null;clearInterval(sesion.timer);
+  renderDueno();if(msg)toast(msg);
+}
+async function guardarCfg(clave,valor,exito){
+  var o={};o[clave]=valor;mergeCfg(o);lsSet15("espejo_owner_cfg",CFG);aplicarCfg();
+  if(sesion.modo==="servidor"){
+    try{var ok=await rpc("espejo_guardar_config",{p_pin:sesion.pin,p_clave:clave,p_valor:valor});
+      if(ok===true){toast(exito+" 🌐 Guardado en el servidor");return}
+      toast("⚠️ Se guardó en este celular, pero el servidor no lo aceptó (¿PIN cambiado?).");
+    }catch(e){toast("⚠️ Guardado solo en este celular: sin conexión al servidor ahorita.")}
+  }else toast(exito+" 📱 (modo local: se sube al servidor cuando se encienda)");
+}
+
+/* ---------- pantalla del dueño en Cuenta ---------- */
+function renderDueno(){
+  var box=$("dueno15");if(!box)return;
+  if(sesion.activa){box.innerHTML=panelHTML();bindPanel();return}
+  box.innerHTML='<h2>👑 Cuenta del dueño</h2>'+
+    '<p>Esta entrada es solo para <b>Héctor Valencia</b>, dueño y administrador de la app. '+
+    'Los vecinos entran con su perfil normal, arriba.</p>'+
+    '<div class="row"><button class="btn gold" id="btnDueno15" style="font-size:19px">👑 Soy el dueño</button></div>'+
+    '<div id="duenoBox15"></div>';
+  $("btnDueno15").onclick=flujoDueno;
+}
+async function flujoDueno(){
+  var box=$("duenoBox15");if(!box)return;
+  var espera=bloqueoSeg();
+  if(espera>0){box.innerHTML='<p class="honest">⏳ Demasiados intentos. Espera '+espera+' segundos y vuelve a tocar «Soy el dueño».</p>';return}
+  box.innerHTML='<p class="small">👑 Revisando tu cuenta de propietario…</p>';
+  var estado=null;
+  try{estado=await rpc("espejo_estado_dueno",{})}catch(e){estado=null}
+  if(estado===true){formLogin(box,"servidor");return}
+  if(estado===false){formReclamo(box,"servidor");return}
+  /* servidor aún sin tablas o sin conexión: modo local honesto */
+  var nota=serverState==="sin-tablas"
+    ?"🌐 El servidor del panel todavía se está encendiendo (faltan las tablas <b>espejo_*</b>). Mientras tanto tu panel trabaja <b>en este celular</b>, protegido con tu PIN, y se sube al servidor en cuanto se encienda."
+    :"📴 Sin conexión ahorita: tu panel trabaja <b>en este celular</b>, protegido con tu PIN.";
+  if(localOwner())formLogin(box,"local",nota);else formReclamo(box,"local",nota);
+}
+function formReclamo(box,modo,nota){
+  box.innerHTML=(nota?'<p class="honest">'+nota+"</p>":"")+
+   '<form id="formReclamo15"><h3>👑 Crea tu PIN de dueño, Héctor</h3>'+
+   '<p class="small">Elige un PIN fuerte de <b>6 a 8 números</b> que solo tú sepas y repítelo. '+
+   'En cuanto lo guardes, el registro de dueño se <b>cierra para siempre</b>: nadie más podrá reclamarlo. '+
+   'Tu PIN nunca se guarda escrito ni se manda por chat. Guárdalo bien: sin PIN no hay panel.</p>'+
+   '<label for="pinNuevo15">Tu PIN nuevo (6 a 8 números)</label>'+
+   '<input type="password" id="pinNuevo15" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="8" required placeholder="••••••">'+
+   '<label for="pinNuevo2_15">Repite tu PIN</label>'+
+   '<input type="password" id="pinNuevo2_15" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="8" required placeholder="••••••">'+
+   '<div class="row"><button class="btn gold" type="submit">👑 Crear mi cuenta de dueño</button></div></form>';
+  $("formReclamo15").onsubmit=async function(ev){
+    ev.preventDefault();
+    var pin=$("pinNuevo15").value.trim(),pin2=$("pinNuevo2_15").value.trim();
+    var err=pinValido(pin);
+    if(err){toast("⚠️ "+err);return}
+    if(pin!==pin2){toast("⚠️ Los dos PIN no coinciden. Revísalos 👑");return}
+    if(modo==="servidor"){
+      try{var ok=await rpc("espejo_reclamar_dueno",{p_pin:pin});
+        if(ok!==true){toast("⚠️ El registro de dueño ya estaba cerrado. Entra con tu PIN 👑");flujoDueno();return}
+      }catch(e){toast("⚠️ Sin conexión: no se reclamó nada. Inténtalo con internet 👑");return}
+    }else{
+      if(!(await reclamarLocal(pin))){toast("⚠️ El dueño ya estaba reclamado en este celular. Entra con tu PIN 👑");flujoDueno();return}
+    }
+    toast("👑 ¡Listo, dueño! Tu PIN quedó creado y el registro cerrado.");
+    abrirSesion(pin,modo);
+  };
+}
+function formLogin(box,modo,nota){
+  box.innerHTML=(nota?'<p class="honest">'+nota+"</p>":"")+
+   '<form id="formLogin15"><h3>👑 PIN de dueño</h3>'+
+   '<p class="small">El registro de dueño ya está <b>cerrado</b>. Solo entra Héctor con su PIN.</p>'+
+   '<label for="pinLogin15">Escribe tu PIN de dueño</label>'+
+   '<input type="password" id="pinLogin15" inputmode="numeric" autocomplete="current-password" minlength="6" maxlength="8" required placeholder="••••••">'+
+   '<div class="row"><button class="btn gold" type="submit">👑 Entrar a mi panel</button></div></form>';
+  $("formLogin15").onsubmit=async function(ev){
+    ev.preventDefault();
+    if(bloqueoSeg()>0){toast("⏳ Espera "+bloqueoSeg()+" segundos por seguridad");return}
+    var pin=$("pinLogin15").value.trim(),ok=false;
+    try{
+      if(modo==="servidor")ok=(await rpc("espejo_verificar_dueno",{p_pin:pin}))===true;
+      else ok=await verificarLocal(pin);
+    }catch(e){toast("⚠️ Sin conexión para verificar. Inténtalo otra vez 📴");return}
+    if(!ok){var seg=falloPin();
+      toast(seg>0?"🔒 PIN incorrecto. Bloqueado "+seg+" segundos por seguridad":"⚠️ PIN incorrecto, dueño. Revísalo 👑");
+      if(seg>0)flujoDueno();return}
+    toast("👑 ¡Bienvenido, dueño Héctor Valencia!");
+    abrirSesion(pin,modo);
+  };
+}
+
+/* ---------- métricas reales ---------- */
+function metricasLocales(){
+  var perfiles=ls("espejo_v11_profiles",[]);
+  var album=0,voces=0,capsulas=0,sellos=0;
+  (Array.isArray(perfiles)?perfiles:[]).forEach(function(p){
+    var d=ls("espejo_v11_data_"+p.id,{});
+    album+=(d.album||[]).length;voces+=(d.voicesFallback||[]).length;
+    capsulas+=(d.capsules||[]).length;
+    try{sellos+=stampsOf(Object.assign({progress:{places:[],eras:[],done:{}}},d))}catch(e){}
+  });
+  var m=ls("espejo_metrics15",{aperturas:0});
+  return{perfiles:(perfiles||[]).length,album:album,voces:voces,capsulas:capsulas,
+    sellos:sellos,aperturas:m.aperturas||0,
+    historiasPend:(ls("espejo_historias_local",[])).filter(function(h){return h.estado==="pendiente"}).length};
+}
+
+/* ---------- panel ---------- */
+function panelHTML(){
+  var p=CFG.planes,met=metricasLocales();
+  return '<h2>👑 Panel del dueño</h2>'+
+  '<p class="small" id="sesionInfo15">Sesión de dueño abierta · modo '+(sesion.modo==="servidor"?"servidor 🌐":"local en este celular 📱")+'</p>'+
+  (sesion.modo==="local"?'<p class="honest">📱 <b>Modo local honesto:</b> tus precios, anuncio y negocios se guardan en <b>este celular</b> y se reflejan aquí. Cuando se enciendan las tablas <b>espejo_*</b> en tu servidor compartido, desde este mismo panel podrás subir tu PIN y todo se verá en todos los celulares. Nadie más puede reclamar el dueño en tu celular.</p>'+
+   '<div class="row"><button class="btn ghost" id="btnSubirServidor15">🌐 Revisar si el servidor ya se encendió</button></div><div id="subirBox15"></div>':"")+
+  '<h3>📊 Métricas reales (contadas, sin inventar)</h3>'+
+  '<p class="small">En este celular: <b>'+met.perfiles+'</b> perfiles · <b>'+met.sellos+'</b> sellos · <b>'+met.album+'</b> fotos de álbum · <b>'+met.voces+'</b> voces · <b>'+met.capsulas+'</b> cápsulas · <b>'+met.aperturas+'</b> aperturas de la app · <b>'+met.historiasPend+'</b> historias esperando tu aprobación. Negocios publicados: <b>'+CFG.negocios.length+'</b>.</p>'+
+  '<div id="metricasServidor15"><p class="small">Métricas del servidor: '+(sesion.modo==="servidor"?"cargando…":"todavía no encendido (por confirmar).")+'</p></div>'+
+  '<h3>💛 Precios de los planes (solo tú los cambias)</h3>'+
+  '<form id="formPlanes15"><div class="grid2">'+
+  '<div><label for="planVecino15">Vecino ($/mes)</label><input type="number" id="planVecino15" min="0" max="100000" step="1" value="'+p.vecino+'"></div>'+
+  '<div><label for="planFamilia15">Familia ($/mes)</label><input type="number" id="planFamilia15" min="0" max="100000" step="1" value="'+p.familia+'"></div></div>'+
+  '<label for="planNegocio15">Negocio ($/mes, cada negocio por separado)</label><input type="number" id="planNegocio15" min="0" max="100000" step="1" value="'+p.negocio+'">'+
+  '<p class="small">Gratis siempre $0 para explorar. Todo sigue gratis en prueba hasta que tú actives cobros.</p>'+
+  '<div class="row"><button class="btn gold" type="submit">💛 Guardar precios</button></div></form>'+
+  '<h3>📣 Anuncio para todos</h3>'+
+  '<form id="formAnuncio15"><label for="anuncioTxt15">Texto del anuncio (vacío = sin anuncio)</label>'+
+  '<textarea id="anuncioTxt15" maxlength="300" placeholder="Ej. ¡Ya somos más vecinos viajando en el tiempo!">'+esc(CFG.anuncio)+'</textarea>'+
+  '<div class="row"><button class="btn" type="submit">📣 Guardar anuncio</button></div></form>'+
+  '<h3>🏪 Negocios y carteles QR</h3><div id="negociosPanel15"></div>'+
+  '<form id="formNegocio15"><label for="negNombre15">Nombre del negocio real</label>'+
+  '<input type="text" id="negNombre15" maxlength="60" placeholder="Ejemplo: Panadería La Esquina">'+
+  '<label for="negZona15">Zona o colonia</label><input type="text" id="negZona15" maxlength="60" placeholder="Ejemplo: Borreguera, Tampico">'+
+  '<label for="negTexto15">Texto corto (sin descuentos inventados)</label><input type="text" id="negTexto15" maxlength="160" placeholder="Ej. Cuenta la historia de su calle">'+
+  '<div class="row"><button class="btn" type="submit">🏪 Agregar negocio</button></div></form>'+
+  '<p class="small">El cartel QR de cada negocio se crea en la pantalla <b>Negocios</b> escribiendo su nombre. Nada de negocios inventados: solo los reales que te lo pidan.</p>'+
+  '<h3>💳 Enlace de cobro y transferencia</h3>'+
+  '<form id="formPagos15"><label for="pagoLink15">Enlace de cobro seguro (https, por confirmar)</label>'+
+  '<input type="text" id="pagoLink15" maxlength="300" placeholder="Vacío = por confirmar" value="'+esc(CFG.pagos.link)+'">'+
+  '<label for="pagoUlt4_15">Solo últimos 4 números de tu cuenta</label>'+
+  '<input type="text" id="pagoUlt4_15" inputmode="numeric" maxlength="4" placeholder="••••" value="'+esc(CFG.pagos.ult4)+'">'+
+  '<label for="pagoNota15">Nota para vecinos</label><input type="text" id="pagoNota15" maxlength="160" placeholder="Ej. Pregunta por WhatsApp antes de transferir" value="'+esc(CFG.pagos.nota)+'">'+
+  '<p class="small">🔒 Nunca pongas tu cuenta completa en la app ni por chat: solo los últimos 4. Los cobros reales se activan tras tu alta segura de cobro.</p>'+
+  '<div class="row"><button class="btn" type="submit">💳 Guardar pagos</button></div></form>'+
+  '<h3>📚 Historias de abuelos por aprobar</h3><div id="modHistorias15"><p class="small">Cargando…</p></div>'+
+  '<h3>🏙️ Ranking por barrios (moderación)</h3><div id="modRanking15"><p class="small">Cargando…</p></div>'+
+  '<h3>🧲 Kit de primeros negocios y escuelas</h3>'+
+  '<p class="small">Mensajes listos para copiar y pegar cuando <b>tú</b> decidas. Nada se envía solo.</p>'+
+  '<div class="row"><button class="btn ghost" id="kitNegocio15">📋 Copiar mensaje para negocio</button>'+
+  '<button class="btn ghost" id="kitEscuela15">📋 Copiar mensaje para escuela</button></div>'+
+  '<h3>🛟 Respaldo y ajustes</h3>'+
+  '<div class="row"><button class="btn ghost" id="btnRespaldo15">⬇️ Descargar respaldo del panel</button></div>'+
+  '<form id="formAjustes15"><label for="sesionMin15">Tu sesión de dueño caduca en</label>'+
+  '<select id="sesionMin15">'+[10,30,60,120].map(function(n){
+    return '<option value="'+n+'"'+(CFG.ajustes.sesionMin===n?" selected":"")+">"+n+" minutos</option>"}).join("")+"</select>"+
+  '<label><input type="checkbox" id="gratisPrueba15" '+(CFG.ajustes.gratisPrueba?"checked":"")+' style="width:auto"> Todo gratis en prueba</label>'+
+  '<div class="row"><button class="btn" type="submit">⚙️ Guardar ajustes</button></div></form>'+
+  '<h3>🔐 Cambiar mi PIN de dueño</h3>'+
+  '<form id="formPin15"><label for="pinCambio15">PIN nuevo (6 a 8 números)</label>'+
+  '<input type="password" id="pinCambio15" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="8" required placeholder="••••••">'+
+  '<label for="pinCambio2_15">Repite el PIN nuevo</label>'+
+  '<input type="password" id="pinCambio2_15" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="8" required placeholder="••••••">'+
+  '<div class="row"><button class="btn coral" type="submit">🔐 Cambiar PIN</button></div></form>'+
+  '<div class="row"><button class="btn gold" id="btnSalir15" style="font-size:18px">👑 Salir del panel</button></div>';
+}
+function copiar(txt,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(function(){toast(msg)},function(){toast("⚠️ No se pudo copiar")});
+  else toast("⚠️ Tu navegador no dejó copiar");
+}
+var KIT_NEGOCIO="Hola, soy Héctor Valencia, de Tampico. Hice una app llamada «La Ciudad en el Espejo del Tiempo»: tus clientes ven cómo era tu calle en 1950, cómo es hoy y cómo podría verse mañana, con un cartel QR para tu negocio. Cada negocio va por separado, $"+CFG.planes.negocio+"/mes, y ahorita todo está gratis en prueba para que lo veas sin compromiso. ¿Te muestro cómo se vería tu negocio? "+APP15;
+var KIT_ESCUELA="Hola, soy Héctor Valencia. Hice «La Ciudad en el Espejo del Tiempo», una app gratuita en prueba para que los alumnos exploren 20 zonas de Tampico, Madero y Altamira de 1950 a 2100, con misiones por edad, hoja para imprimir y certificado. Las imágenes son recreaciones etiquetadas, no fotos históricas, y el satélite real lleva su crédito. ¿La probamos en una clase? "+APP15;
+function bindPanel(){
+  $("btnSalir15").onclick=function(){cerrarSesion("👑 Saliste de tu panel, dueño. Tu PIN queda guardado solo en tu cabeza.")};
+  $("formPlanes15").onsubmit=function(ev){ev.preventDefault();
+    guardarCfg("planes",{vecino:Number($("planVecino15").value),familia:Number($("planFamilia15").value),
+      negocio:Number($("planNegocio15").value)},"💛 Precios guardados")};
+  $("formAnuncio15").onsubmit=function(ev){ev.preventDefault();
+    guardarCfg("anuncio",{texto:$("anuncioTxt15").value.trim()},"📣 Anuncio guardado")};
+  $("formPagos15").onsubmit=function(ev){ev.preventDefault();
+    var link=$("pagoLink15").value.trim(),ult4=$("pagoUlt4_15").value.replace(/\D/g,"");
+    if(link&&!/^https:\/\//i.test(link)){toast("⚠️ El enlace de cobro debe empezar con https://");return}
+    if(ult4&&ult4.length!==4){toast("⚠️ Solo los últimos 4 números, dueño 🔒");return}
+    guardarCfg("pagos",{link:link,ult4:ult4,nota:$("pagoNota15").value.trim()},"💳 Pagos guardados")};
+  $("formAjustes15").onsubmit=function(ev){ev.preventDefault();
+    guardarCfg("ajustes",{sesionMin:Number($("sesionMin15").value),
+      gratisPrueba:$("gratisPrueba15").checked},"⚙️ Ajustes guardados");
+    sesion.expira=Date.now()+CFG.ajustes.sesionMin*60000};
+  $("formNegocio15").onsubmit=function(ev){ev.preventDefault();
+    var nombre=$("negNombre15").value.trim();if(!nombre){toast("⚠️ Escribe el nombre del negocio 🏪");return}
+    var lista=CFG.negocios.concat([{nombre:nombre,zona:$("negZona15").value.trim(),texto:$("negTexto15").value.trim()}]);
+    guardarCfg("negocios",lista,"🏪 Negocio agregado").then(renderDueno)};
+  $("kitNegocio15").onclick=function(){copiar(KIT_NEGOCIO,"📋 Mensaje para negocio copiado. Tú decides a quién mandarlo 🧲")};
+  $("kitEscuela15").onclick=function(){copiar(KIT_ESCUELA,"📋 Mensaje para escuela copiado. Tú decides a quién mandarlo 🎓")};
+  $("btnRespaldo15").onclick=function(){
+    var datos={formato:"espejo-panel-dueno-v15",fecha:new Date().toISOString(),config:CFG,
+      metricasLocales:metricasLocales()};
+    var b=new Blob([JSON.stringify(datos,null,2)],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download="respaldo-panel-espejo.json";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+    toast("🛟 Respaldo del panel descargado (sin tu PIN)")};
+  $("formPin15").onsubmit=async function(ev){ev.preventDefault();
+    var pin=$("pinCambio15").value.trim(),pin2=$("pinCambio2_15").value.trim();
+    var err=pinValido(pin);if(err){toast("⚠️ "+err);return}
+    if(pin!==pin2){toast("⚠️ Los dos PIN no coinciden 👑");return}
+    if(sesion.modo==="servidor"){
+      try{var ok=await rpc("espejo_cambiar_pin_dueno",{p_pin:sesion.pin,p_nuevo:pin});
+        if(ok!==true){toast("⚠️ No se cambió: tu PIN actual ya no coincide");return}
+      }catch(e){toast("⚠️ Sin conexión: no se cambió nada");return}
+    }else{
+      var salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+      lsSet15("espejo_owner_local",{salt:salt,hash:await hashLocal(pin,salt),
+        creado:(localOwner()||{}).creado||new Date().toISOString()});
+    }
+    sesion.pin=pin;toast("🔐 PIN de dueño cambiado. Guárdalo bien 👑")};
+  var subir=$("btnSubirServidor15");
+  if(subir)subir.onclick=async function(){
+    var box=$("subirBox15");box.innerHTML='<p class="small">🌐 Revisando tu servidor…</p>';
+    var estado=null;try{estado=await rpc("espejo_estado_dueno",{})}catch(e){}
+    if(estado===false){
+      box.innerHTML='<p class="honest">✅ ¡Tu servidor ya se encendió y el dueño aún no está reclamado ahí! Escribe tu PIN para subirlo y cerrar el registro en el servidor.</p>'+
+      '<form id="formSubir15"><label for="pinSubir15">Tu PIN de dueño</label>'+
+      '<input type="password" id="pinSubir15" inputmode="numeric" minlength="6" maxlength="8" required placeholder="••••••">'+
+      '<div class="row"><button class="btn gold" type="submit">🌐 Subir mi PIN al servidor</button></div></form>';
+      $("formSubir15").onsubmit=async function(ev){ev.preventDefault();
+        var pin=$("pinSubir15").value.trim();
+        if(!(await verificarLocal(pin))){toast("⚠️ Ese PIN no coincide con el de este celular 👑");return}
+        try{var ok=await rpc("espejo_reclamar_dueno",{p_pin:pin});
+          if(ok!==true){toast("⚠️ El registro en servidor ya estaba cerrado");return}
+          sesion.modo="servidor";sesion.pin=pin;
+          await guardarCfg("planes",CFG.planes,"💛 Precios");
+          await guardarCfg("anuncio",{texto:CFG.anuncio},"📣 Anuncio");
+          await guardarCfg("negocios",CFG.negocios,"🏪 Negocios");
+          await guardarCfg("pagos",CFG.pagos,"💳 Pagos");
+          toast("👑 ¡Listo! Tu dueño ya vive en el servidor y el registro quedó cerrado 🌐");
+          renderDueno();
+        }catch(e){toast("⚠️ Sin conexión: no se subió nada")}};
+    }else if(estado===true){
+      box.innerHTML='<p class="honest">🌐 El servidor ya tiene dueño reclamado. Si eres tú, sal del panel y entra otra vez: te pedirá tu PIN del servidor.</p>';
+    }else{
+      box.innerHTML='<p class="honest">📱 Todavía no: faltan las tablas <b>espejo_*</b> en tu servidor (se pegan una sola vez en Supabase) o no hay internet. Tu panel local sigue trabajando.</p>';
+    }};
+  renderNegociosPanel();renderModeracion();metricasServidor();
+}
+function renderNegociosPanel(){
+  var box=$("negociosPanel15");if(!box)return;
+  if(!CFG.negocios.length){box.innerHTML='<p class="small">Todavía no hay negocios reales publicados. Los espacios de la pantalla Negocios dicen «TU NEGOCIO AQUÍ» sin inventar ninguno.</p>';return}
+  box.innerHTML=CFG.negocios.map(function(n,i){
+    return '<div class="rankRow"><div class="who">🏪 '+esc(n.nombre)+'<br><span class="small">'+esc(n.zona)+"</span></div>"+
+    '<button class="btn ghost smallBtn" data-qr15="'+i+'">🖨️ Cartel QR</button>'+
+    '<button class="btn coral smallBtn" data-delneg15="'+i+'">Borrar</button></div>'}).join("");
+  box.querySelectorAll("[data-delneg15]").forEach(function(b){b.onclick=function(){
+    var lista=CFG.negocios.slice();lista.splice(Number(b.dataset.delneg15),1);
+    guardarCfg("negocios",lista,"🏪 Negocio borrado").then(renderDueno)}});
+  box.querySelectorAll("[data-qr15]").forEach(function(b){b.onclick=function(){
+    var n=CFG.negocios[Number(b.dataset.qr15)];
+    var go=document.querySelector('[data-go="negocios"].catBtn');if(go)go.click();
+    setTimeout(function(){var inp=$("bizName");if(inp){inp.value=n.nombre;
+      var mk=$("bizMake");if(mk)mk.click()}},350)}});
+}
+async function metricasServidor(){
+  var el=$("metricasServidor15");if(!el||sesion.modo!=="servidor")return;
+  try{var m=await rpc("espejo_metricas",{p_pin:sesion.pin});
+    if(m)el.innerHTML='<p class="small">🌐 Servidor: dueño desde <b>'+esc(String(m.dueno_desde||"").slice(0,10))+
+      '</b> · <b>'+Number(m.historias_pendientes||0)+'</b> historias por aprobar · <b>'+
+      Number(m.historias_aprobadas||0)+'</b> aprobadas · <b>'+Number(m.ranking_entradas||0)+
+      '</b> entradas de ranking. Contadas en el servidor, sin inventar.</p>';
+  }catch(e){el.innerHTML='<p class="small">🌐 Métricas del servidor: sin conexión ahorita.</p>'}
+}
+
+/* ---------- historias compartidas + moderación ---------- */
+function historiasLocales(){return ls("espejo_historias_local",[])}
+async function renderModeracion(){
+  var box=$("modHistorias15"),rk=$("modRanking15");if(!box)return;
+  var pend=historiasLocales().filter(function(h){return h.estado==="pendiente"});
+  var html="";
+  if(sesion.modo==="servidor"){
+    try{var rows=await rpc("espejo_historias_pendientes",{p_pin:sesion.pin});
+      if(Array.isArray(rows)&&rows.length)html+=rows.map(function(h){
+        return '<div class="voiceItem"><b>📚 '+esc(h.titulo)+'</b><p class="small">'+esc(h.zona||"")+" · "+esc(h.autor||"vecino")+'</p><p>'+esc(h.texto)+'</p>'+
+        '<div class="row"><button class="btn smallBtn" data-aprobar15="'+esc(h.id)+'">✅ Aprobar</button>'+
+        '<button class="btn coral smallBtn" data-rechazar15="'+esc(h.id)+'">🚫 Rechazar</button></div></div>'}).join("");
+    }catch(e){}
+  }
+  html+=pend.map(function(h){
+    return '<div class="voiceItem"><b>📚 '+esc(h.titulo)+'</b> <span class="small">(en este celular)</span><p class="small">'+esc(h.zona||"")+" · "+esc(h.autor||"vecino")+'</p><p>'+esc(h.texto)+'</p>'+
+    '<div class="row"><button class="btn smallBtn" data-aprobarlocal15="'+esc(h.id)+'">✅ Aprobar</button>'+
+    '<button class="btn coral smallBtn" data-rechazarlocal15="'+esc(h.id)+'">🚫 Rechazar</button></div></div>'}).join("");
+  box.innerHTML=html||'<p class="small">No hay historias esperando. Cuando un vecino comparta una con permiso, aquí la apruebas o la rechazas. Nada se publica sin tu visto bueno 👑</p>';
+  box.querySelectorAll("[data-aprobar15],[data-rechazar15]").forEach(function(b){b.onclick=async function(){
+    var aprobar=b.hasAttribute("data-aprobar15");
+    try{await rpc("espejo_moderar_historia",{p_pin:sesion.pin,
+      p_id:aprobar?b.dataset.aprobar15:b.dataset.rechazar15,p_estado:aprobar?"aprobada":"rechazada"});
+      toast(aprobar?"✅ Historia aprobada y publicada":"🚫 Historia rechazada");renderModeracion();cargarHistoriasPublicas();
+    }catch(e){toast("⚠️ Sin conexión: no se moderó nada")}}});
+  box.querySelectorAll("[data-aprobarlocal15],[data-rechazarlocal15]").forEach(function(b){b.onclick=function(){
+    var aprobar=b.hasAttribute("data-aprobarlocal15");
+    var id=aprobar?b.dataset.aprobarlocal15:b.dataset.rechazarlocal15;
+    var lista=historiasLocales().map(function(h){if(h.id===id)h.estado=aprobar?"aprobada":"rechazada";return h});
+    lsSet15("espejo_historias_local",lista);
+    toast(aprobar?"✅ Historia aprobada en este celular":"🚫 Historia rechazada");
+    renderModeracion();cargarHistoriasPublicas()}});
+  if(rk){
+    if(sesion.modo==="servidor"){
+      try{var rows2=await sbFetch("/rest/v1/espejo_ranking?select=id,nombre,barrio,puntos&order=puntos.desc&limit=20");
+        rk.innerHTML=(Array.isArray(rows2)&&rows2.length)?rows2.map(function(r){
+          return '<div class="rankRow"><div class="who">🏘️ '+esc(r.barrio)+" · "+esc(r.nombre)+'</div><b>⭐ '+Number(r.puntos)+'</b>'+
+          '<button class="btn coral smallBtn" data-delrank15="'+esc(r.id)+'">Borrar</button></div>'}).join("")
+          :'<p class="small">Ranking del servidor vacío todavía: nadie ha publicado sus puntos (y no inventamos participantes).</p>';
+        rk.querySelectorAll("[data-delrank15]").forEach(function(b){b.onclick=async function(){
+          try{await rpc("espejo_borrar_ranking",{p_pin:sesion.pin,p_id:b.dataset.delrank15});
+            toast("🏙️ Entrada borrada del ranking");renderModeracion()}catch(e){toast("⚠️ Sin conexión")}}});
+      }catch(e){rk.innerHTML='<p class="small">Ranking del servidor: sin conexión ahorita.</p>'}
+    }else rk.innerHTML='<p class="small">El ranking en vivo se enciende con las tablas <b>espejo_*</b> en tu servidor. Hoy el ranking de la pantalla Reto es local y así lo dice, sin participantes inventados.</p>';
+  }
+}
+async function cargarHistoriasPublicas(){
+  var box=$("historiasPublicas15");if(!box)return;
+  var items=historiasLocales().filter(function(h){return h.estado==="aprobada"});
+  var servidor=false;
+  try{var rows=await sbFetch("/rest/v1/espejo_historias?select=titulo,zona,autor,texto,creado&estado=eq.aprobada&order=creado.desc&limit=30");
+    if(Array.isArray(rows)){items=rows.concat(items);servidor=true}
+  }catch(e){}
+  box.innerHTML=(items.length?items.map(function(h){
+    return '<div class="voiceItem"><b>📚 '+esc(h.titulo)+'</b><p class="small">'+esc(h.zona||"")+" · contó "+esc(h.autor||"un vecino")+" · con permiso ✅</p><p>"+esc(h.texto)+"</p></div>"}).join("")
+    :'<p class="small">Todavía no hay historias compartidas aprobadas. La primera puede ser la de tu abuelo, con su permiso 💛</p>')+
+    '<p class="small">'+(servidor?"🌐 Biblioteca compartida encendida: solo se ven historias aprobadas por el dueño."
+      :"📱 Biblioteca compartida preparada: hoy las historias viven en este celular hasta que se encienda el servidor; nada se publica sin permiso ni sin aprobación del dueño.")+"</p>";
+}
+function renderHistorias(){
+  var box=$("historias15");if(!box)return;
+  box.innerHTML='<h3>🌐 Biblioteca compartida de abuelos</h3><div id="historiasPublicas15"><p class="small">Cargando historias aprobadas…</p></div>'+
+  '<form id="formHistoria15"><h3>✍️ Comparte una historia real</h3>'+
+  '<p class="small">Solo historias reales y <b>con permiso</b> de quien la cuenta. El dueño la revisa antes de publicarla. Los ejemplos de arriba dicen EJEMPLO y nunca son testimonios.</p>'+
+  '<label for="histTitulo15">Título</label><input type="text" id="histTitulo15" maxlength="80" placeholder="Ej. La esquina de mi abuelo en 1960">'+
+  '<label for="histZona15">Zona o colonia</label><input type="text" id="histZona15" maxlength="60" placeholder="Ej. Borreguera, Tampico">'+
+  '<label for="histAutor15">¿Quién la cuenta? (nombre o apodo)</label><input type="text" id="histAutor15" maxlength="40" placeholder="Ej. Don Pedro">'+
+  '<label for="histTexto15">La historia</label><textarea id="histTexto15" maxlength="1200" placeholder="Cuéntala como te la contaron…"></textarea>'+
+  '<label><input type="checkbox" id="histPermiso15" style="width:auto"> Tengo permiso de quien cuenta esta historia para compartirla</label>'+
+  '<div class="row"><button class="btn gold" type="submit">📚 Enviar a revisión del dueño</button></div></form>';
+  cargarHistoriasPublicas();
+  $("formHistoria15").onsubmit=async function(ev){ev.preventDefault();
+    var titulo=$("histTitulo15").value.trim(),texto=$("histTexto15").value.trim();
+    if(!titulo||texto.length<20){toast("⚠️ Ponle título y cuenta la historia con más detalle 📚");return}
+    if(!$("histPermiso15").checked){toast("⚠️ Sin permiso no se comparte, socio 💛");return}
+    var h={titulo:titulo,zona:$("histZona15").value.trim(),autor:$("histAutor15").value.trim()||"vecino",texto:texto};
+    try{var ok=await rpc("espejo_enviar_historia",{p_titulo:h.titulo,p_zona:h.zona,p_autor:h.autor,p_texto:h.texto});
+      if(ok===true){toast("📚 ¡Historia enviada! El dueño la revisa y, si la aprueba, se publica 👑");ev.target.reset();return}
+      throw new Error("no");
+    }catch(e){
+      var lista=historiasLocales();
+      lista.unshift(Object.assign({id:"h"+Date.now().toString(36),estado:"pendiente",
+        creado:new Date().toISOString()},h));
+      lsSet15("espejo_historias_local",lista.slice(0,50));
+      toast("📚 Historia guardada en este celular, esperando aprobación del dueño (servidor aún por encender)");
+      ev.target.reset();
+    }};
+}
+
+/* ---------- ranking en vivo (opt-in, sin inventar gente) ---------- */
+function renderRanking15(){
+  var box=$("ranking15");if(!box)return;
+  box.innerHTML='<h3>🌐 Ranking en vivo por barrios</h3><div id="rankingVivo15"><p class="small">Revisando servidor…</p></div>'+
+  '<p class="small">Publicar es <b>voluntario</b>: solo tu nombre de juego, tu barrio y tus puntos. Sin correos ni teléfonos. El dueño puede borrar entradas tramposas.</p>'+
+  '<div class="row"><button class="btn gold" id="btnPublicarRanking15">🏙️ Publicar mis puntos en el ranking</button></div>';
+  cargarRankingVivo();
+  $("btnPublicarRanking15").onclick=async function(){
+    if(typeof activeProfile==="undefined"||!activeProfile){toast("Entra con tu perfil primero 👤");return}
+    var fav=(data.favorites||[])[0]||"colonia";
+    var barrio=fav==="colonia"&&data.colonia?data.colonia:(PLACES[fav]?PLACES[fav].name:"Mi colonia");
+    var nombre=activeProfile.name||"Vecino";
+    var id=ls("espejo_ranking_id",null);
+    if(!id){id="r"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);lsSet15("espejo_ranking_id",id)}
+    try{var ok=await rpc("espejo_publicar_ranking",{p_id:id,p_nombre:nombre,p_barrio:barrio,p_puntos:pointsOf(data)});
+      if(ok===true){toast("🏙️ ¡Puntos publicados en el ranking en vivo!");cargarRankingVivo();return}
+      throw new Error("no");
+    }catch(e){toast("📱 El ranking en vivo aún se está encendiendo en el servidor. Tus puntos siguen en el ranking local de arriba, sin inventar participantes.")}};
+}
+async function cargarRankingVivo(){
+  var box=$("rankingVivo15");if(!box)return;
+  try{var rows=await sbFetch("/rest/v1/espejo_ranking?select=nombre,barrio,puntos&order=puntos.desc&limit=20");
+    if(Array.isArray(rows)&&rows.length){
+      var porBarrio={};rows.forEach(function(r){porBarrio[r.barrio]=(porBarrio[r.barrio]||0)+Number(r.puntos||0)});
+      var lista=Object.keys(porBarrio).map(function(b){return{b:b,pts:porBarrio[b]}}).sort(function(a,b){return b.pts-a.pts});
+      box.innerHTML=lista.map(function(r,i){return '<div class="rankRow"><b>'+(i+1)+'.</b><div class="who">🏘️ '+esc(r.b)+'</div><b>⭐ '+r.pts+"</b></div>"}).join("")+
+      '<p class="small">🌐 En vivo desde el servidor: solo vecinos reales que publicaron sus puntos.</p>';
+    }else box.innerHTML='<p class="small">🌐 Servidor encendido y ranking vacío: sé el primero en publicar tus puntos. Sin participantes inventados.</p>';
+  }catch(e){box.innerHTML='<p class="small">📱 Ranking en vivo <b>preparado</b>: se enciende al pegar las tablas <b>espejo_*</b> en el servidor compartido. Hoy manda el ranking local de arriba, honesto y sin gente inventada.</p>'}
+}
+
+/* ---------- mejoras: modo abuelo, compartir, mi esquina ---------- */
+function aplicarAbuelo(on){
+  document.body.classList.toggle("abuelo15",!!on);
+  lsSet15("espejo_abuelo15",!!on);
+  document.querySelectorAll("[data-abuelo15]").forEach(function(b){
+    b.textContent=on?"👵 Letra gigante: SÍ (toca para quitar)":"👵 Letra gigante para abuelos"});
+}
+function renderMejoras(){
+  var box=$("mejoras15");if(!box)return;
+  box.innerHTML='<h2>✨ Mejoras v1.5</h2>'+
+  '<p>Panel de dueño 👑 en <b>Cuenta</b>, letra gigante, compartir con imagen y tu esquina con satélite real. Todo gratis en prueba.</p>'+
+  '<div class="row"><button class="btn gold" data-abuelo15>👵 Letra gigante para abuelos</button></div>'+
+  '<div class="row"><button class="btn" id="btnCompartirImg15">📸 Compartir mi espejo con imagen</button>'+
+  '<button class="btn ghost" id="btnWhats15">💬 Compartir por WhatsApp</button></div>'+
+  '<p class="small" id="compartirEstado15"></p>';
+  box.querySelector("[data-abuelo15]").onclick=function(){
+    aplicarAbuelo(!document.body.classList.contains("abuelo15"));
+    toast(document.body.classList.contains("abuelo15")?"👵 Letra gigante puesta. ¡A leer cómodo!":"👵 Letra normal otra vez")};
+  $("btnWhats15").onclick=function(){
+    var txt=textoCompartir();
+    window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")};
+  $("btnCompartirImg15").onclick=compartirImagen;
+  aplicarAbuelo(ls("espejo_abuelo15",false));
+}
+function textoCompartir(){
+  var zona=(typeof state!=="undefined"&&PLACES[state.place])?PLACES[state.place].name:"Tampico";
+  var anio=(typeof state!=="undefined")?state.year:2026;
+  return "🪞🏙️ Mira "+zona+" en "+anio+" en «La Ciudad en el Espejo del Tiempo»: viaja de 1950 a 2100 por 20 zonas de Tampico, Madero y Altamira. Gratis para explorar 💛 "+APP15;
+}
+async function compartirImagen(){
+  var estado=$("compartirEstado15");
+  try{
+    var zona=(typeof state!=="undefined"&&PLACES[state.place])?PLACES[state.place]:{name:"Tampico",icon:"🏙️"};
+    var anio=(typeof state!=="undefined")?state.year:2026;
+    var cv=document.createElement("canvas");cv.width=1080;cv.height=1080;
+    var ctx=cv.getContext("2d");
+    ctx.fillStyle="#073b4c";ctx.fillRect(0,0,1080,1080);
+    try{var im=new Image();im.src="arte/portada.webp";await im.decode();
+      var s=Math.max(1080/im.naturalWidth,700/im.naturalHeight);
+      ctx.drawImage(im,(1080-im.naturalWidth*s)/2,0,im.naturalWidth*s,im.naturalHeight*s);
+    }catch(e){}
+    ctx.fillStyle="rgba(7,59,76,.92)";ctx.fillRect(0,700,1080,380);
+    ctx.fillStyle="#ffb703";ctx.textAlign="center";ctx.font="900 64px system-ui,sans-serif";
+    ctx.fillText(zona.icon+" "+zona.name,540,800);
+    ctx.fillStyle="#fff";ctx.font="800 54px system-ui,sans-serif";
+    ctx.fillText("en el año "+anio,540,875);
+    ctx.font="700 38px system-ui,sans-serif";
+    ctx.fillText("La Ciudad en el Espejo del Tiempo",540,950);
+    ctx.font="600 32px system-ui,sans-serif";ctx.fillStyle="#cfe8ec";
+    ctx.fillText("Recreación original basada en la zona · © 2026 Héctor Valencia",540,1010);
+    var blob=await new Promise(function(res){cv.toBlob(res,"image/png")});
+    var file=new File([blob],"mi-espejo-del-tiempo.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:"La Ciudad en el Espejo del Tiempo",text:textoCompartir()});
+      if(estado)estado.textContent="📸 Imagen compartida. ¡Gracias por correr la voz, socio!";
+    }else{
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+      a.download="mi-espejo-del-tiempo.png";a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      if(estado)estado.textContent="📸 Imagen descargada: mándala por WhatsApp junto con el enlace de la app.";
+      toast("📸 Imagen lista para compartir por WhatsApp");
+    }
+  }catch(e){if(estado)estado.textContent="⚠️ No se pudo crear la imagen ahorita. Usa el botón de WhatsApp de al lado."}
+}
+function renderMiEsquina(){
+  var box=$("miEsquina15");if(!box)return;
+  box.innerHTML='<h3>📍 Mi esquina en el tiempo</h3>'+
+  '<p class="small">Con tu permiso, el GPS busca tu zona más cercana de las 20 y te muestra la <b>foto real del INEGI</b> de tu esquina. Tu ubicación no se guarda ni se manda a ningún servidor.</p>'+
+  '<div class="row"><button class="btn gold" id="btnMiEsquina15">📍 Ver mi esquina</button></div>'+
+  '<div id="miEsquinaBox15"></div>';
+  $("btnMiEsquina15").onclick=function(){
+    var out=$("miEsquinaBox15");
+    if(!navigator.geolocation){out.innerHTML='<p class="honest">⚠️ Este celular no dio GPS. Elige tu zona en la lista de arriba 🗺️</p>';return}
+    out.innerHTML='<p class="small">📍 Buscando tu esquina… acepta el permiso de ubicación.</p>';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude,lon=pos.coords.longitude,mejor=null,dist=1e9;
+      Object.keys(COORDS).forEach(function(k){var c=COORDS[k];if(!c)return;
+        var d=Math.hypot(lat-c[0],lon-c[1]);if(d<dist){dist=d;mejor=k}});
+      var km=(dist*111).toFixed(1);
+      var url=(window.SatV14&&SatV14.inegiURL)?SatV14.inegiURL(lat,lon,16,720,468):"";
+      out.innerHTML='<p class="honest">📍 Tu zona más cercana es <b>'+esc(PLACES[mejor].icon+" "+PLACES[mejor].name)+
+        '</b> (a unos '+km+' km, aproximado). Abajo, la foto real de tu esquina:</p>'+
+        (url?'<img src="'+esc(url)+'" alt="Ortofoto real del INEGI de tu esquina" style="width:100%;border-radius:18px;border:3px solid var(--navy)" '+
+          'onerror="this.outerHTML=\'<p class=honest>🛰️ La foto del INEGI no cargó ahorita (necesita internet). Toca tu zona en el mapa de arriba.</p>\'">':'')+
+        '<p class="small">Fuente: INEGI, Ortofotos 1:10 000 (Mapa Digital de México), fecha de vuelo por confirmar. Tu ubicación no se guardó.</p>'+
+        '<div class="row"><button class="btn" id="btnIrZona15">🪞 Ver '+esc(PLACES[mejor].name)+' en el tiempo</button></div>';
+      $("btnIrZona15").onclick=function(){
+        if(typeof selectPlace==="function")selectPlace(mejor,true);
+        var go=document.querySelector('[data-go="espejo"].catBtn');if(go)go.click()};
+    },function(){out.innerHTML='<p class="honest">⚠️ No diste permiso de ubicación y no pasa nada: elige tu zona en la lista de arriba 🗺️</p>'},
+    {enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  };
+}
+/* comparador: línea divisoria + etiquetas claras */
+function mejorarComparador(){
+  var box=$("satCompare"),range=$("satCompareRange");
+  if(!box||!range||$("satCompareLine"))return;
+  var line=document.createElement("div");line.id="satCompareLine";
+  line.style.cssText="position:absolute;top:0;bottom:0;width:4px;background:#ffb703;z-index:2;left:50%;box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none";
+  var lab=document.createElement("div");
+  lab.style.cssText="position:absolute;top:8px;left:8px;right:8px;z-index:2;display:flex;justify-content:space-between;pointer-events:none;font-weight:900;font-size:13px";
+  lab.innerHTML='<span style="background:rgba(7,59,76,.88);color:#fff;border-radius:999px;padding:5px 12px">🛰️ Foto real INEGI</span>'+
+    '<span style="background:rgba(255,183,3,.95);color:#4a3200;border-radius:999px;padding:5px 12px">🪞 Época (recreación)</span>';
+  box.appendChild(line);box.appendChild(lab);
+  var pinta=function(){line.style.left=range.value+"%"};
+  range.addEventListener("input",pinta);pinta();
+  var nota=document.createElement("p");nota.className="small";
+  nota.innerHTML="👆 Desliza el control: a la izquierda la <b>foto real</b> de hoy (INEGI) y a la derecha la <b>recreación de la época</b> elegida en el Espejo. Antes / después sin mentiras: cada lado dice qué es.";
+  range.parentNode.insertBefore(nota,range.nextSibling);
+}
+
+/* ---------- arranque v1.5 ---------- */
+aplicarCfg();renderDueno();renderMejoras();renderMiEsquina();
+renderHistorias();renderRanking15();mejorarComparador();
+cargarConfigServidor();
+window.__v15={cfg:function(){return CFG},sesion:function(){return{activa:sesion.activa,modo:sesion.modo}},
+  servidor:function(){return serverState}};
+})();
+</script>
+
 </body>
 </html>
