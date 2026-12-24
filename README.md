@@ -1,14 +1,18 @@
-# La Ciudad en el Espejo del Tiempo · v1.3 «fotorrealista»
+# La Ciudad en el Espejo del Tiempo · v1.3.1 «voz de lectura arreglada»
 
 Invento original de **Héctor Valencia** · © 2026 Héctor Valencia · Todos los derechos reservados.
 
 App para mirar Tampico, Ciudad Madero y Altamira en el espejo del tiempo:
 palanca continua 1950 ← 1980 ← HOY (2026) → 2050 → 2100, con **20 zonas**
-que cambian poco a poco, sin cortes. En la v1.3 de prueba **todo es gratis**;
+que cambian poco a poco, sin cortes. En la v1.3.1 de prueba **todo es gratis**;
 planes accesibles propuestos: Gratis $0 · Vecino $29/mes · Familia $49/mes ·
 Negocio $149/mes (cada negocio por separado).
 
-## Qué trae la v1.3 (sobre la v1.2, sin perder datos ni perfiles)
+## Qué trae la v1.3.1 (arreglo de voz sobre la v1.3, sin perder datos ni perfiles)
+
+- **Voz de lectura arreglada**: botón grande «🔊 Escuchar la historia» junto a la palanca (alterna a «⏹ Detener lectura»), panel «Probar la voz» con diagnóstico honesto y pasos si el celular no trae motor en español, y texto en letra grande de respaldo. En el APK la voz es **nativa de Android** (puente `AndroidTTS`, es-MX); en web/iPhone espera las voces de verdad (`voiceschanged`) y elige es-MX. Biblioteca y descripciones usan la misma función `leerTexto`.
+
+## Qué trajo la v1.3 (sobre la v1.2, sin perder datos ni perfiles)
 
 1. **20 zonas/colonias fotorrealistas**: las 10 de la v1.2 + Zona Dorada,
    Laguna del Chairel, Universidad, Ciudad Madero centro, Altamira centro,
@@ -47,28 +51,28 @@ aproximadas; terceros solo públicos/con permiso y crédito (OpenStreetMap).
 
 ## Archivos
 
-- `index.html` — la app v1.3 (ligera; el arte vive en `arte/`).
+- `index.html` — la app v1.3.1 (ligera; el arte vive en `arte/`).
 - `arte/*.webp` + `arte/mini/*.webp` — 37 recreaciones fotorrealistas
   originales (960-1280 px) y miniaturas de las 20 zonas, carga perezosa.
   En el repo viajan como base64 en partes (`assets*.b64.json`,
   `apk*.b64`) y GitHub Actions las restaura al publicar (el conector de
   subida solo acepta texto UTF-8 y rechaza cuerpos grandes).
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png` — instalable.
-- `descarga.html` — página de descarga Android/iPhone (v1.3, con portada).
+- `descarga.html` — página de descarga Android/iPhone (v1.3.1, con portada).
 - `privacidad.html`, `terminos.html`, `eliminacion-datos.html`.
-- `sw.js` — caché offline v1.3 (núcleo + portada precargados; el arte de
+- `sw.js` — caché offline v1.3.1 (núcleo + portada precargados; el arte de
   cada zona se guarda al primer uso; tiles del mapa no se cachean).
 - `qr-la-ciudad-en-el-espejo-del-tiempo.png`,
-  `cartel-la-ciudad-en-el-espejo-del-tiempo.png` — QR/cartel v1.3 con portada.
+  `cartel-la-ciudad-en-el-espejo-del-tiempo.png` — QR/cartel v1.3 con portada (sigue válido).
 - `AUTORIA.md`, `LICENSE`, `kit-para-compartir.md`.
 
 ## Publicación
 
 - App web / iPhone: https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/
-- APK Android v1.3: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.3/la-ciudad-en-el-espejo-del-tiempo.apk
-  (versionCode 4, firmado con la misma llave fija de esta app, guardada fuera
+- APK Android v1.3.1: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.3.1/la-ciudad-en-el-espejo-del-tiempo.apk
+  (versionCode 5, firmado con la misma llave fija de esta app, guardada fuera
   del repo; trae las 20 zonas adentro y funciona sin internet).
 - Repo: `elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app`
-  (GitHub Pages desde `main` vía Actions, release `v1.3`).
+  (GitHub Pages desde `main` vía Actions, release `v1.3.1`).
 - Google: registrado a nombre de Héctor Valencia y encendido.
   Facebook: sigue «en registro».

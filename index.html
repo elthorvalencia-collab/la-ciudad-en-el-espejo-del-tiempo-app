@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073b4c">
 <meta name="description" content="La Ciudad en el Espejo del Tiempo: mira 20 zonas de Tampico, Ciudad Madero y Altamira de 1950 a 2100 con recreaciones fotorrealistas originales. Invento original de Héctor Valencia.">
-<title>La Ciudad en el Espejo del Tiempo · v1.3</title>
+<title>La Ciudad en el Espejo del Tiempo · v1.3.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -192,6 +192,16 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 .satDot.sel{background:var(--gold)}
 #satTag{z-index:5;max-width:80%;font-size:12px;line-height:1.35}
 @media(prefers-reduced-motion:reduce){#kbWrap,#layerClouds,#layerBirds svg,#layerWater{animation:none}}
+
+/* v1.3.1 voz de lectura */
+.voiceBig{flex:2 1 220px;font-size:20px;padding:18px 16px;min-height:64px}
+#voicePanel{border:2px solid var(--teal);background:#eef8f7;border-radius:18px;padding:14px;margin:12px 0}
+#voiceStatus{font-weight:900;font-size:17px;color:var(--navy);margin:0 0 8px}
+#voiceDiag{font-size:14px;color:var(--mut);line-height:1.5;margin:8px 0 0;overflow-wrap:anywhere}
+#voiceTestBtn{width:100%;font-size:18px;padding:15px 16px;min-height:58px}
+#voiceFallback{margin-top:12px;background:#fff8e7;border:2px solid var(--gold);border-radius:14px;padding:12px}
+#voiceFallback p,#voiceFallback li{line-height:1.55}
+#voiceBigText{font-size:22px;line-height:1.55;font-weight:700;background:#fff;border-radius:12px;padding:14px;margin-top:10px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -202,7 +212,7 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">¿Quién va a viajar en el tiempo hoy? Elige tu perfil o crea uno nuevo.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas · v1.3 fotorrealista</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas · v1.3.1 voz arreglada</div>
 </header>
 <section>
 <h2>👋 Tus perfiles en este celular</h2>
@@ -226,7 +236,7 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <div id="waField" style="display:none">
 <label for="newWa">Tu número de WhatsApp (solo vive en este celular)</label>
 <input type="tel" id="newWa" inputmode="tel" placeholder="Ejemplo: 833 000 0000" autocomplete="off" style="width:100%;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fffdf6">
-<p class="small">Solo se mostrarán los últimos 4 números. No se manda ningún mensaje ni se verifica nada en esta v1.3.</p>
+<p class="small">Solo se mostrarán los últimos 4 números. No se manda ningún mensaje ni se verifica nada en esta v1.3.1.</p>
 </div>
 <label>Elige tu avatar</label>
 <div class="emojiBtns" id="emojiBtns"></div>
@@ -249,7 +259,7 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">Párate en una esquina de Tampico, Madero o Altamira y mueve la palanca: mira tu calle antes, hoy… y cómo <b>podría</b> verse mañana.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.3</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.3.1</div>
 <div id="profileBar"></div>
 </header>
 <nav>
@@ -278,8 +288,25 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <div class="desc" id="desc"></div>
 <p class="honest" id="honestNote"></p>
 <div class="row">
-<button class="btn" id="voiceBtn">🔊 Escuchar</button>
+<button class="btn voiceBig" id="voiceBtn" aria-live="polite">🔊 Escuchar la historia</button>
 <button class="btn ghost favBtn" id="favBtn">⭐ Marcar favorito</button>
+</div>
+<div id="voicePanel">
+<p id="voiceStatus" aria-live="polite">🔊 Voz de lectura lista para probar</p>
+<button class="btn gold" id="voiceTestBtn">🔊 Probar la voz</button>
+<p id="voiceDiag">Revisando la voz de este celular…</p>
+<div id="voiceFallback" hidden>
+<p><b>Si no se escucha, casi siempre falta activar la voz del celular.</b> Haz esto una sola vez:</p>
+<ol>
+<li>Abre <b>Ajustes</b> del celular.</li>
+<li>Entra a <b>Accesibilidad</b> (o <b>Sistema</b>).</li>
+<li>Toca <b>Salida de texto a voz</b>.</li>
+<li>Elige el motor <b>Google</b> y el idioma <b>Español</b> (descárgalo si lo pide).</li>
+<li>Vuelve aquí y toca <b>Probar la voz</b>.</li>
+</ol>
+<p>Mientras tanto, aquí va en letra grande lo que la app leería:</p>
+<div id="voiceBigText"></div>
+</div>
 </div>
 <div class="row">
 <button class="btn ghost" id="soundBtn">🎵 Sonido: NO</button>
@@ -462,7 +489,7 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 
 <section id="planes">
 <h2>💛 Precios justos y accesibles</h2>
-<p>En esta v1.3 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
+<p>En esta v1.3.1 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
 <div class="plans">
 <div class="plan"><h3>Gratis</h3><div class="price">$0</div><p>Explorar las 20 zonas y la palanca continua del tiempo</p></div>
 <div class="plan hot"><h3>Vecino</h3><div class="price">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
@@ -573,9 +600,9 @@ input[type=file]{width:100%;font-size:16px;padding:12px 0}
 <h2>📜 Créditos y honestidad</h2>
 <p>Cada zona se muestra con su <b>recreación fotorrealista original basada en la zona</b>, hecha para esta app: no son fotos históricas ni fotos reales del lugar. Donde una zona solo tiene imagen de hoy, la época se <b>simula con luz y capas</b> sobre la misma recreación, y así se etiqueta en pantalla. El satélite del tiempo combina el río Pánuco en recreación fotorrealista con capas ilustradas del crecimiento. Cualquier dato no confirmado va como «por confirmar». El futuro es escenario «podría».</p>
 <p>El mapa de hoy usa cuadritos de <b>OpenStreetMap</b> (© OpenStreetMap contributors) con ubicaciones aproximadas. Satélites, clima o fotos de terceros solo se usarán de fuentes públicas o con permiso, siempre con crédito.</p>
-<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.3</p>
+<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.3.1</p>
 </section>
-<footer>La Ciudad en el Espejo del Tiempo · v1.3<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
+<footer>La Ciudad en el Espejo del Tiempo · v1.3.1<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
 <p class="footLinks"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="eliminacion-datos.html">Eliminación de datos</a> · <a href="descarga.html">Descargar la app</a></p></footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -983,8 +1010,7 @@ $("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent=st
 $("vibBtn").onclick=()=>{state.vib=!state.vib;$("vibBtn").textContent=state.vib?"📳 Vibración: SÍ":"📳 Vibración: NO"};
 $("voiceBtn").onclick=()=>{const era=nearestEra(state.year),txt=placeLabel()+". "+ERA_NAMES[era]+". "+PLACES[state.place].desc[era];
  markDone("voz");
- if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="es-MX";u.rate=.95;speechSynthesis.speak(u);toast("🔊 Leyendo en voz alta…")}
- else toast("Este celular no trae voz para leer, socio")};
+ leerTexto(txt)};
 
 /* ---------- Antes / Después ---------- */
 $("eraA").innerHTML=ERAS.map(y=>`<option value="${y}" ${y===1950?"selected":""}>${y===2026?"HOY · 2026":y}</option>`).join("");
@@ -1449,7 +1475,7 @@ function eraOf(y){return nearestEra(y)}
  $("bibFilter").innerHTML='<option value="">Todos los lugares</option>'+Object.keys(PLACES).map(k=>'<option value="'+k+'">'+PLACES[k].icon+" "+PLACES[k].name+"</option>").join("");
  $("bibExamples").innerHTML=EXAMPLES.map((e,i)=>'<div class="voiceItem"><b>🎧 '+escapeHtml(e.title)+'</b><p class="small">'+PLACES[e.place].icon+" "+PLACES[e.place].name+' · EJEMPLO leído por la voz de la app</p><p>'+escapeHtml(e.text)+'</p><div class="row"><button class="btn ghost smallBtn" data-bibex="'+i+'">🔊 Escuchar ejemplo</button></div></div>').join("");
  document.querySelectorAll("[data-bibex]").forEach(b=>b.onclick=()=>{
-  try{const u=new SpeechSynthesisUtterance(EXAMPLES[+b.dataset.bibex].text);u.lang="es-MX";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("Este celular no trae voz lectora 🔊")}});
+  leerTexto(EXAMPLES[+b.dataset.bibex].text)});
  async function renderBib(){
   const box=$("bibList");if(!activeProfile){box.innerHTML='<p class="small">Entra con tu perfil para ver tus historias.</p>';return}
   let items=[];try{items=(await idbGetAll("voices")).filter(v=>v.profileId===activeProfile.id)}catch(e){}
@@ -1739,10 +1765,10 @@ function qrMatrix(text){
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
    if(!sessionStorage.getItem("espejo_v12_aviso")){sessionStorage.setItem("espejo_v12_aviso","1");
-    toast("✨ ¡Nueva versión v1.3 lista! Cierra y abre la app para verla completita")}});
+    toast("✨ ¡Nueva versión v1.3.1 lista! Cierra y abre la app para verla completita")}});
  }
  const seen=localStorage.getItem("espejo_version_seen");
- if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.3 «sin límite»! Cámara, satélite, biblioteca, respaldo, QR y escuela"),900);
+ if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.3.1! Voz de lectura arreglada 🔊"),900);
  localStorage.setItem("espejo_version_seen","1.2");
 })();
 </script>
@@ -2041,21 +2067,13 @@ const ERA_FRASE={1950:"Viajamos a mil novecientos cincuenta, la ciudad de los ab
  2050:"Imaginamos el dos mil cincuenta: un escenario que podría pasar si cuidamos la zona.",
  2100:"Imaginamos el dos mil cien: el futuro que podría ser, nunca una certeza."};
 $("voiceBtn").onclick=()=>{
- if("speechSynthesis" in window&&speechSynthesis.speaking){speechSynthesis.cancel();toast("🔊 Narración detenida");return}
+ if(window.__vozLeyendo){detenerLectura();return}
  const era=nearestEra(state.year),m=metaOf(state.place);
  const txt=m.frase+" "+ERA_FRASE[era]+" "+PLACES[state.place].desc[era]+
   " Recuerda: es una recreación fotorrealista original basada en la zona, no una foto histórica.";
  markDone("voz");
- if("speechSynthesis" in window){
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(txt);u.lang="es-MX";u.rate=.93;u.pitch=1;
-  const voices=speechSynthesis.getVoices();
-  const v=voices.find(x=>/es[-_]MX/i.test(x.lang))||voices.find(x=>/^es/i.test(x.lang));
-  if(v)u.voice=v;
-  speechSynthesis.speak(u);toast("🔊 Contándote "+PLACES[state.place].name+"… toca otra vez para detener");
- }else toast("Este celular no trae voz para leer, socio");
+ leerTexto(txt);
 };
-if("speechSynthesis" in window)speechSynthesis.getVoices();
 
 /* ---------- Antes / Después con arte fotorrealista nuevo ---------- */
 async function drawEraArt(ctx,place,year,x,y,w,h){
@@ -2277,13 +2295,173 @@ if(activeProfile)renderMissions();
 window.__v13={places:Object.keys(PLACES),artAt:artAt,paintArt:paintArt,meta:ZONE_META,
  etiqueta:ETIQUETA_FOTO,titleOf:titleOf};
 (function(){
- if(localStorage.getItem("espejo_v13_seen")!=="1"){
-  localStorage.setItem("espejo_v13_seen","1");
-  setTimeout(()=>toast("✨ ¡Bienvenido a la v1.3 fotorrealista! 20 zonas, palanca continua y ambiente sonoro"),1000);
+ if(localStorage.getItem("espejo_v131_seen")!=="1"){
+  localStorage.setItem("espejo_v131_seen","1");
+  setTimeout(()=>toast("✨ ¡v1.3.1 lista! Voz de lectura arreglada: toca «Escuchar la historia» o «Probar la voz» 🔊"),1000);
  }
- localStorage.setItem("espejo_version_seen","1.3");
+ localStorage.setItem("espejo_version_seen","1.3.1");
 })();
 
+</script>
+
+<script>
+"use strict";
+/* ===== v1.3.1 · Voz de lectura robusta · © 2026 Héctor Valencia =====
+   Ruta 1 (APK): voz nativa de Android (puente AndroidTTS).
+   Ruta 2 (web/iPhone): speechSynthesis esperando las voces de verdad.
+   Si el celular no trae motor de voz en español, se dice derecho,
+   se dan los pasos y el texto queda en letra grande. */
+(function(){
+let vozSeq=0, vozUltimoTexto="", vozReintento=false;
+window.__vozLeyendo=false;
+const $id=id=>document.getElementById(id);
+function hayNativa(){return !!(window.AndroidTTS&&window.AndroidTTS.speak)}
+function estadoNativo(){try{return String(window.AndroidTTS.status()||"")}catch(e){return "error"}}
+function elegirVoz(voces){
+ return voces.find(v=>/^es[-_]MX$/i.test(v.lang||""))
+     || voces.find(v=>/^es[-_]/i.test(v.lang||""))
+     || voces.find(v=>/^es$/i.test(v.lang||"")) || null;
+}
+function diagnostico(){
+ if(hayNativa()){
+  const st=estadoNativo();
+  if(st.indexOf("listo")===0)return "Ruta: voz nativa de Android (APK) · "+st.replace(/^listo:?/,"idioma ")+" · lista ✅";
+  if(st.indexOf("preparando")===0)return "Ruta: voz nativa de Android (APK) · preparando el motor de voz… toca Probar la voz en unos segundos.";
+  return "Ruta: voz nativa de Android (APK) · sin motor de voz en español ("+st+"). Sigue los pasos de abajo 👇";
+ }
+ if(!("speechSynthesis" in window))return "Ruta: web · este navegador no trae voz lectora (sin voces). Sigue los pasos de abajo o abre la app en Chrome 👇";
+ const voces=speechSynthesis.getVoices()||[], v=elegirVoz(voces);
+ if(!voces.length)return "Ruta: web · voces encontradas: 0 (sin voces todavía). Si al probar no suena, sigue los pasos de abajo 👇";
+ if(v)return "Ruta: web · voces encontradas: "+voces.length+" · voz elegida: "+v.name+" ("+v.lang+") ✅";
+ return "Ruta: web · voces encontradas: "+voces.length+", ninguna en español; se intentará con idioma es-MX. Si no suena bien, activa el español con los pasos de abajo 👇";
+}
+function pintarDiag(){const d=$id("voiceDiag");if(d)d.textContent=diagnostico()}
+function pintarEstado(leyendo,msg){
+ window.__vozLeyendo=!!leyendo;
+ const b=$id("voiceBtn");if(b)b.textContent=leyendo?"⏹ Detener lectura":"🔊 Escuchar la historia";
+ const t=$id("voiceTestBtn");if(t)t.textContent=leyendo?"⏹ Detener lectura":"🔊 Probar la voz";
+ const st=$id("voiceStatus");if(st&&msg)st.textContent=msg;
+ pintarDiag();
+}
+function mostrarRespaldo(texto,msg){
+ const f=$id("voiceFallback"),big=$id("voiceBigText");
+ if(f)f.hidden=false;
+ if(big)big.textContent=texto||vozUltimoTexto||"";
+ pintarEstado(false,msg||"🔇 No se pudo escuchar la voz. Aquí va el texto en letra grande y los pasos para activarla 👇");
+}
+function ocultarRespaldo(){const f=$id("voiceFallback");if(f)f.hidden=true}
+function esperarVoces(ms){
+ return new Promise(res=>{
+  if(!("speechSynthesis" in window))return res([]);
+  let v=speechSynthesis.getVoices()||[];
+  if(v.length)return res(v);
+  let listo=false;
+  const fin=()=>{if(listo)return;listo=true;clearInterval(iv);clearTimeout(to);
+   try{speechSynthesis.removeEventListener("voiceschanged",fin)}catch(e){}
+   res(speechSynthesis.getVoices()||[])};
+  const iv=setInterval(()=>{if((speechSynthesis.getVoices()||[]).length)fin()},150);
+  const to=setTimeout(fin,ms);
+  try{speechSynthesis.addEventListener("voiceschanged",fin)}catch(e){}
+  try{speechSynthesis.onvoiceschanged=fin}catch(e){}
+ });
+}
+function trocear(texto){
+ const frases=String(texto).match(/[^.!?…]+[.!?…]+["»)]?\s*|[^.!?…]+$/g)||[String(texto)];
+ const partes=[];let actual="";
+ for(const f of frases){
+  if((actual+f).length>180&&actual){partes.push(actual.trim());actual=f}
+  else actual+=f;
+  while(actual.length>220){partes.push(actual.slice(0,220).trim());actual=actual.slice(220)}
+ }
+ if(actual.trim())partes.push(actual.trim());
+ return partes.length?partes:[String(texto)];
+}
+window.detenerLectura=function(){
+ vozSeq++;vozReintento=false;
+ try{if(hayNativa())window.AndroidTTS.stop()}catch(e){}
+ try{if("speechSynthesis" in window)speechSynthesis.cancel()}catch(e){}
+ pintarEstado(false,"⏹ Lectura detenida. Toca «Escuchar la historia» cuando quieras 🔊");
+ if(typeof toast==="function")toast("⏹ Lectura detenida");
+};
+window.__ttsEvento=function(tipo,detalle){
+ if(tipo==="inicio")pintarEstado(true,"🔊 Leyendo en voz alta… toca «Detener lectura» para parar");
+ else if(tipo==="fin")pintarEstado(false,"✅ Lectura terminada. ¿Otra vez? Toca «Escuchar la historia» 🔊");
+ else if(tipo==="listo"){pintarDiag();const st=$id("voiceStatus");
+  if(st&&!window.__vozLeyendo)st.textContent="🔊 Voz de lectura lista. Toca «Probar la voz» para escucharla";}
+ else if(tipo==="error")mostrarRespaldo(vozUltimoTexto,
+  "🔇 La voz nativa no pudo leer ("+(detalle||"sin motor en español")+"). Sigue los pasos y lee en letra grande 👇");
+};
+async function leerWeb(texto,seq,esReintento){
+ if(!("speechSynthesis" in window)){mostrarRespaldo(texto);return false}
+ pintarEstado(true,"🔊 Preparando la voz… un momentito");
+ let voces=await esperarVoces(1200);
+ if(seq!==vozSeq)return false;
+ if(!voces.length){voces=await esperarVoces(1200)} /* reintento: a veces tardan */
+ if(seq!==vozSeq)return false;
+ pintarDiag();
+ if(!voces.length){mostrarRespaldo(texto,
+   "🔇 Este celular no entregó ninguna voz (0 voces). Activa la voz con los pasos y lee en letra grande 👇");return false}
+ const voz=elegirVoz(voces), partes=trocear(texto);
+ try{speechSynthesis.cancel()}catch(e){}
+ return await new Promise(res=>{
+  let pendientes=partes.length, fallo=false;
+  partes.forEach(parte=>{
+   const u=new SpeechSynthesisUtterance(parte);
+   u.lang=voz?voz.lang:"es-MX";u.rate=.93;u.pitch=1;
+   try{if(voz)u.voice=voz}catch(e){}
+   u.onstart=()=>{if(seq===vozSeq)pintarEstado(true,"🔊 Leyendo en voz alta… toca «Detener lectura» para parar")};
+   u.onend=()=>{if(seq!==vozSeq)return res(false);
+    if(--pendientes<=0&&!fallo){pintarEstado(false,"✅ Lectura terminada. ¿Otra vez? Toca «Escuchar la historia» 🔊");res(true)}};
+   u.onerror=async ev=>{
+    if(seq!==vozSeq||fallo)return res(false);
+    const err=(ev&&ev.error)||"error";
+    if(err==="canceled"||err==="interrupted")return res(false);
+    fallo=true;
+    try{speechSynthesis.cancel()}catch(e){}
+    if(!esReintento){ /* un reintento completo */
+     pintarEstado(true,"🔊 La voz tropezó ("+err+"); reintentando una vez…");
+     await new Promise(r=>setTimeout(r,350));
+     if(seq!==vozSeq)return res(false);
+     res(await leerWeb(texto,seq,true));
+    }else{mostrarRespaldo(texto,
+     "🔇 La voz no pudo leer ("+err+"). Sigue los pasos y lee en letra grande 👇");res(false)}
+   };
+   speechSynthesis.speak(u);
+  });
+ });
+}
+window.leerTexto=async function(texto,opts){
+ texto=String(texto||"").trim();if(!texto)return false;
+ const seq=++vozSeq;vozUltimoTexto=texto;ocultarRespaldo();
+ if(hayNativa()){
+  pintarEstado(true,"🔊 Preparando la voz de Android…");
+  let r="";
+  try{r=String(window.AndroidTTS.speak(texto)||"")}catch(e){r="error"}
+  if(seq!==vozSeq)return false;
+  if(r==="ok"){pintarEstado(true,"🔊 Leyendo en voz alta… toca «Detener lectura» para parar");return true}
+  if(r==="preparando"){pintarEstado(true,"🔊 Preparando la voz… en cuanto esté lista empieza sola. Si no, toca otra vez 🔊");return true}
+  /* Nativa sin motor: intenta web solo si hay voces web de verdad; si no, pasos. */
+  const vocesWeb=("speechSynthesis" in window)?(speechSynthesis.getVoices()||[]):[];
+  if(vocesWeb.length)return leerWeb(texto,seq,false);
+  mostrarRespaldo(texto,"🔇 Este celular no trae motor de voz en español activo. Sigue los pasos y lee en letra grande 👇");
+  return false;
+ }
+ return leerWeb(texto,seq,false);
+};
+const testBtn=$id("voiceTestBtn");
+if(testBtn)testBtn.onclick=()=>{
+ if(window.__vozLeyendo){window.detenerLectura();return}
+ window.leerTexto("Hola, socio. Soy la voz de La Ciudad en el Espejo del Tiempo. Si me escuchas, la lectura ya quedó lista.",{prueba:true});
+};
+pintarEstado(false,"🔊 Voz de lectura lista para probar");
+if("speechSynthesis" in window){
+ try{speechSynthesis.addEventListener("voiceschanged",pintarDiag)}catch(e){}
+ esperarVoces(1500).then(pintarDiag);
+}
+if(hayNativa()){let n=0;const iv=setInterval(()=>{pintarDiag();
+ if(estadoNativo().indexOf("preparando")!==0||++n>12)clearInterval(iv)},1000)}
+window.__voz={leerTexto:window.leerTexto,detener:window.detenerLectura,diagnostico:diagnostico};
+})();
 </script>
 </body>
 </html>

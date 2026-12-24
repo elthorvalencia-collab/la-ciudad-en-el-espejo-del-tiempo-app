@@ -10,6 +10,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.webkit.GeolocationPermissions;
@@ -27,11 +29,13 @@ import android.widget.Toast;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
+import java.util.Locale;
 
 /**
- * La Ciudad en el Espejo del Tiempo v1.3 — © 2026 Héctor Valencia.
+ * La Ciudad en el Espejo del Tiempo v1.3.1 — © 2026 Héctor Valencia.
  * WebView con foto (selector de archivos), micrófono (voces de los abuelos),
- * ubicación opcional (mapa de hoy) y descarga de la imagen Antes/Después.
+ * ubicación opcional (mapa de hoy), descarga de la imagen Antes/Después y
+ * voz de lectura nativa en español (puente AndroidTTS, v1.3.1).
  * Todo el contenido vive en assets (20 zonas fotorrealistas en arte/, sin internet); nada se sube a ningún servidor.
  */
 public class MainActivity extends Activity {
@@ -43,6 +47,10 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private PermissionRequest pendingPermission;
     private String pendingGeoOrigin;
+    private TextToSpeech tts;
+    private volatile boolean ttsReady = false;
+    private volatile String ttsStatus = "preparando";
+    private volatile String pendingSpeakText = null;
     private GeolocationPermissions.Callback pendingGeoCallback;
 
     @Override
@@ -59,6 +67,8 @@ public class MainActivity extends Activity {
         settings.setUseWideViewPort(true);
         settings.setGeolocationEnabled(true);
         web.addJavascriptInterface(new Downloader(), "AndroidDownloader");
+        web.addJavascriptInterface(new TtsBridge(), "AndroidTTS");
+        initTts();
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -171,6 +181,98 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Voz de lectura nativa v1.3.1: el WebView no garantiza speechSynthesis. */
+    private void initTts() {
+        try {
+            tts = new TextToSpeech(this, status -> {
+                if (status != TextToSpeech.SUCCESS || tts == null) {
+                    ttsReady = false;
+                    ttsStatus = "error:sin-motor";
+                    notifyJs("error", "sin motor de voz en el celular");
+                    return;
+                }
+                int r = tts.setLanguage(new Locale("es", "MX"));
+                String idioma = "es-MX";
+                if (r == TextToSpeech.LANG_MISSING_DATA
+                        || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    r = tts.setLanguage(new Locale("es"));
+                    idioma = "es";
+                }
+                if (r == TextToSpeech.LANG_MISSING_DATA
+                        || r == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    ttsReady = false;
+                    ttsStatus = "error:sin-espanol";
+                    notifyJs("error", "el motor de voz no trae español");
+                    return;
+                }
+                tts.setSpeechRate(0.93f);
+                tts.setPitch(1.0f);
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String id) { notifyJs("inicio", ""); }
+                    @Override public void onDone(String id) { notifyJs("fin", ""); }
+                    @Override public void onError(String id) {
+                        notifyJs("error", "la voz se detuvo con error");
+                    }
+                    @Override public void onError(String id, int code) {
+                        notifyJs("error", "la voz se detuvo con error " + code);
+                    }
+                });
+                ttsReady = true;
+                ttsStatus = "listo:" + idioma;
+                notifyJs("listo", idioma);
+                String pending = pendingSpeakText;
+                pendingSpeakText = null;
+                if (pending != null && !pending.isEmpty()) speakNow(pending);
+            });
+        } catch (Exception e) {
+            ttsReady = false;
+            ttsStatus = "error:sin-motor";
+        }
+    }
+
+    private int speakNow(String text) {
+        if (tts == null || !ttsReady) return TextToSpeech.ERROR;
+        Bundle params = new Bundle();
+        params.putString(TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID, "espejo-voz");
+        return tts.speak(text, TextToSpeech.QUEUE_FLUSH, params, "espejo-voz");
+    }
+
+    private void notifyJs(String tipo, String detalle) {
+        runOnUiThread(() -> {
+            if (web == null) return;
+            String safe = detalle == null ? "" : detalle.replace("\\", "").replace("'", "");
+            web.evaluateJavascript(
+                    "window.__ttsEvento&&window.__ttsEvento('" + tipo + "','" + safe + "')",
+                    null);
+        });
+    }
+
+    /** Puente JS: AndroidTTS.speak(text) / stop() / isReady() / status(). */
+    public class TtsBridge {
+        @JavascriptInterface
+        public String speak(String text) {
+            if (text == null || text.trim().isEmpty()) return "error:texto-vacio";
+            if (ttsStatus.startsWith("error")) return ttsStatus;
+            if (!ttsReady) {
+                pendingSpeakText = text; // se lee sola en cuanto el motor esté listo
+                return "preparando";
+            }
+            return speakNow(text) == TextToSpeech.SUCCESS ? "ok" : "error:no-pudo-leer";
+        }
+
+        @JavascriptInterface
+        public void stop() {
+            pendingSpeakText = null;
+            try { if (tts != null) tts.stop(); } catch (Exception ignored) { }
+        }
+
+        @JavascriptInterface
+        public boolean isReady() { return ttsReady; }
+
+        @JavascriptInterface
+        public String status() { return ttsStatus; }
+    }
+
     /** Guarda archivos generados por la app (imagen Antes/Después) en Descargas. */
     public class Downloader {
         @JavascriptInterface
@@ -248,6 +350,15 @@ public class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         if (web != null) web.saveState(outState);
+    }
+
+    @Override
+    protected void onDestroy() {
+        try {
+            if (tts != null) { tts.stop(); tts.shutdown(); }
+        } catch (Exception ignored) { }
+        tts = null;
+        super.onDestroy();
     }
 
     @Override
