@@ -1,4 +1,4 @@
-name: Publicar La Ciudad en el Espejo del Tiempo v1.3.1
+name: Publicar La Ciudad en el Espejo del Tiempo v1.4
 
 on:
   push:
@@ -53,13 +53,13 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Publicar APK Android v1.3.1
+      - name: Publicar APK Android v1.4
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.1
-          name: La Ciudad en el Espejo del Tiempo v1.3.1
+          tag_name: v1.4
+          name: La Ciudad en el Espejo del Tiempo v1.4
           body: |
-            Descarga para Android de La Ciudad en el Espejo del Tiempo v1.3.1.
+            Descarga para Android de La Ciudad en el Espejo del Tiempo v1.4.
             App original © 2026 Héctor Valencia. Todos los derechos reservados.
             20 zonas de Tampico, Ciudad Madero y Altamira con recreación fotorrealista original basada en la zona, palanca continua 1950-2100 sin cortes, ambiente sonoro por época, capítulos de explorador y sellos por zona. El APK trae las imágenes adentro y funciona sin internet.
             No son fotos históricas; en zonas con solo imagen de hoy la época se simula con luz y capas, etiquetado en pantalla. Futuro = escenario «podría».
