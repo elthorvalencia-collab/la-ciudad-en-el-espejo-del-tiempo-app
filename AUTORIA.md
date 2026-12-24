@@ -1,0 +1,38 @@
+# Autoría — La Ciudad en el Espejo del Tiempo
+
+- **Obra:** «La Ciudad en el Espejo del Tiempo» (app v1.1, archivo `index.html`;
+  v1.0 creada el 2026-12-24, v1.1 construida sobre el mismo proyecto)
+- **Autor y titular:** Héctor Valencia
+- **Aviso:** © 2026 Héctor Valencia. Todos los derechos reservados.
+- **Fecha de creación registrada:** 2026-12-24
+- **Naturaleza:** invento original de Héctor Valencia. Nombre, logo, diseño, textos,
+  ilustraciones (SVG propio de los 10 lugares) e iconos son originales de esta obra.
+
+## Reglas de datos y derechos
+
+- Las escenas del pasado y del futuro son **ilustraciones/recreaciones originales**,
+  no fotos históricas ni predicciones.
+- El futuro se presenta como **escenario «podría»**, nunca como certeza.
+- Todo dato no confirmado se marca **«por confirmar»**; no se inventan fechas,
+  negocios ni descuentos. Los espacios «TU NEGOCIO AQUÍ» van por separado ($149/mes).
+- El mapa de hoy usa tiles de **OpenStreetMap** (© OpenStreetMap contributors,
+  licencia ODbL) con crédito visible y ubicaciones **aproximadas** de los lugares.
+  Satélites, clima o fotos de terceros solo se usarán de fuentes **públicas o con
+  permiso**, siempre con crédito.
+- Perfiles, PIN (hash SHA-256, nunca en claro), número de WhatsApp (solo últimos 4
+  visibles), álbum, voces de los abuelos, cápsula (mensaje/foto/audio), sellos,
+  favoritos y colonia viven **solo en el celular del usuario**; no se suben a
+  ningún servidor en esta v1.1.
+- Google/Facebook **no están registrados todavía para esta app**: los botones dicen
+  «en registro» y no se simula ningún inicio de sesión.
+
+## Precios (regla del autor)
+
+Precios bajos, justos y accesibles para la zona. Gratis para explorar; planes
+propuestos: Vecino $29/mes, Familia $49/mes, Negocio $149/mes (cada negocio por
+separado). En la v1.1 de prueba todo es gratis; no se cobra nada.
+
+## Pendiente formal (cuando el autor lo decida)
+
+Publicación con link/APK/QR, registro de Google/Facebook a nombre del autor,
+registro de obra ante INDAUTOR, marca ante IMPI y tiendas con la cuenta del autor.

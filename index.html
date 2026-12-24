@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073b4c">
+<meta name="description" content="La Ciudad en el Espejo del Tiempo: mira Tampico, Madero y Altamira en 1950, 1980, hoy, 2050 y 2100. Invento original de Héctor Valencia.">
+<title>La Ciudad en el Espejo del Tiempo · v1.1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#073b4c;--teal:#0a7c86;--gold:#ffb703;--coral:#fb7185;--cream:#fff8e7;--ink:#17323f;--mut:#5b7280;--card:#fff;--line:#e7ddc8;--ok:#12805c}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#073b4c 0,#0a5a6e 340px,#fff3d6 341px,#fff8e7 100%);color:var(--ink);overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
+header{color:#fff;text-align:center;padding:26px 6px 14px}
+.logo{font-size:54px;line-height:1}
+h1{margin:8px 0 4px;font-size:clamp(27px,7vw,42px);line-height:1.08;letter-spacing:.2px}
+.sub{opacity:.92;font-size:16px;margin:0 auto;max-width:560px;line-height:1.45}
+.badge{display:inline-block;background:var(--gold);color:#4a3200;font-weight:800;border-radius:999px;padding:6px 14px;margin-top:12px;font-size:14px}
+nav{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 2px;background:rgba(7,59,76,.94);border-radius:0 0 18px 18px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:999px}
+nav a:active{background:var(--gold);color:#4a3200}
+section{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 16px;margin-top:16px;box-shadow:0 8px 24px rgba(7,59,76,.10)}
+h2{margin:0 0 6px;font-size:23px}
+h3{margin:16px 0 6px;font-size:18px}
+p{line-height:1.55;margin:6px 0}
+.small{font-size:14px;color:var(--mut)}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:12px 0}
+.place{border:2px solid var(--line);background:#fffdf6;border-radius:18px;padding:12px 8px;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;min-height:76px}
+.place span{display:block;font-size:28px;margin-bottom:4px}
+.place.on{border-color:var(--teal);background:#e0f5f4;box-shadow:0 0 0 3px rgba(10,124,134,.18)}
+.sceneBox{position:relative;border-radius:20px;overflow:hidden;border:3px solid var(--navy);background:#bfe8ef}
+.sceneBox svg{display:block;width:100%;height:auto}
+#abueloImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;pointer-events:none}
+.yearBig{text-align:center;font-size:44px;font-weight:900;color:var(--navy);margin:10px 0 0;line-height:1}
+.eraName{text-align:center;font-weight:800;color:var(--teal);font-size:18px;margin:4px 0 8px}
+input[type=range]{width:100%;height:44px;accent-color:var(--teal);cursor:pointer}
+.leverLabels{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:var(--mut);padding:0 2px}
+.eraBtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+button{font-family:inherit}
+.btn{border:0;border-radius:999px;padding:14px 20px;font-size:16px;font-weight:800;cursor:pointer;background:var(--teal);color:#fff;min-height:52px}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold);color:#4a3200}
+.btn.coral{background:var(--coral);color:#fff}
+.btn.ghost{background:#eef6f6;color:var(--navy);border:2px solid var(--teal)}
+.btn.smallBtn{padding:10px 16px;min-height:46px;font-size:15px}
+.btn:disabled{opacity:.45}
+.eraBtns .btn.on{background:var(--navy);color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.row .btn{flex:1 1 150px}
+.desc{background:#fff8e7;border-left:6px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.55}
+.honest{background:#eef6f6;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5;color:#33545f}
+label{font-weight:800;display:block;margin:12px 0 6px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fffdf6;color:var(--ink);font-family:inherit}
+textarea{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr 1fr}}
+#baCanvas{width:100%;height:auto;border-radius:18px;border:2px solid var(--line);display:none;margin-top:12px;background:#eee}
+.albumItem{border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fffdf6}
+.albumItem img{width:100%;border-radius:12px;display:block}
+.mission{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fffdf6}
+.stamp{font-size:34px;flex:0 0 auto;filter:grayscale(1);opacity:.35}
+.mission.done .stamp{filter:none;opacity:1}
+.mission b{display:block;font-size:16px}
+.points{font-size:20px;font-weight:900;color:var(--navy)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.plan{border:2px solid var(--line);border-radius:18px;padding:14px;background:#fffdf6;text-align:center}
+.plan.hot{border-color:var(--gold);background:#fff3d6}
+.plan .price{font-size:28px;font-weight:900;color:var(--navy)}
+.biz{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.bizCard{border:3px dashed var(--teal);border-radius:18px;padding:20px 12px;text-align:center;background:#eefafa;font-weight:900;color:var(--navy)}
+.bizCard span{display:block;font-size:36px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(90px);background:var(--navy);color:#fff;font-weight:800;padding:14px 22px;border-radius:999px;z-index:60;transition:transform .3s;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:26px 10px;line-height:1.6}
+.topBtn{display:block;text-align:center;margin-top:14px;color:var(--teal);font-weight:800;text-decoration:none}
+.capsuleBox{text-align:center;background:linear-gradient(135deg,#073b4c,#0a7c86);color:#fff;border-radius:20px;padding:20px 14px;margin-top:12px}
+.capsuleBox .big{font-size:40px}
+.countdown{font-size:22px;font-weight:900;color:var(--gold)}
+
+#gate{position:fixed;inset:0;z-index:100;overflow-y:auto;background:linear-gradient(180deg,#073b4c,#0a5a6e 320px,#fff3d6 321px,#fff8e7)}
+#gate .gateWrap{max-width:680px;margin:0 auto;padding:22px 14px 60px}
+.profileCard{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:12px;margin:10px 0;background:#fffdf6;flex-wrap:wrap}
+.avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;flex:0 0 auto;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.profileCard .who{flex:1 1 160px;min-width:0}
+.profileCard .who b{font-size:18px;display:block;overflow-wrap:anywhere}
+.typeBtns,.emojiBtns,.colorBtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.typeBtns .btn.on{background:var(--navy);color:var(--gold)}
+.emojiBtn{font-size:26px;width:52px;height:52px;border-radius:16px;border:2px solid var(--line);background:#fffdf6;cursor:pointer}
+.emojiBtn.on{border-color:var(--teal);background:#e0f5f4;box-shadow:0 0 0 3px rgba(10,124,134,.2)}
+.colorBtn{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.colorBtn.on{outline:3px solid var(--navy)}
+#profileBar{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.96);border-radius:18px;padding:10px 12px;margin-top:12px;flex-wrap:wrap}
+#profileBar .who{flex:1 1 150px;color:var(--ink);font-weight:800;overflow-wrap:anywhere}
+.favBtn.on{background:var(--gold);color:#4a3200}
+#mapBox{position:relative;height:380px;border-radius:20px;overflow:hidden;border:3px solid var(--navy);background:linear-gradient(160deg,#bfe8ef 0 55%,#2a9d8f 56% 78%,#ffe5b4 79%)}
+#mapTiles{position:absolute;inset:0}
+#mapTiles img{position:absolute;width:256px;height:256px;max-width:none}
+.mapMarker{position:absolute;transform:translate(-50%,-100%);border:2px solid #fff;background:var(--navy);color:#fff;border-radius:999px;padding:5px 9px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap;z-index:5}
+.mapMarker.sel{background:var(--gold);color:#4a3200}
+#gpsDot{position:absolute;width:20px;height:20px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.3);transform:translate(-50%,-50%);display:none;z-index:6}
+#mapCredit{position:absolute;right:0;bottom:0;background:rgba(255,255,255,.88);font-size:11px;padding:3px 7px;z-index:7;color:#17323f}
+#mapCredit a{color:#0a5a6e}
+#mapFallback{pointer-events:none;position:absolute;left:10px;right:10px;top:10px;z-index:8;background:#fff8e7;border:2px solid var(--gold);border-radius:14px;padding:10px 12px;font-weight:700;display:none}
+.mapBtns{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.mapBtns .btn{flex:1 1 130px}
+.voiceItem{border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;background:#fffdf6}
+.voiceItem audio{width:100%;margin-top:8px}
+.recDot{display:inline-block;width:14px;height:14px;border-radius:50%;background:#e63946;vertical-align:-2px;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.rankRow{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px;margin:8px 0;background:#fffdf6}
+.rankRow .who{flex:1 1 auto;font-weight:800;overflow-wrap:anywhere}
+img.capsulePhoto{width:100%;border-radius:14px;display:block;margin-top:10px}
+.footLinks a{color:var(--teal);font-weight:800}
+input[type=file]{width:100%;font-size:16px;padding:12px 0}
+</style>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-label="Entrada a La Ciudad en el Espejo del Tiempo">
+<div class="gateWrap">
+<header>
+<div class="logo">🪞🏙️</div>
+<h1>La Ciudad en el Espejo del Tiempo</h1>
+<p class="sub">¿Quién va a viajar en el tiempo hoy? Elige tu perfil o crea uno nuevo.</p>
+<div class="badge">💛 Gratis para explorar · v1.1</div>
+</header>
+<section>
+<h2>👋 Tus perfiles en este celular</h2>
+<div id="profileList"></div>
+<div class="row"><button class="btn gold" id="quickGuest">▶️ Seguir como invitado</button></div>
+<p class="honest">🔒 <b>Privacidad:</b> tus perfiles, álbum, voces, cápsula, sellos y favoritos viven <b>solo en este celular</b>. Nada se sube a un servidor. El PIN se guarda cifrado (hash), nunca en claro. Tu número de WhatsApp, si lo pones, solo vive aquí y solo se ven sus últimos 4 números.</p>
+</section>
+<section>
+<h2>✨ Crear un perfil nuevo</h2>
+<div class="typeBtns" id="typeBtns">
+<button class="btn ghost smallBtn on" data-type="invitado">🙋 Invitado</button>
+<button class="btn ghost smallBtn" data-type="personal">🔐 Personal con PIN</button>
+<button class="btn ghost smallBtn" data-type="whatsapp">💬 WhatsApp</button>
+</div>
+<label for="newName">Tu nombre</label>
+<input type="text" id="newName" placeholder="Ejemplo: Héctor" maxlength="40" autocomplete="off">
+<div id="pinField" style="display:none">
+<label for="newPin">PIN de 4 números (solo tú lo sabes)</label>
+<input type="password" id="newPin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+</div>
+<div id="waField" style="display:none">
+<label for="newWa">Tu número de WhatsApp (solo vive en este celular)</label>
+<input type="tel" id="newWa" inputmode="tel" placeholder="Ejemplo: 833 000 0000" autocomplete="off" style="width:100%;font-size:17px;padding:14px;border:2px solid var(--line);border-radius:14px;background:#fffdf6">
+<p class="small">Solo se mostrarán los últimos 4 números. No se manda ningún mensaje ni se verifica nada en esta v1.1.</p>
+</div>
+<label>Elige tu avatar</label>
+<div class="emojiBtns" id="emojiBtns"></div>
+<label>Elige tu color</label>
+<div class="colorBtns" id="colorBtns"></div>
+<div class="row"><button class="btn gold" id="createProfile">Crear mi perfil y entrar</button></div>
+<h3>Redes sociales</h3>
+<div class="row">
+<button class="btn ghost" id="googleBtn" disabled>🔵 Entrar con Google · en registro</button>
+<button class="btn ghost" id="fbLoginBtn" disabled>📘 Entrar con Facebook · en registro</button>
+</div>
+<p class="small">Google y Facebook todavía <b>no están registrados para esta app</b>, así que no simulamos ningún inicio de sesión. Cuando estén registrados a nombre de Héctor Valencia, estos botones se encenderán de verdad.</p>
+</section>
+<footer>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛</footer>
+</div>
+</div>
+
+<div class="wrap" id="inicio">
+<header>
+<div class="logo">🪞🏙️</div>
+<h1>La Ciudad en el Espejo del Tiempo</h1>
+<p class="sub">Párate en una esquina de Tampico, Madero o Altamira y mueve la palanca: mira tu calle antes, hoy… y cómo <b>podría</b> verse mañana.</p>
+<div class="badge">💛 Gratis para explorar · precios accesibles para la zona</div>
+<div id="profileBar"></div>
+</header>
+<nav>
+<a href="#espejo">🪞 Espejo</a><a href="#mapa">🗺️ Mapa de hoy</a><a href="#antesdespues">📸 Antes/Después</a><a href="#abuelo">👴 Abuelo</a><a href="#voces">🎙️ Voces</a><a href="#album">🔐 Álbum</a><a href="#capsula">💌 Cápsula</a><a href="#futuro">🌱 Futuro</a><a href="#reto">🏅 Reto</a><a href="#negocios">🏪 Negocios</a><a href="#planes">💛 Planes</a>
+</nav>
+
+<section id="espejo">
+<h2>🪞 La palanca mágica del tiempo</h2>
+<p>Elige uno de los <b>10 lugares</b> y arrastra la palanca despacito. La misma calle cambia: el agua, los edificios, los árboles, el calor y los carros.</p>
+<div class="places" id="places"></div>
+<div id="coloniaEdit" style="display:none">
+<label for="coloniaName">✏️ Nombre de tu colonia o calle familiar</label>
+<div class="row" style="margin-top:0"><input type="text" id="coloniaName" placeholder="Ejemplo: Colonia Tampico Altamira" style="flex:2 1 200px"><button class="btn gold" id="saveColonia" style="flex:1 1 120px">Guardar</button></div>
+</div>
+<div class="sceneBox" id="sceneBox"><div id="scene"></div><img id="abueloImg" alt="Foto familiar sobre la escena de hoy"></div>
+<div class="yearBig" id="yearBig">2026</div>
+<div class="eraName" id="eraName">HOY</div>
+<input type="range" id="lever" min="1950" max="2100" step="1" value="2026" aria-label="Palanca del tiempo, año">
+<div class="leverLabels"><span>1950</span><span>1980</span><span>HOY</span><span>2050</span><span>2100</span></div>
+<div class="eraBtns" id="eraBtns"></div>
+<div class="desc" id="desc"></div>
+<p class="honest" id="honestNote"></p>
+<div class="row">
+<button class="btn" id="voiceBtn">🔊 Escuchar</button>
+<button class="btn ghost favBtn" id="favBtn">⭐ Marcar favorito</button>
+</div>
+<div class="row">
+<button class="btn ghost" id="soundBtn">🎵 Sonido: NO</button>
+<button class="btn ghost" id="vibBtn">📳 Vibración: SÍ</button>
+</div>
+<h3>⭐ Mis lugares favoritos</h3>
+<div id="favList"><p class="small">Todavía no marcas favoritos en este perfil.</p></div>
+</section>
+
+<section id="mapa">
+<h2>🗺️ Mapa de hoy</h2>
+<p>Los 10 lugares en el mapa real de hoy. Toca un marcador para abrir su espejo del tiempo. Las ubicaciones son <b>aproximadas</b>.</p>
+<div id="mapBox">
+<div id="mapTiles"></div>
+<div id="mapMarkers"></div>
+<div id="gpsDot" title="Tu ubicación"></div>
+<div id="mapFallback">🗺️ El mapa con internet no cargó ahorita. No pasa nada: usa la lista de lugares de abajo, todo lo demás funciona sin internet.</div>
+<div id="mapCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+</div>
+<div class="mapBtns">
+<button class="btn ghost smallBtn" id="mapZoomIn">➕ Acercar</button>
+<button class="btn ghost smallBtn" id="mapZoomOut">➖ Alejar</button>
+<button class="btn smallBtn" id="gpsBtn">📍 Mi ubicación</button>
+<button class="btn gold smallBtn" id="gmapsBtn">🧭 Abrir en Google Maps</button>
+</div>
+<p class="honest">🌐 El mapa necesita internet para cargar sus cuadritos (tiles de OpenStreetMap, con su crédito). <b>Todo lo demás de la app funciona sin internet.</b> Tu ubicación GPS solo se usa si tocas «Mi ubicación» y aceptas el permiso; no se guarda ni se manda a ningún lado.</p>
+<h3>📍 Lugares (ubicación aproximada)</h3>
+<div id="mapList"></div>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="antesdespues">
+<h2>📸 Antes / Después para compartir</h2>
+<p>Elige dos épocas del lugar que estás viendo y crea tu imagen lista para WhatsApp o Facebook.</p>
+<div class="grid2">
+<div><label for="eraA">Primera época</label><select id="eraA"></select></div>
+<div><label for="eraB">Segunda época</label><select id="eraB"></select></div>
+</div>
+<div class="row"><button class="btn gold" id="makeBA">✨ Crear mi imagen</button></div>
+<canvas id="baCanvas" width="1080" height="1080"></canvas>
+<div class="row">
+<button class="btn" id="downloadBA" disabled>⬇️ Descargar PNG</button>
+<button class="btn coral" id="shareBA" disabled>📤 Compartir</button>
+</div>
+<div class="row">
+<button class="btn ghost" id="waBtn">💬 WhatsApp</button>
+<button class="btn ghost" id="fbBtn">📘 Facebook</button>
+</div>
+<p class="small">Tip: primero descarga la imagen y luego pégala en tu chat. La imagen lleva el nombre del lugar y las dos épocas.</p>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="abuelo">
+<h2>👴 Modo Abuelo</h2>
+<p>Sube una foto familiar viejita y mírala sobre la escena de hoy, como un espejo de recuerdos.</p>
+<p class="honest">🔒 Tu foto <b>no sale de este celular</b>. No se sube a ningún servidor. Al quitarla, desaparece de la pantalla.</p>
+<label for="abueloFile">📷 Elige la foto familiar</label>
+<input type="file" id="abueloFile" accept="image/*">
+<label for="abueloOpacity">Transparencia de la foto</label>
+<input type="range" id="abueloOpacity" min="10" max="95" value="65">
+<div class="row">
+<button class="btn gold" id="abueloToday">Ver sobre HOY</button>
+<button class="btn ghost" id="abueloRemove">Quitar foto</button>
+</div>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="voces">
+<h2>🎙️ Voces de los abuelos</h2>
+<p>Graba a tu abuelo o abuela contando cómo era su calle, y guarda su voz en tu perfil, en este celular.</p>
+<p class="honest">💛 Graba <b>solo con permiso de la persona</b>. La grabación vive solo en este celular, en tu perfil. Cada voz puede durar hasta 3 minutos; si la memoria del celular se llena, la app te avisará con honestidad.</p>
+<label for="voiceTitle">Título de la grabación</label>
+<input type="text" id="voiceTitle" placeholder="Ejemplo: Mi abuelo cuenta la calle de antes" maxlength="80">
+<label for="voicePlace">Lugar del recuerdo</label>
+<select id="voicePlace"></select>
+<p id="recStatus" class="points" style="display:none"></p>
+<div class="row">
+<button class="btn coral" id="recStart">🎙️ Grabar</button>
+<button class="btn ghost" id="recStop" disabled>⏹️ Detener</button>
+<button class="btn gold" id="voiceSave" disabled>💾 Guardar voz</button>
+</div>
+<div id="voiceList"></div>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="album">
+<h2>🔐 Álbum familiar privado</h2>
+<p>Guarda notas y tus imágenes Antes/Después en tu perfil. Solo vive en este celular.</p>
+<div id="albumPinSetup" style="display:none">
+<label for="albumPinNew">Crea un PIN de 4 números para proteger tu álbum (opcional)</label>
+<input type="password" id="albumPinNew" inputmode="numeric" maxlength="4" placeholder="••••">
+<div class="row"><button class="btn gold" id="createAlbumPin">Crear PIN del álbum</button></div>
+</div>
+<div id="albumPinLogin" style="display:none">
+<label for="albumPinEnter">Escribe el PIN de tu álbum</label>
+<input type="password" id="albumPinEnter" inputmode="numeric" maxlength="4" placeholder="••••">
+<div class="row"><button class="btn gold" id="enterAlbumPin">Entrar a mi álbum</button></div>
+</div>
+<div id="albumOpen" style="display:none">
+<p class="points">✅ Álbum abierto</p>
+<label for="noteText">✍️ Nueva nota o recuerdo</label>
+<textarea id="noteText" placeholder="Ejemplo: Aquí mi abuelo compraba pan cuando era niño…"></textarea>
+<div class="row">
+<button class="btn" id="saveNote">Guardar nota</button>
+<button class="btn ghost" id="saveCapture">Guardar imagen Antes/Después</button>
+</div>
+<div id="albumList"></div>
+<div class="row"><button class="btn coral" id="lockAlbum">🔒 Cerrar álbum</button></div>
+</div>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="capsula">
+<h2>💌 Cápsula del tiempo</h2>
+<p>Guarda un mensaje, una foto y tu voz para tu familia del futuro. Se guarda cerrada en tu perfil, en este celular, y se abre en el año que elijas.</p>
+<p class="honest">🔒 La cápsula vive solo en este celular y su contenido <b>no se muestra antes de su fecha</b>. Cuida tu celular y tu PIN: si cambias de celular sin respaldo, la cápsula no se pasa sola.</p>
+<label for="capsuleText">Tu mensaje para el futuro</label>
+<textarea id="capsuleText" placeholder="Ejemplo: Hola, familia del futuro. Hoy en Tampico…"></textarea>
+<label for="capsulePhoto">📷 Foto para la cápsula (opcional)</label>
+<input type="file" id="capsulePhoto" accept="image/*">
+<img id="capsulePhotoPreview" class="capsulePhoto" alt="Foto elegida para tu cápsula" style="display:none">
+<p id="capRecStatus" class="points" style="display:none"></p>
+<div class="row">
+<button class="btn coral" id="capRecStart">🎙️ Grabar mi voz</button>
+<button class="btn ghost" id="capRecStop" disabled>⏹️ Detener</button>
+</div>
+<label for="capsuleYear">Año de apertura</label>
+<select id="capsuleYear"><option value="2030">2030</option><option value="2040">2040</option><option value="2050" selected>2050</option></select>
+<div class="row"><button class="btn gold" id="saveCapsule">💌 Guardar mi cápsula</button></div>
+<div id="capsuleView"></div>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="futuro">
+<h2>🌱 Futuro Honesto</h2>
+<p id="futureText"></p>
+<h3>💡 Soluciones que sí ayudan</h3>
+<p id="futureSolutions"></p>
+<p class="honest">El futuro de esta app es un <b>escenario «podría»</b> con ideas de ciencia pública, nunca una certeza y nunca para dar miedo. Lo que hagamos hoy —árboles, sombra, cuidar el agua y el manglar— cambia la historia.</p>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="reto">
+<h2>🏅 Reto de la semana y sellos</h2>
+<p>Completa misiones viajando en el tiempo y junta tus sellos en tu perfil.</p>
+<p class="points" id="pointsText">⭐ 0 puntos</p>
+<h3>📅 Reto de esta semana</h3>
+<div id="weeklyMissions"></div>
+<h3>🏅 Sellos de siempre</h3>
+<div id="missions"></div>
+<h3>👨‍👩‍👧 Ranking de la familia</h3>
+<p class="small">Ranking <b>local</b>: solo compara los perfiles guardados en <b>este celular</b>. No es un ranking de internet ni de toda la ciudad.</p>
+<div id="ranking"></div>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="negocios">
+<h2>🏪 Negocios en el tiempo</h2>
+<p>Cada negocio cuenta su historia: cómo era su calle, cómo es hoy y cómo sueña mañana. Cada negocio va por separado, con mensualidad accesible propuesta de <b>$149/mes</b>.</p>
+<div class="biz">
+<div class="bizCard"><span>🏪</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · $149/mes</p></div>
+<div class="bizCard"><span>🍞</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · $149/mes</p></div>
+<div class="bizCard"><span>✂️</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · $149/mes</p></div>
+<div class="bizCard"><span>🌮</span>TU NEGOCIO AQUÍ<p class="small">Espacio disponible · $149/mes</p></div>
+</div>
+<p class="small">Sin negocios inventados y sin descuentos inventados: cada espacio se llena solo con el negocio real que lo pida.</p>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="planes">
+<h2>💛 Precios justos y accesibles</h2>
+<p>En esta v1.1 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
+<div class="plans">
+<div class="plan"><h3>Gratis</h3><div class="price">$0</div><p>Explorar los 10 lugares y la palanca del tiempo</p></div>
+<div class="plan hot"><h3>Vecino</h3><div class="price">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
+<div class="plan"><h3>Familia</h3><div class="price">$49<span class="small">/mes</span></div><p>Perfiles para toda la familia</p></div>
+<div class="plan"><h3>Negocio</h3><div class="price">$149<span class="small">/mes</span></div><p>Tu negocio en el tiempo, por separado</p></div>
+</div>
+<p class="small">Nada de precios altos: ganar por muchos vecinos contentos, no cobrando caro.</p>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="perfil">
+<h2>👤 Mi perfil y mis datos</h2>
+<div id="profileInfo"></div>
+<div class="row">
+<button class="btn ghost" id="switchProfile2">🔄 Cambiar de perfil</button>
+<button class="btn ghost" id="logout2">🚪 Cerrar sesión</button>
+</div>
+<div class="row"><button class="btn coral" id="deleteProfile">🗑️ Borrar este perfil y sus datos de este celular</button></div>
+<p class="small">Borrar es para siempre en este celular: álbum, voces, cápsula, sellos y favoritos de este perfil desaparecen.</p>
+<a class="topBtn" href="#inicio">⬆️ Volver arriba</a>
+</section>
+
+<section id="creditos">
+<h2>📜 Créditos y honestidad</h2>
+<p>Las escenas son <b>ilustraciones originales</b> hechas para esta app: recreaciones con cariño, no fotos históricas. El pasado se muestra como ilustración; cualquier dato no confirmado va como «por confirmar». El futuro es escenario «podría».</p>
+<p>El mapa de hoy usa cuadritos de <b>OpenStreetMap</b> (© OpenStreetMap contributors) con ubicaciones aproximadas. Satélites, clima o fotos de terceros solo se usarán de fuentes públicas o con permiso, siempre con crédito.</p>
+<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.1</p>
+</section>
+<footer>La Ciudad en el Espejo del Tiempo · v1.1<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
+<p class="footLinks"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="eliminacion-datos.html">Eliminación de datos</a> · <a href="descarga.html">Descargar la app</a></p></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ERAS=[1950,1980,2026,2050,2100];
+const ERA_NAMES={1950:"1950 · La ciudad de los abuelos",1980:"1980 · La ciudad que crecía",2026:"HOY · 2026",2050:"2050 · Escenario «podría»",2100:"2100 · Escenario «podría»"};
+const PLACES={
+ centro:{icon:"⛪",name:"Centro / Catedral",future:"El Centro podría sentirse más caliente en verano si hay menos sombra, y las lluvias fuertes podrían pedir calles que drenen mejor. Con árboles, toldos y plazas con sombra, el paseo de siempre podría seguir siendo el corazón de la ciudad.",solutions:"🌳 Árboles y sombra en banquetas · 💧 Cuidar el agua y los drenajes · 🏛️ Cuidar los edificios históricos · 🚶 Calles seguras para caminar",desc:{
+  1950:"Recreación ilustrada: una plaza tranquila, edificios bajos, carros redonditos y mucha sombra de árboles. Así imaginamos el paseo de los abuelos. Dato exacto de cada negocio: por confirmar.",
+  1980:"Recreación ilustrada: más carros cuadrados, más anuncios y la ciudad creciendo alrededor de su Catedral. El centro seguía siendo el punto de encuentro.",
+  2026:"Hoy el Centro y su Catedral siguen siendo el corazón de Tampico: comercio, paseo y recuerdos en la misma esquina.",
+  2050:"Escenario «podría»: si cuidamos la sombra y el agua, el Centro podría tener más árboles, techos verdes y banquetas frescas para pasear.",
+  2100:"Escenario «podría»: una plaza fresca y verde, con la Catedral cuidada como tesoro y carros silenciosos sin humo."}},
+ laguna:{icon:"🐊",name:"Laguna del Carpintero",future:"La laguna podría subir o bajar según lluvias y cuidados. Su manglar y sus animales necesitan agua limpia: si la protegemos, seguirá siendo el espejo verde de Tampico.",solutions:"🌿 Proteger el manglar · 🚯 Nada de basura al agua · 🐊 Respetar a los cocodrilos y aves · 🌳 Sombra en el malecón",desc:{
+  1950:"Recreación ilustrada: agua tranquila, mucho manglar y aves por todos lados. La laguna era el patio verde de la ciudad.",
+  1980:"Recreación ilustrada: la ciudad crecía cerca de la laguna y el paseo se volvía costumbre de domingo.",
+  2026:"Hoy la Laguna del Carpintero es paseo, ejercicio y hogar de cocodrilos y aves en pleno Tampico.",
+  2050:"Escenario «podría»: con manglar protegido y agua limpia, la laguna podría tener más sombra, miradores y vida silvestre cuidada.",
+  2100:"Escenario «podría»: un parque de agua y verde donde las familias conviven con la naturaleza sin dañarla."}},
+ playa:{icon:"🏖️",name:"Playa Miramar / Escolleras",future:"El mar podría subir poco a poco y las tormentas pedir más cuidado. Con dunas, manglar y escolleras cuidadas, Miramar podría seguir siendo la playa de la familia.",solutions:"🏖️ Cuidar dunas y escolleras · 🚯 Playa sin basura · 🌿 Manglar que protege · ☀️ Sombra y agua para el calor",desc:{
+  1950:"Recreación ilustrada: arena amplia, sombrillas sencillas y el paseo por las escolleras como aventura de domingo.",
+  1980:"Recreación ilustrada: más familias, más carros rumbo a la playa y el malecón llenándose de vida.",
+  2026:"Hoy Playa Miramar y sus escolleras son el orgullo de Ciudad Madero: mar, paseo y atardeceres.",
+  2050:"Escenario «podría»: con dunas cuidadas y más sombra, la playa podría recibir familias con más frescura y seguridad.",
+  2100:"Escenario «podría»: una costa protegida por naturaleza y obra bien cuidada, con el mar como vecino respetado."}},
+ puente:{icon:"🌉",name:"Puente Tampico",future:"El río Pánuco podría traer crecidas más fuertes en años de mucha lluvia. Puentes y bordos bien cuidados, y riberas con árboles, ayudan a que la ciudad siga conectada y segura.",solutions:"🌳 Árboles en las riberas · 💧 Vigilar el nivel del río · 🌉 Mantenimiento del puente · 🚲 Cruces seguros para todos",desc:{
+  1950:"Recreación ilustrada: el río era el camino y la frontera; cruzar era toda una historia que contar. Detalles exactos de la época: por confirmar.",
+  1980:"Recreación ilustrada: la ciudad soñaba con cruzar más fácil y el río seguía mandando en la vida diaria.",
+  2026:"Hoy el Puente Tampico une Tamaulipas y Veracruz sobre el río Pánuco, con una vista que enamora.",
+  2050:"Escenario «podría»: un cruce con más transporte limpio, riberas verdes y miradores para disfrutar el río.",
+  2100:"Escenario «podría»: el puente como símbolo cuidado de la ciudad, con el río limpio y lleno de vida."}},
+ colonia:{icon:"🏠",name:"Mi colonia / calle familiar",future:"Tu colonia podría sentirse más caliente si se pierde la sombra, pero cada árbol plantado y cada banqueta cuidada la hace más fresca y segura para los niños y los abuelos.",solutions:"🌳 Un árbol por casa · 💡 Alumbrado y banquetas seguras · 💧 Cuidar el agua · 🤝 Vecinos que se conocen",desc:{
+  1950:"Recreación ilustrada: calle tranquila, casas bajas, árboles grandes y niños jugando afuera hasta que oscurecía.",
+  1980:"Recreación ilustrada: llegaron más carros, la tiendita de la esquina y las tardes de banqueta con los vecinos.",
+  2026:"Hoy tu calle guarda la historia de tu familia. Ponle su nombre arriba y hazla tuya en el espejo.",
+  2050:"Escenario «podría»: techos con plantas, sombra en cada banqueta y vecinos cuidando su calle entre todos.",
+  2100:"Escenario «podría»: una colonia fresca y verde donde los bisnietos escuchan las historias de hoy."}}
+,mercado:{icon:"🧺",name:"Mercado",future:"El mercado podría sentirse más caliente sin sombra ni ventilación, pero con techos que refrescan, agua cuidada y productos locales podría seguir siendo el corazón sabroso de la ciudad.",solutions:"🧺 Comprar local · 🌳 Sombra y ventilación · 🚯 Menos basura y plástico · 💧 Agua limpia para todos",desc:{
+  1950:"Recreación ilustrada: puestos con toldos, canastas, pregones y la compra del día platicada con calma. Detalles exactos de cada puesto: por confirmar.",
+  1980:"Recreación ilustrada: más puestos, más gente y la ciudad creciendo alrededor de su mercado de siempre.",
+  2026:"Hoy el mercado sigue siendo sabor, trabajo y encuentro: la compra con nombre y apellido, como antes.",
+  2050:"Escenario «podría»: techos frescos con plantas, sombra en los pasillos y productos de la región bien cuidados.",
+  2100:"Escenario «podría»: un mercado fresco y verde donde los bisnietos compran como compraban los abuelos, platicando."}},
+ aduana:{icon:"🏛️",name:"Aduana",future:"Los edificios históricos junto al río podrían pedir más cuidado con lluvias fuertes y calor. Bien mantenidos, podrían seguir contando la historia del puerto por generaciones.",solutions:"🏛️ Cuidar el patrimonio · 💧 Drenajes y río limpios · 🌳 Sombra en la ribera · 📚 Contar su historia a los niños",desc:{
+  1950:"Recreación ilustrada: el edificio de la Aduana mirando al río, con el movimiento del puerto de antes. Detalles exactos: por confirmar.",
+  1980:"Recreación ilustrada: la ciudad crecía y el edificio histórico seguía de pie junto al Pánuco, testigo silencioso.",
+  2026:"Hoy la Aduana es memoria viva del puerto: un edificio que cuenta de dónde viene Tampico.",
+  2050:"Escenario «podría»: edificio restaurado con sombra, jardines y visitas de escuelas que aprenden su historia.",
+  2100:"Escenario «podría»: un tesoro histórico cuidado, fresco y abierto, junto a un río limpio."}},
+ malecon:{icon:"🚶",name:"Malecón del Pánuco",future:"La ribera del Pánuco podría pedir más cuidado con crecidas y calor. Con árboles, bordos cuidados y río limpio, el paseo junto al agua podría ser cada vez más bonito.",solutions:"🌳 Árboles en la ribera · 🚯 Río sin basura · 💧 Vigilar crecidas · 🚶 Paseo seguro y con sombra",desc:{
+  1950:"Recreación ilustrada: la orilla del río tranquila, lanchas y el paseo de tarde mirando el agua. Detalles exactos: por confirmar.",
+  1980:"Recreación ilustrada: más carros cerca del río y la ciudad asomándose a su malecón.",
+  2026:"Hoy el malecón es paseo, brisa y atardecer sobre el río Pánuco.",
+  2050:"Escenario «podría»: ribera verde con sombra, miradores y el río más limpio para pasear en familia.",
+  2100:"Escenario «podría»: un paseo fresco junto a un río vivo, con la ciudad mirándose en su espejo de agua."}},
+ faro:{icon:"🗼",name:"Faro / Escolleras",future:"El mar podría subir poco a poco y las tormentas pedir escolleras bien cuidadas. Con rocas, dunas y faro mantenidos, la entrada del puerto podría seguir guiando barcos y paseos.",solutions:"🗼 Cuidar el faro y las escolleras · 🏖️ Dunas protegidas · 🚯 Costa sin basura · ☀️ Sombra para el paseo",desc:{
+  1950:"Recreación ilustrada: el faro guiando barcos y las escolleras como paseo de aventura. Detalles exactos: por confirmar.",
+  1980:"Recreación ilustrada: más familias caminando las escolleras y el faro de siempre cuidando la entrada.",
+  2026:"Hoy el faro y las escolleras son postal de Madero: mar abierto, brisa y atardeceres.",
+  2050:"Escenario «podría»: escolleras reforzadas con cuidado, sombra en el paseo y costa protegida.",
+  2100:"Escenario «podría»: el faro sigue encendido como símbolo, con una costa cuidada entre todos."}},
+ puerto:{icon:"⚓",name:"Puerto de Altamira",future:"El puerto podría crecer con barcos y grúas más limpias si se cuida el aire y el agua. Trabajo y naturaleza pueden ir juntos con reglas claras y manglar protegido.",solutions:"⚓ Puerto limpio y seguro · 🌿 Manglar protegido · 💨 Menos humo · 🤝 Trabajo para la zona",desc:{
+  1950:"Recreación ilustrada: la costa tranquila antes del gran puerto, con pesca y manglar. Detalles exactos: por confirmar.",
+  1980:"Recreación ilustrada: la zona empezaba a transformarse con obras y movimiento de puerto.",
+  2026:"Hoy el Puerto de Altamira es trabajo y movimiento: barcos, grúas y contenedores de colores.",
+  2050:"Escenario «podría»: grúas silenciosas, barcos más limpios y manglar protegido junto al puerto.",
+  2100:"Escenario «podría»: un puerto moderno y limpio conviviendo con la naturaleza de la costa."}}
+
+};
+let state={place:"centro",year:2026,sound:false,vib:true,unlocked:false};
+const store={get(k,d){try{const v=localStorage.getItem("espejo_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("espejo_"+k,JSON.stringify(v))}catch(e){toast("⚠️ Memoria llena en este celular")}}};
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function nearestEra(y){let best=ERAS[0];for(const e of ERAS)if(Math.abs(e-y)<Math.abs(best-y))best=e;return best}
+function lerp(a,b,t){return a+(b-a)*t}
+function param(year,vals){for(let i=0;i<ERAS.length-1;i++){if(year<=ERAS[i+1]){const t=(year-ERAS[i])/(ERAS[i+1]-ERAS[i]);return lerp(vals[i],vals[i+1],Math.max(0,Math.min(1,t)))}}return vals[vals.length-1]}
+function hexLerp(c1,c2,t){const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const a=p(c1),b=p(c2);return"#"+a.map((v,i)=>Math.round(lerp(v,b[i],t)).toString(16).padStart(2,"0")).join("")}
+function skyColor(year){const stops=["#ffe9c9","#cfeef7","#aee3f5","#ffd9a8","#c9f2e4"];for(let i=0;i<ERAS.length-1;i++){if(year<=ERAS[i+1])return hexLerp(stops[i],stops[i+1],(year-ERAS[i])/(ERAS[i+1]-ERAS[i]))}return stops[4]}
+
+/* ---------- Escena ilustrada original (SVG propio) ---------- */
+function tree(x,y,s,green){return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-5" y="-46" width="10" height="48" rx="4" fill="#7a4a21"/><circle cx="0" cy="-78" r="42" fill="${green}"/><circle cx="-32" cy="-56" r="28" fill="${green}" opacity=".85"/><circle cx="32" cy="-56" r="28" fill="${green}" opacity=".85"/></g>`}
+function person(x,y,s,shirt,skin){return `<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-52" r="13" fill="${skin}"/><path d="M-14 0 L-10 -40 Q0 -48 10 -40 L14 0 Z" fill="${shirt}"/><rect x="-13" y="0" width="10" height="26" rx="4" fill="#334155"/><rect x="3" y="0" width="10" height="26" rx="4" fill="#334155"/></g>`}
+function vehicle(x,y,s,year,color){const era=nearestEra(year);let body;
+ if(era===1950)body=`<path d="M-52 0 Q-54 -26 -30 -30 Q-18 -52 8 -52 Q34 -52 44 -30 Q58 -24 56 0 Z" fill="${color}"/>`;
+ else if(era===1980)body=`<path d="M-56 0 L-52 -24 L-26 -28 L-16 -48 L26 -48 L38 -28 L56 -22 L56 0 Z" fill="${color}"/>`;
+ else if(era===2026)body=`<path d="M-58 0 Q-56 -20 -34 -26 Q-20 -46 10 -46 Q38 -44 48 -24 Q60 -18 58 0 Z" fill="${color}"/>`;
+ else body=`<path d="M-60 0 Q-58 -16 -30 -24 Q-8 -42 24 -38 Q52 -32 60 -12 Q62 0 54 0 Z" fill="${color}"/><rect x="-40" y="-8" width="84" height="5" rx="2" fill="#22d3ee"/>`;
+ const smoke=era===1980||era===2026?`<circle cx="-66" cy="-8" r="7" fill="#cbd5e1" opacity=".7"/><circle cx="-80" cy="-14" r="10" fill="#cbd5e1" opacity=".45"/>`:"";
+ return `<g transform="translate(${x},${y}) scale(${s})">${smoke}${body}<rect x="-24" y="-44" width="20" height="16" rx="4" fill="#dff6ff"/><rect x="2" y="-44" width="20" height="16" rx="4" fill="#dff6ff"/><circle cx="-32" cy="2" r="12" fill="#1f2937"/><circle cx="-32" cy="2" r="5" fill="#e5e7eb"/><circle cx="34" cy="2" r="12" fill="#1f2937"/><circle cx="34" cy="2" r="5" fill="#e5e7eb"/></g>`}
+function building(x,w,h,color,greenRoof,year){let wins="";const rows=Math.max(1,Math.floor(h/34)),cols=Math.max(1,Math.floor(w/26));
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)wins+=`<rect x="${x+8+c*26}" y="${398-h+12+r*34}" width="15" height="20" rx="3" fill="${year<1980?"#fff3c4":"#dff6ff"}" opacity=".9"/>`;
+ const roof=greenRoof>0.4?`<rect x="${x-3}" y="${392-h}" width="${w+6}" height="14" rx="7" fill="#2f9e44"/><circle cx="${x+w/2}" cy="${386-h}" r="13" fill="#37b24d"/>`:`<rect x="${x-3}" y="${394-h}" width="${w+6}" height="9" rx="4" fill="#00000022"/>`;
+ return `<rect x="${x}" y="${398-h}" width="${w}" height="${h}" rx="6" fill="${color}"/>${wins}${roof}`}
+function sceneSVG(place,year){
+ const build=param(year,[.35,.65,1,1.15,1.28]),trees=param(year,[1,.7,.45,.78,1.12]),heat=param(year,[.3,.45,.72,1,.62]),water=param(year,[.5,.46,.52,.68,.6]),green=param(year,[0,0,.08,.6,1]);
+ const sky=skyColor(year),sunR=34+heat*22,era=nearestEra(year);
+ const cols=["#f4a261","#e76f51","#2a9d8f","#e9c46a","#90caf9","#f6bd60"];
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="Ilustración de ${PLACES[place].name} en ${year}">`;
+ s+=`<rect width="800" height="520" fill="${sky}"/><circle cx="688" cy="82" r="${sunR}" fill="#ffd60a" opacity=".95"/><circle cx="688" cy="82" r="${sunR+18}" fill="#ffd60a" opacity="${.12+heat*.18}"/>`;
+ s+=`<g fill="#ffffff" opacity=".9"><ellipse cx="150" cy="74" rx="72" ry="24"/><ellipse cx="205" cy="60" rx="52" ry="20"/><ellipse cx="480" cy="52" rx="62" ry="20"/></g>`;
+ if(heat>0.8)s+=`<rect width="800" height="300" fill="#ff9f1c" opacity="${(heat-.8)*.55}"/>`;
+ // skyline lejano
+ const skyH=[70,120,90,150,105,135];
+ skyH.forEach((h,i)=>{s+=`<rect x="${i*138-10}" y="${398-h*build}" width="104" height="${h*build}" rx="8" fill="#7fb3c8" opacity=".45"/>`});
+ const groundY=398;
+ if(place==="centro"){
+   s+=building(28,96,150*build,cols[0],green,year)+building(610,110,180*build,cols[2],green,year)+building(516,82,120*build,cols[3],green,year);
+   // Catedral ilustrada original
+   s+=`<g><rect x="300" y="238" width="200" height="160" rx="8" fill="#fdf6e3"/><path d="M292 242 L400 168 L508 242 Z" fill="#b5651d"/><rect x="322" y="150" width="52" height="248" rx="8" fill="#fdf6e3"/><rect x="426" y="150" width="52" height="248" rx="8" fill="#fdf6e3"/><path d="M316 154 L348 96 L380 154 Z" fill="#8d4e12"/><path d="M420 154 L452 96 L484 154 Z" fill="#8d4e12"/><rect x="344" y="72" width="8" height="30" fill="#8d4e12"/><rect x="336" y="82" width="24" height="7" fill="#8d4e12"/><rect x="448" y="72" width="8" height="30" fill="#8d4e12"/><rect x="440" y="82" width="24" height="7" fill="#8d4e12"/><circle cx="400" cy="262" r="30" fill="#ffe9a8" stroke="#b5651d" stroke-width="7"/><path d="M372 398 L372 330 Q400 306 428 330 L428 398 Z" fill="#7a4a21"/><rect x="336" y="196" width="24" height="44" rx="12" fill="#bfe8ef"/><rect x="440" y="196" width="24" height="44" rx="12" fill="#bfe8ef"/></g>`;
+   s+=`<rect y="${groundY}" width="800" height="122" fill="#d9c9a3"/><rect y="462" width="800" height="58" fill="#5b6670"/><g stroke="#fff" stroke-width="6" stroke-dasharray="42 30"><line x1="0" y1="491" x2="800" y2="491"/></g>`;
+   s+=`<g><rect x="150" y="356" width="90" height="10" rx="5" fill="#8d4e12"/><path d="M142 360 L195 316 L248 360 Z" fill="#2a9d8f"/><rect x="160" y="366" width="9" height="34" fill="#7a4a21"/><rect x="221" y="366" width="9" height="34" fill="#7a4a21"/></g>`;
+ }else if(place==="laguna"){
+   s+=building(24,84,110*build,cols[4],green,year)+building(676,92,130*build,cols[0],green,year);
+   const wy=groundY-40-water*36;
+   s+=`<rect y="${wy}" width="800" height="${520-wy}" fill="#2a9d8f"/><g stroke="#bff3ec" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M40 ${wy+44} q30 -12 60 0 t60 0"/><path d="M430 ${wy+70} q30 -12 60 0 t60 0"/><path d="M180 ${wy+104} q30 -12 60 0 t60 0"/></g>`;
+   s+=`<g><ellipse cx="560" cy="${wy+52}" rx="86" ry="20" fill="#3f7d3a"/><circle cx="632" cy="${wy+42}" r="17" fill="#3f7d3a"/><circle cx="638" cy="${wy+36}" r="4" fill="#fff"/><path d="M478 ${wy+52} l-58 14 l58 8 Z" fill="#356b31"/><g fill="#2f5d2a"><path d="M516 ${wy+36} l14 -16 l12 16Z"/><path d="M552 ${wy+34} l14 -16 l12 16Z"/><path d="M588 ${wy+36} l14 -16 l12 16Z"/></g></g>`;
+   s+=`<g stroke="#2f9e44" stroke-width="7" stroke-linecap="round">${[60,96,132,668,704,740].map(x=>`<path d="M${x} ${wy+30} q-8 -52 -22 -78"/><path d="M${x} ${wy+30} q4 -56 18 -84"/>`).join("")}</g>`;
+   s+=`<rect y="452" width="800" height="68" fill="#b08968"/><g stroke="#8d6a4a" stroke-width="5">${[0,1,2,3,4,5,6,7].map(i=>`<line x1="${i*114}" y1="452" x2="${i*114}" y2="520"/>`).join("")}</g>`;
+   s+=`<g transform="translate(250,${wy-34})"><ellipse cx="0" cy="0" rx="30" ry="17" fill="#fff"/><path d="M24 -6 Q48 -20 58 -6 Q42 2 26 4Z" fill="#fff"/><path d="M56 -8 l26 4 l-24 7Z" fill="#ffb703"/><circle cx="42" cy="-10" r="4" fill="#17323f"/><path d="M-8 14 l-4 30 M10 14 l4 30" stroke="#e76f51" stroke-width="5"/></g>`;
+ }else if(place==="playa"){
+   const wy=groundY-96-water*30;
+   s+=`<rect y="${wy}" width="800" height="${452-wy}" fill="#118ab2"/><g stroke="#caf0f8" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M30 ${wy+36} q34 -14 68 0 t68 0 t68 0"/><path d="M420 ${wy+66} q34 -14 68 0 t68 0 t68 0"/><path d="M120 ${wy+104} q34 -14 68 0 t68 0"/></g>`;
+   s+=`<rect y="430" width="800" height="90" fill="#ffe5b4"/>`;
+   s+=`<g fill="#6b7280">${[0,1,2,3,4,5].map(i=>`<circle cx="${560+i*42}" cy="${424-i*7}" r="${30-i*2}"/>`).join("")}</g>`;
+   s+=`<g><rect x="742" y="252" width="34" height="128" rx="8" fill="#fff"/><rect x="742" y="282" width="34" height="24" fill="#e63946"/><rect x="742" y="330" width="34" height="24" fill="#e63946"/><path d="M736 256 L759 218 L782 256Z" fill="#e63946"/><circle cx="759" cy="244" r="9" fill="#ffd60a"/></g>`;
+   const umb=era>=2050?4:3;
+   for(let i=0;i<umb;i++){const x=110+i*150;s+=`<g><path d="M${x-58} 448 Q${x} 398 ${x+58} 448 Z" fill="${cols[i%cols.length]}"/><rect x="${x-3}" y="446" width="6" height="44" fill="#7a4a21"/></g>`}
+   s+=building(18,80,96*build,cols[3],green,year);
+ }else if(place==="puente"){
+   const wy=groundY+18-water*22;
+   s+=`<rect y="${wy}" width="800" height="${520-wy}" fill="#277da1"/><g stroke="#bff3ec" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M60 ${wy+40} q30 -12 60 0 t60 0"/><path d="M520 ${wy+62} q30 -12 60 0 t60 0"/></g>`;
+   s+=building(14,78,104*build,cols[0],green,year)+building(700,84,118*build,cols[2],green,year);
+   const deckY=330,archTop=150-build*22;
+   s+=`<path d="M-10 ${deckY} Q400 ${archTop} 810 ${deckY}" fill="none" stroke="#e63946" stroke-width="17"/><rect x="-10" y="${deckY}" width="820" height="20" fill="#374151"/>`;
+   s+=`<g stroke="#9ca3af" stroke-width="5">${[90,180,270,360,450,540,630,720].map(x=>{const t=x/800,y=deckY-(deckY-archTop)*4*t*(1-t);return `<line x1="${x}" y1="${y}" x2="${x}" y2="${deckY}"/>`}).join("")}</g>`;
+   s+=`<g transform="translate(210,${wy+26})"><path d="M-62 0 L62 0 L42 26 L-42 26Z" fill="#e76f51"/><rect x="-30" y="-30" width="58" height="30" rx="6" fill="#fff"/><rect x="-20" y="-22" width="14" height="13" fill="#bfe8ef"/><rect x="4" y="-22" width="14" height="13" fill="#bfe8ef"/></g>`;
+ }else if(place==="mercado"){
+   s+=building(620,110,150*build,cols[4],green,year)+building(24,84,110*build,cols[3],green,year);
+   s+=`<g><rect x="196" y="238" width="408" height="160" rx="10" fill="#fdf0d5"/><path d="M184 244 L400 176 L616 244Z" fill="#c75146"/>${green>0.4?`<circle cx="400" cy="186" r="22" fill="#37b24d"/><circle cx="348" cy="200" r="15" fill="#2f9e44"/><circle cx="452" cy="200" r="15" fill="#2f9e44"/>`:""}<rect x="318" y="256" width="164" height="40" rx="10" fill="#fff"/><text x="400" y="285" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="bold" fill="#073b4c">MERCADO</text><path d="M300 398 L300 336 Q400 310 500 336 L500 398Z" fill="#7a4a21"/></g>`;
+   const stalls=[[120,"#e63946"],[300,"#ffb703"],[480,"#2a9d8f"],[640,"#4361ee"]];
+   stalls.forEach(([x,c])=>{s+=`<g><path d="M${x-64} 420 L${x} 372 L${x+64} 420Z" fill="${c}"/><rect x="${x-54}" y="420" width="108" height="34" rx="6" fill="#b08968"/><circle cx="${x-30}" cy="414" r="13" fill="#ff9f1c"/><circle cx="${x}" cy="410" r="13" fill="#e63946"/><circle cx="${x+30}" cy="414" r="13" fill="#37b24d"/></g>`});
+   s+=`<rect y="454" width="800" height="66" fill="#d9c9a3"/>`;
+ }else if(place==="aduana"){
+   const wy=groundY+34-water*22;
+   s+=`<rect y="${wy}" width="800" height="${520-wy}" fill="#277da1"/><g stroke="#bff3ec" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M60 ${wy+36} q30 -12 60 0 t60 0"/><path d="M520 ${wy+54} q30 -12 60 0 t60 0"/></g>`;
+   s+=`<g><rect x="190" y="216" width="420" height="182" rx="10" fill="#f4e3c1"/><path d="M176 222 L400 150 L624 222Z" fill="#9c6644"/><rect x="352" y="118" width="96" height="86" rx="8" fill="#f4e3c1"/><path d="M342 122 L400 78 L458 122Z" fill="#9c6644"/><circle cx="400" cy="156" r="21" fill="#ffe9a8" stroke="#9c6644" stroke-width="6"/>${[228,300,452,524].map(x=>`<rect x="${x}" y="252" width="48" height="86" rx="24" fill="#bfe8ef"/>`).join("")}<path d="M364 398 L364 322 Q400 298 436 322 L436 398Z" fill="#7a4a21"/><rect x="316" y="228" width="168" height="34" rx="9" fill="#fff"/><text x="400" y="253" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="bold" fill="#073b4c">ADUANA</text>${green>0.4?`<rect x="182" y="204" width="436" height="16" rx="8" fill="#2f9e44"/>`:""}</g>`;
+   s+=`<rect y="${groundY}" width="800" height="${wy-groundY}" fill="#cdbb96"/>`;
+   s+=`<g transform="translate(128,${wy+30})"><path d="M-56 0 L56 0 L38 24 L-38 24Z" fill="#4361ee"/><rect x="-24" y="-28" width="48" height="28" rx="6" fill="#fff"/></g>`;
+ }else if(place==="malecon"){
+   const wy=groundY-30-water*30;
+   s+=building(24,88,120*build,cols[0],green,year)+building(668,96,140*build,cols[2],green,year);
+   s+=`<rect y="${wy}" width="800" height="${448-wy}" fill="#277da1"/><g stroke="#bff3ec" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M40 ${wy+40} q30 -12 60 0 t60 0"/><path d="M430 ${wy+72} q30 -12 60 0 t60 0"/></g>`;
+   s+=`<g transform="translate(560,${wy+34})"><path d="M-70 0 L70 0 L48 28 L-48 28Z" fill="#e76f51"/><rect x="-34" y="-34" width="66" height="34" rx="6" fill="#fff"/><rect x="-24" y="-26" width="15" height="14" fill="#bfe8ef"/><rect x="2" y="-26" width="15" height="14" fill="#bfe8ef"/></g>`;
+   s+=`<rect y="448" width="800" height="72" fill="#e8dcc0"/><g stroke="#073b4c" stroke-width="6">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<line x1="${i*88+20}" y1="448" x2="${i*88+20}" y2="416"/>`).join("")}<line x1="0" y1="418" x2="800" y2="418"/></g>`;
+   [140,400,660].forEach(x=>{s+=`<g><rect x="${x-4}" y="352" width="8" height="96" fill="#374151"/><circle cx="${x}" cy="342" r="15" fill="#ffd60a"/></g>`});
+ }else if(place==="faro"){
+   const wy=groundY-86-water*30;
+   s+=`<rect y="${wy}" width="800" height="${440-wy}" fill="#118ab2"/><g stroke="#caf0f8" stroke-width="6" stroke-linecap="round" opacity=".9"><path d="M30 ${wy+38} q34 -14 68 0 t68 0 t68 0"/><path d="M430 ${wy+76} q34 -14 68 0 t68 0"/></g>`;
+   s+=`<g fill="#6b7280">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${300+i*72}" cy="${432-i*4}" r="${34-i*2}"/>`).join("")}</g>`;
+   s+=`<g><path d="M606 430 L622 190 L678 190 L694 430Z" fill="#ffffff"/><path d="M614 356 L686 356 L690 404 L610 404Z" fill="#e63946"/><path d="M619 272 L681 272 L684 318 L616 318Z" fill="#e63946"/><rect x="612" y="150" width="76" height="44" rx="8" fill="#17323f"/><circle cx="650" cy="172" r="16" fill="#ffd60a"/><path d="M604 154 L650 112 L696 154Z" fill="#e63946"/><path d="M634 172 L470 128 L470 216Z" fill="#ffd60a" opacity="${era===1950?.35:.22}"/></g>`;
+   s+=`<rect y="440" width="800" height="80" fill="#ffe5b4"/>`;
+   s+=`<g transform="translate(190,${wy+44})"><path d="M-58 0 L58 0 L40 24 L-40 24Z" fill="#2a9d8f"/><rect x="-8" y="-58" width="7" height="58" fill="#7a4a21"/><path d="M2 -56 L44 -8 L2 -8Z" fill="#ffffff"/></g>`;
+ }else if(place==="puerto"){
+   const wy=groundY+16-water*20;
+   s+=`<rect y="${wy}" width="800" height="${520-wy}" fill="#277da1"/><g stroke="#bff3ec" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M60 ${wy+42} q30 -12 60 0 t60 0"/></g>`;
+   s+=`<g transform="translate(300,${wy+8})"><path d="M-230 0 L230 0 L188 44 L-188 44Z" fill="#374151"/>${[["#e63946",-196],["#ffb703",-128],["#2a9d8f",-60],["#4361ee",8],["#ef476f",76]].map(([c,x])=>`<rect x="${x}" y="-42" width="62" height="42" rx="4" fill="${c}"/>`).join("")}<rect x="150" y="-86" width="58" height="86" rx="6" fill="#ffffff"/><rect x="160" y="-76" width="38" height="20" fill="#bfe8ef"/></g>`;
+   const crane=(x,c)=>`<g stroke="${c}" stroke-width="13" stroke-linecap="round"><line x1="${x}" y1="398" x2="${x}" y2="150"/><line x1="${x-90}" y1="158" x2="${x+150}" y2="158"/><line x1="${x}" y1="150" x2="${x+120}" y2="240"/></g><line x1="${x+96}" y1="158" x2="${x+96}" y2="238" stroke="#374151" stroke-width="5"/><rect x="${x+64}" y="238" width="64" height="42" rx="4" fill="#ffb703"/>`;
+   s+=crane(150,era>=2050?"#06d6a0":"#e76f51")+crane(590,era>=2050?"#06d6a0":"#4361ee");
+   s+=`<rect y="398" width="800" height="${wy-398}" fill="#9ca3af"/>`;
+   s+=`<g stroke="#2f9e44" stroke-width="7" stroke-linecap="round">${[36,66,724,754].map(x=>`<path d="M${x} 398 q-6 -44 -20 -66"/><path d="M${x} 398 q6 -48 20 -70"/>`).join("")}</g>`;
+ }else{
+   s+=building(596,120,140*build,cols[4],green,year);
+   const houses=[[30,"#ffd6a5"],[196,"#caffbf"],[362,"#ffc6ff"]];
+   houses.forEach(([x,c],i)=>{const hh=118+build*26;s+=`<g><rect x="${x}" y="${groundY-hh}" width="138" height="${hh}" rx="8" fill="${c}"/><path d="M${x-10} ${groundY-hh+4} L${x+69} ${groundY-hh-52} L${x+148} ${groundY-hh+4}Z" fill="#b5651d"/>${green>0.4?`<circle cx="${x+69}" cy="${groundY-hh-46}" r="17" fill="#37b24d"/>`:""}<rect x="${x+52}" y="${groundY-72}" width="36" height="72" rx="6" fill="#7a4a21"/><rect x="${x+14}" y="${groundY-hh+30}" width="30" height="30" rx="5" fill="#dff6ff"/><rect x="${x+94}" y="${groundY-hh+30}" width="30" height="30" rx="5" fill="#dff6ff"/></g>`});
+   s+=`<g><rect x="196" y="${groundY-46}" width="138" height="34" rx="8" fill="#fff"/><text x="265" y="${groundY-22}" text-anchor="middle" font-family="sans-serif" font-size="21" font-weight="bold" fill="#073b4c">TIENDITA</text></g>`;
+   s+=`<rect y="${groundY}" width="800" height="122" fill="#cdbb96"/><rect y="460" width="800" height="60" fill="#5b6670"/><g stroke="#fff" stroke-width="6" stroke-dasharray="42 30"><line x1="0" y1="490" x2="800" y2="490"/></g>`;
+   s+=`<g stroke="#6b4a2a" stroke-width="8"><line x1="540" y1="398" x2="540" y2="238"/><line x1="506" y1="262" x2="574" y2="262"/></g>`;
+ }
+ // árboles según época
+ const treeXs=[66,150,640,724,250,548];
+ const nTrees=Math.min(treeXs.length,Math.round(trees*treeXs.length));
+ for(let i=0;i<nTrees;i++){const x=treeXs[i];if(place==="playa"&&i>2)continue;if(place==="puente"&&(x>200&&x<600))continue;s+=tree(x,place==="laguna"?452:404,0.82+(i%3)*0.14,i%2?"#2f9e44":"#37b24d")}
+ // vehículos y gente grande
+ if(place==="centro"||place==="colonia"){s+=vehicle(190,486,0.95,year,era===1950?"#2a9d8f":era===1980?"#e76f51":era===2026?"#4361ee":"#06d6a0");s+=vehicle(610,492,0.8,year,era===1950?"#e9c46a":"#ef476f")}
+ if(place==="puente")s+=vehicle(400,326,0.72,year,era>=2050?"#06d6a0":"#4361ee");
+ const shirts=era===1950?["#f8f9fa","#ffd6a5"]:era===1980?["#ff70a6","#70d6ff"]:era===2026?["#4361ee","#fb7185"]:["#06d6a0","#ffd60a"];
+ s+=person(330,place==="laguna"?466:430,1.05,shirts[0],"#c68642")+person(452,place==="laguna"?470:434,0.95,shirts[1],"#8d5524")+person(392,place==="laguna"?478:442,0.62,"#ffd60a","#e0ac69");
+ if(era>=2050)s+=`<g><rect x="96" y="300" width="86" height="10" rx="5" fill="#17323f"/><rect x="104" y="282" width="70" height="20" rx="5" fill="#118ab2" transform="rotate(-14 139 292)"/><rect x="134" y="310" width="9" height="88" fill="#6b7280"/></g>`;
+ s+=`<rect x="14" y="14" width="196" height="46" rx="23" fill="#073b4ccc"/><text x="112" y="45" text-anchor="middle" font-family="sans-serif" font-size="25" font-weight="bold" fill="#ffd60a">${year===2026?"HOY · 2026":year}</text>`;
+ s+="</svg>";return s;
+}
+</script>
+<script>
+"use strict";
+/* ============ v1.1: perfiles separados, todo local en este celular ============ */
+const COORDS={centro:[22.216,-97.858],laguna:[22.23,-97.86],playa:[22.28,-97.79],puente:[22.20,-97.85],colonia:null,mercado:[22.214,-97.858],aduana:[22.21,-97.85],malecon:[22.215,-97.85],faro:[22.27,-97.78],puerto:[22.40,-97.92]};
+const EMOJIS=["🪞","🏙️","🌴","🐊","🏖️","🌉","👴","👵","🧒","⭐"];
+const COLORS=["#0a7c86","#ffb703","#fb7185","#2a9d8f","#4361ee","#e76f51","#7b2cbf","#118ab2"];
+const LS_PROFILES="espejo_v11_profiles";
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("⚠️ Memoria llena en este celular. Borra algo de tu álbum o voces.");return false}}
+function uid(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function hashPin(pin){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("espejo:"+pin));
+ return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+
+let profiles=lsGet(LS_PROFILES,[]);
+let activeProfile=null, albumUnlocked=false;
+function defaultData(){return{album:[],albumPinHash:null,progress:{places:[],eras:[],done:{}},colonia:"",capsules:[],favorites:[],weekly:null,voicesFallback:[]}}
+let data=defaultData();
+function dataKey(id){return "espejo_v11_data_"+id}
+function loadData(id){const d=lsGet(dataKey(id),null);data=Object.assign(defaultData(),d||{});
+ data.progress=Object.assign({places:[],eras:[],done:{}},data.progress||{});
+ if(!Array.isArray(data.capsules))data.capsules=[];if(!Array.isArray(data.favorites))data.favorites=[];
+ if(!Array.isArray(data.album))data.album=[];if(!Array.isArray(data.voicesFallback))data.voicesFallback=[];return data}
+function saveData(){if(activeProfile)lsSet(dataKey(activeProfile.id),data)}
+function saveProfiles(){lsSet(LS_PROFILES,profiles)}
+function profileDataOf(id){const d=Object.assign(defaultData(),lsGet(dataKey(id),{})||{});
+ d.progress=Object.assign({places:[],eras:[],done:{}},d.progress||{});return d}
+
+/* Migración v1 -> perfil invitado, sin perder nada */
+(function migrateV1(){
+ if(profiles.length||localStorage.getItem("espejo_v11_migrated"))return;
+ const hasV1=["espejo_progress","espejo_colonia","espejo_album","espejo_capsule","espejo_pinHash"].some(k=>localStorage.getItem(k)!==null);
+ if(!hasV1)return;
+ const guest={id:uid(),type:"invitado",name:"Invitado",emoji:"🪞",color:"#0a7c86",created:new Date().toISOString(),migratedFromV1:true};
+ const d=defaultData();
+ d.progress=Object.assign({places:[],eras:[],done:{}},lsGet("espejo_progress",{})||{});
+ d.colonia=lsGet("espejo_colonia","")||"";
+ d.album=lsGet("espejo_album",[])||[];
+ d.albumPinHash=lsGet("espejo_pinHash",null);
+ const cap=lsGet("espejo_capsule",null);
+ if(cap&&cap.text)d.capsules=[{id:uid(),text:cap.text,year:cap.year||2050,saved:cap.saved||new Date().toISOString(),photo:null,hasAudio:false}];
+ profiles=[guest];saveProfiles();lsSet(dataKey(guest.id),d);
+ localStorage.setItem("espejo_v11_migrated","1");
+})();
+
+/* ---------- Semana y puntos ---------- */
+function weekKey(d){d=d||new Date();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+ const day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);
+ const first=new Date(Date.UTC(t.getUTCFullYear(),0,4));
+ const wk=1+Math.round(((t-first)/864e5-3+((first.getUTCDay()+6)%7))/7);
+ return t.getUTCFullYear()+"-W"+String(wk).padStart(2,"0")}
+function ensureWeekly(){const k=weekKey();
+ if(!data.weekly||data.weekly.key!==k)data.weekly={key:k,places:[],eras:[],done:{}};
+ return data.weekly}
+const MISSIONS=[
+ {id:"viajero",icon:"🧭",title:"Viajero de lugares",text:"Visita 3 lugares distintos",check:p=>p.places.length>=3},
+ {id:"abuelos",icon:"👴",title:"Tiempo de los abuelos",text:"Viaja hasta 1950 con la palanca",check:p=>p.eras.includes(1950)},
+ {id:"hoy",icon:"📍",title:"Pies en el hoy",text:"Párate en HOY (2026)",check:p=>p.eras.includes(2026)},
+ {id:"futuro",icon:"🚀",title:"Mirada al futuro",text:"Viaja hasta 2100 y mira el escenario «podría»",check:p=>p.eras.includes(2100)},
+ {id:"imagen",icon:"📸",title:"Mi Antes/Después",text:"Crea una imagen Antes/Después",check:p=>!!p.done.imagen},
+ {id:"voz",icon:"🔊",title:"Escucha la historia",text:"Toca «Escuchar» y oye la descripción",check:p=>!!p.done.voz}
+];
+const WEEKLY=[
+ {id:"w_lugares",icon:"🧭",title:"Explora 3 lugares esta semana",text:"Visita 3 lugares distintos esta semana",check:(w,d)=>w.places.length>=3},
+ {id:"w_pasado",icon:"👴",title:"Viaja a 1950 esta semana",text:"Mueve la palanca hasta 1950",check:w=>w.eras.includes(1950)},
+ {id:"w_futuro",icon:"🚀",title:"Viaja a 2100 esta semana",text:"Mira el escenario «podría» de 2100",check:w=>w.eras.includes(2100)},
+ {id:"w_imagen",icon:"📸",title:"Crea un Antes/Después esta semana",text:"Haz tu imagen para compartir",check:w=>!!w.done.imagen},
+ {id:"w_fav",icon:"⭐",title:"Marca un favorito esta semana",text:"Guarda tu lugar favorito",check:(w,d)=>!!w.done.fav||(d.favorites||[]).length>0},
+ {id:"w_voz",icon:"🎙️",title:"Escucha o graba una voz esta semana",text:"Toca «Escuchar» o graba una voz de los abuelos",check:w=>!!w.done.voz}
+];
+function pointsOf(d){let pts=MISSIONS.filter(m=>m.check(d.progress)).length*20;
+ if(d.weekly&&d.weekly.key===weekKey())pts+=WEEKLY.filter(m=>m.check(d.weekly,d)).length*20;
+ return pts}
+function stampsOf(d){let n=MISSIONS.filter(m=>m.check(d.progress)).length;
+ if(d.weekly&&d.weekly.key===weekKey())n+=WEEKLY.filter(m=>m.check(d.weekly,d)).length;return n}
+function missionHTML(list,checkFn){return list.map(m=>{const done=checkFn(m);
+ return `<div class="mission ${done?"done":""}"><div class="stamp">${m.icon}</div><div><b>${m.title} ${done?"· ¡Sello ganado! 🏅":""}</b><span class="small">${m.text} · 20 puntos</span></div></div>`}).join("")}
+function renderMissions(){if(!activeProfile)return;ensureWeekly();
+ $("missions").innerHTML=missionHTML(MISSIONS,m=>m.check(data.progress));
+ $("weeklyMissions").innerHTML=missionHTML(WEEKLY,m=>m.check(data.weekly,data));
+ $("pointsText").textContent=`⭐ ${pointsOf(data)} puntos · ${stampsOf(data)} sellos · Perfil de ${activeProfile.name}`;
+ renderRanking()}
+function renderRanking(){const rows=profiles.map(p=>{const d=p.id===(activeProfile&&activeProfile.id)?data:profileDataOf(p.id);
+  return{p,pts:pointsOf(d),stamps:stampsOf(d)}}).sort((a,b)=>b.pts-a.pts);
+ $("ranking").innerHTML=rows.length?rows.map((r,i)=>`<div class="rankRow"><b>${i+1}.</b><div class="avatar" style="background:${escapeHtml(r.p.color)};width:44px;height:44px;font-size:24px">${escapeHtml(r.p.emoji)}</div><div class="who">${escapeHtml(r.p.name)}${activeProfile&&r.p.id===activeProfile.id?" (tú)":""}</div><b>⭐ ${r.pts}</b><span class="small">${r.stamps} sellos</span></div>`).join("")
+ :'<p class="small">Todavía no hay perfiles en este celular.</p>'}
+function markProgress(){if(!activeProfile)return;ensureWeekly();let changed=false;
+ if(!data.progress.places.includes(state.place)){data.progress.places.push(state.place);changed=true}
+ if(!data.weekly.places.includes(state.place)){data.weekly.places.push(state.place);changed=true}
+ const era=nearestEra(state.year);
+ if(Math.abs(state.year-era)<=3){
+  if(!data.progress.eras.includes(era)){data.progress.eras.push(era);changed=true}
+  if(!data.weekly.eras.includes(era)){data.weekly.eras.push(era);changed=true}}
+ if(changed)saveData();renderMissions()}
+function markDone(key){if(!activeProfile)return;ensureWeekly();
+ data.progress.done[key]=true;data.weekly.done[key]=true;saveData();renderMissions()}
+
+/* ---------- Entrada / perfiles ---------- */
+let selType="invitado",selEmoji=EMOJIS[0],selColor=COLORS[0];
+$("emojiBtns").innerHTML=EMOJIS.map(e=>`<button class="emojiBtn ${e===selEmoji?"on":""}" data-emoji="${e}" aria-label="Avatar ${e}">${e}</button>`).join("");
+$("colorBtns").innerHTML=COLORS.map(c=>`<button class="colorBtn ${c===selColor?"on":""}" data-color="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join("");
+document.querySelectorAll(".emojiBtn").forEach(b=>b.onclick=()=>{selEmoji=b.dataset.emoji;
+ document.querySelectorAll(".emojiBtn").forEach(x=>x.classList.toggle("on",x===b))});
+document.querySelectorAll(".colorBtn").forEach(b=>b.onclick=()=>{selColor=b.dataset.color;
+ document.querySelectorAll(".colorBtn").forEach(x=>x.classList.toggle("on",x===b))});
+document.querySelectorAll("#typeBtns .btn").forEach(b=>b.onclick=()=>{selType=b.dataset.type;
+ document.querySelectorAll("#typeBtns .btn").forEach(x=>x.classList.toggle("on",x===b));
+ $("pinField").style.display=selType==="personal"?"block":"none";
+ $("waField").style.display=selType==="whatsapp"?"block":"none"});
+function typeLabel(p){return p.type==="personal"?"🔐 Personal con PIN":p.type==="whatsapp"?("💬 WhatsApp •••• "+escapeHtml(p.waLast4||"")):"🙋 Invitado"}
+function renderProfileList(){const box=$("profileList");
+ if(!profiles.length){box.innerHTML='<p class="small">Todavía no hay perfiles. Crea el primero aquí abajo o sigue como invitado 💛</p>';return}
+ box.innerHTML=profiles.map(p=>`<div class="profileCard">
+  <div class="avatar" style="background:${escapeHtml(p.color)}">${escapeHtml(p.emoji)}</div>
+  <div class="who"><b>${escapeHtml(p.name)}</b><span class="small">${typeLabel(p)}</span></div>
+  ${p.type==="personal"?`<input type="password" id="pin-${p.id}" inputmode="numeric" maxlength="4" placeholder="PIN" style="flex:0 1 110px;width:110px;padding:12px">`:""}
+  <button class="btn gold smallBtn" data-enter="${p.id}">Entrar</button></div>`).join("");
+ document.querySelectorAll("[data-enter]").forEach(b=>b.onclick=()=>enterProfile(b.dataset.enter))}
+async function enterProfile(id,skipPin){const p=profiles.find(x=>x.id===id);if(!p)return;
+ if(p.type==="personal"&&!skipPin){const pin=($("pin-"+id)||{}).value||"";
+  if(!/^\d{4}$/.test(pin)){toast("Escribe tu PIN de 4 números 🔐");return}
+  if(await hashPin(pin)!==p.pinHash){toast("PIN incorrecto, inténtalo otra vez");return}
+  $("pin-"+id).value=""}
+ activeProfile=p;loadData(p.id);ensureWeekly();saveData();
+ albumUnlocked=(p.type==="personal")||!data.albumPinHash;
+ $("gate").style.display="none";document.body.style.overflow="";
+ refreshAll();toast(`👋 ¡Hola, ${p.name}! A viajar en el tiempo 🪞`)}
+function showGate(){renderProfileList();$("gate").style.display="block";window.scrollTo(0,0)}
+function logout(){activeProfile=null;albumUnlocked=false;data=defaultData();showGate();toast("🚪 Sesión cerrada. Tus datos siguen guardados en este celular.")}
+$("quickGuest").onclick=()=>{let g=profiles.find(p=>p.type==="invitado");
+ if(!g){g={id:uid(),type:"invitado",name:"Invitado",emoji:"🪞",color:"#0a7c86",created:new Date().toISOString()};
+  profiles.push(g);saveProfiles();lsSet(dataKey(g.id),defaultData())}
+ enterProfile(g.id)};
+$("createProfile").onclick=async()=>{const name=$("newName").value.trim();
+ if(!name){toast("Escribe tu nombre, socio ✍️");return}
+ const p={id:uid(),type:selType,name:name.slice(0,40),emoji:selEmoji,color:selColor,created:new Date().toISOString()};
+ if(selType==="personal"){const pin=$("newPin").value.trim();
+  if(!/^\d{4}$/.test(pin)){toast("Tu PIN debe ser de 4 números 🔐");return}
+  p.pinHash=await hashPin(pin);$("newPin").value=""}
+ if(selType==="whatsapp"){const digits=$("newWa").value.replace(/\D/g,"");
+  if(digits.length<10){toast("Escribe tu número de WhatsApp completo (10 números) 💬");return}
+  p.waNumber=digits;p.waLast4=digits.slice(-4);$("newWa").value=""}
+ profiles.push(p);saveProfiles();lsSet(dataKey(p.id),defaultData());
+ $("newName").value="";renderProfileList();enterProfile(p.id,true)};
+function renderProfileBar(){if(!activeProfile){$("profileBar").innerHTML="";$("profileInfo").innerHTML="";return}
+ const html=`<div class="avatar" style="background:${escapeHtml(activeProfile.color)};width:48px;height:48px;font-size:26px">${escapeHtml(activeProfile.emoji)}</div>
+ <div class="who">Hola, ${escapeHtml(activeProfile.name)}<br><span class="small">${typeLabel(activeProfile)} · ⭐ ${pointsOf(data)} puntos</span></div>
+ <button class="btn ghost smallBtn" id="switchProfile">🔄 Cambiar</button>
+ <button class="btn ghost smallBtn" id="logoutBtn">🚪 Salir</button>`;
+ $("profileBar").innerHTML=html;
+ $("profileInfo").innerHTML=`<div class="profileCard"><div class="avatar" style="background:${escapeHtml(activeProfile.color)}">${escapeHtml(activeProfile.emoji)}</div><div class="who"><b>${escapeHtml(activeProfile.name)}</b><span class="small">${typeLabel(activeProfile)}</span><br><span class="small">🔒 Todo lo de este perfil vive solo en este celular.</span></div></div>`;
+ $("switchProfile").onclick=showGate;$("logoutBtn").onclick=logout}
+$("switchProfile2").onclick=showGate;$("logout2").onclick=logout;
+$("deleteProfile").onclick=async()=>{if(!activeProfile)return;
+ if(!confirm("¿Borrar el perfil de "+activeProfile.name+" y todos sus datos de este celular? No se puede deshacer."))return;
+ const id=activeProfile.id,migrated=activeProfile.migratedFromV1;
+ profiles=profiles.filter(p=>p.id!==id);saveProfiles();localStorage.removeItem(dataKey(id));
+ if(migrated){["espejo_progress","espejo_colonia","espejo_album","espejo_capsule","espejo_pinHash"].forEach(k=>localStorage.removeItem(k))}
+ try{const voices=await idbGetAll("voices");for(const v of voices)if(v.profileId===id)await idbDelete("voices",v.id);
+  const caps=await idbGetAll("capsuleAudio");for(const c of caps)if(c.profileId===id)await idbDelete("capsuleAudio",c.id)}catch(e){}
+ logout();toast("🗑️ Perfil y datos borrados de este celular")};
+
+/* ---------- Espejo: lugares, favoritos, palanca ---------- */
+function placeLabel(){if(state.place==="colonia"){return data.colonia?("🏠 "+data.colonia):"🏠 Mi colonia / calle familiar"}
+ return PLACES[state.place].icon+" "+PLACES[state.place].name}
+function renderFav(){const favs=data.favorites||[];
+ $("favBtn").classList.toggle("on",favs.includes(state.place));
+ $("favBtn").textContent=favs.includes(state.place)?"⭐ Es tu favorito":"⭐ Marcar favorito";
+ $("favList").innerHTML=favs.length?`<div class="eraBtns" style="justify-content:flex-start">${favs.map(k=>`<button class="btn ghost smallBtn" data-favgo="${k}">${PLACES[k].icon} ${k==="colonia"&&data.colonia?escapeHtml(data.colonia):PLACES[k].name}</button>`).join("")}</div>`
+ :'<p class="small">Todavía no marcas favoritos en este perfil.</p>';
+ document.querySelectorAll("[data-favgo]").forEach(b=>b.onclick=()=>selectPlace(b.dataset.favgo,true))}
+$("favBtn").onclick=()=>{if(!activeProfile)return;
+ const i=data.favorites.indexOf(state.place);
+ if(i>=0){data.favorites.splice(i,1);toast("⭐ Favorito quitado")}
+ else{data.favorites.push(state.place);markDone("fav");toast("⭐ ¡Favorito guardado en tu perfil!")}
+ saveData();renderFav();renderPlaces()};
+function renderPlaces(){$("places").innerHTML=Object.keys(PLACES).map(k=>
+ `<button class="place ${k===state.place?"on":""}" data-place="${k}"><span>${PLACES[k].icon}</span>${k==="colonia"&&data.colonia?escapeHtml(data.colonia):PLACES[k].name}${data.favorites.includes(k)?" ⭐":""}</button>`).join("");
+ document.querySelectorAll(".place").forEach(b=>b.onclick=()=>selectPlace(b.dataset.place,false))}
+function selectPlace(k,scroll){state.place=k;render();
+ if(state.vib&&navigator.vibrate)navigator.vibrate(25);toast(placeLabel());
+ if(scroll)document.querySelector("#espejo").scrollIntoView({behavior:"smooth"})}
+function render(){
+ $("scene").innerHTML=sceneSVG(state.place,state.year);
+ $("yearBig").textContent=state.year===2026?"HOY · 2026":state.year;
+ const era=nearestEra(state.year);$("eraName").textContent=ERA_NAMES[era]+(state.year!==era?" · viajando…":"");
+ $("desc").textContent=PLACES[state.place].desc[era];
+ $("honestNote").textContent=era<2026?"🪞 Esto es una recreación ilustrada original, no una foto histórica. Dato no confirmado = «por confirmar».":era===2026?"📍 Así se siente hoy. La ilustración es original, hecha para esta app.":"🌱 Futuro honesto: esto es un escenario «podría», nunca una certeza ni para dar miedo.";
+ $("futureText").textContent=placeLabel()+": "+PLACES[state.place].future;
+ $("futureSolutions").textContent=PLACES[state.place].solutions;
+ $("coloniaEdit").style.display=state.place==="colonia"?"block":"none";
+ if(document.activeElement!==$("coloniaName"))$("coloniaName").value=data.colonia||"";
+ document.querySelectorAll("#eraBtns .btn").forEach(b=>b.classList.toggle("on",+b.dataset.year===era&&state.year===era));
+ renderPlaces();renderFav();renderMapMarkers();markProgress();renderProfileBar();
+}
+$("saveColonia").onclick=()=>{data.colonia=$("coloniaName").value.trim();saveData();render();toast("🏠 ¡Tu calle quedó guardada en tu perfil!")};
+let leverTimer=null;
+$("lever").addEventListener("input",e=>{state.year=+e.target.value;render();
+ clearTimeout(leverTimer);leverTimer=setTimeout(()=>{playTone();if(state.vib&&navigator.vibrate)navigator.vibrate(18)},160)});
+$("eraBtns").innerHTML=ERAS.map(y=>`<button class="btn ghost smallBtn" data-year="${y}">${y===2026?"HOY":y}</button>`).join("");
+document.querySelectorAll("#eraBtns .btn").forEach(b=>b.onclick=()=>animateTo(+b.dataset.year));
+function animateTo(target){const from=state.year,t0=performance.now(),dur=900;
+ function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);state.year=Math.round(from+(target-from)*e);$("lever").value=state.year;render();
+  if(k<1)requestAnimationFrame(step);else{playTone();if(state.vib&&navigator.vibrate)navigator.vibrate(30)}}requestAnimationFrame(step)}
+let audioCtx=null;
+function playTone(){if(!state.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+ const era=nearestEra(state.year),base={1950:262,1980:330,2026:392,2050:440,2100:523}[era];
+ [1,1.25,1.5].forEach((m,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=era===1950?"triangle":"sine";o.frequency.value=base*m;
+  g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.14);g.gain.exponentialRampToValueAtTime(.16,audioCtx.currentTime+i*.14+.05);
+  g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.14+.5);o.connect(g).connect(audioCtx.destination);o.start(audioCtx.currentTime+i*.14);o.stop(audioCtx.currentTime+i*.14+.55)})}catch(e){}}
+$("soundBtn").onclick=()=>{state.sound=!state.sound;$("soundBtn").textContent=state.sound?"🎵 Sonido: SÍ":"🎵 Sonido: NO";if(state.sound)playTone();toast(state.sound?"🎵 Sonido de época encendido":"🔇 Sonido apagado")};
+$("vibBtn").onclick=()=>{state.vib=!state.vib;$("vibBtn").textContent=state.vib?"📳 Vibración: SÍ":"📳 Vibración: NO"};
+$("voiceBtn").onclick=()=>{const era=nearestEra(state.year),txt=placeLabel()+". "+ERA_NAMES[era]+". "+PLACES[state.place].desc[era];
+ markDone("voz");
+ if("speechSynthesis" in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="es-MX";u.rate=.95;speechSynthesis.speak(u);toast("🔊 Leyendo en voz alta…")}
+ else toast("Este celular no trae voz para leer, socio")};
+
+/* ---------- Antes / Después ---------- */
+$("eraA").innerHTML=ERAS.map(y=>`<option value="${y}" ${y===1950?"selected":""}>${y===2026?"HOY · 2026":y}</option>`).join("");
+$("eraB").innerHTML=ERAS.map(y=>`<option value="${y}" ${y===2026?"selected":""}>${y===2026?"HOY · 2026":y}</option>`).join("");
+function svgImage(place,year){return new Promise((res,rej)=>{const img=new Image();const url=URL.createObjectURL(new Blob([sceneSVG(place,year)],{type:"image/svg+xml;charset=utf-8"}));
+ img.onload=()=>{URL.revokeObjectURL(url);res(img)};img.onerror=rej;img.src=url})}
+let baBlob=null;
+async function makeBA(){const a=+$("eraA").value,b=+$("eraB").value,cv=$("baCanvas"),ctx=cv.getContext("2d");
+ ctx.fillStyle="#073b4c";ctx.fillRect(0,0,1080,1080);
+ const[ia,ib]=await Promise.all([svgImage(state.place,a),svgImage(state.place,b)]);
+ ctx.drawImage(ia,24,120,504,328);ctx.drawImage(ib,552,120,504,328);
+ ctx.fillStyle="#ffb703";ctx.font="900 54px system-ui,sans-serif";ctx.textAlign="center";
+ ctx.fillText("La Ciudad en el Espejo del Tiempo",540,72);
+ ctx.fillStyle="#fff";ctx.font="800 40px system-ui,sans-serif";
+ const label=placeLabel().replace(/^[^\wÁÉÍÓÚÑáéíóúñ]+/,"");
+ ctx.fillText(label.length>34?label.slice(0,34)+"…":label,540,516);
+ ctx.font="900 64px system-ui,sans-serif";ctx.fillStyle="#ffd60a";
+ ctx.fillText(a===2026?"HOY":a,276,612);ctx.fillText(b===2026?"HOY":b,804,612);
+ ctx.fillStyle="#fff";ctx.font="700 31px system-ui,sans-serif";
+ const wrap=(txt,x,y)=>{const words=txt.split(" ");let line="",yy=y;for(const w of words){if((line+" "+w).length>25){ctx.fillText(line,x,yy);yy+=40;line=w}else line=line?line+" "+w:w}ctx.fillText(line,x,yy)};
+ wrap(PLACES[state.place].desc[a],276,676);wrap(PLACES[state.place].desc[b],804,676);
+ ctx.font="700 30px system-ui,sans-serif";ctx.fillStyle="#ffe9a8";
+ ctx.fillText("Ilustración original · El futuro es escenario «podría»",540,1006);
+ ctx.fillText("© 2026 Héctor Valencia",540,1050);
+ cv.style.display="block";
+ baBlob=await new Promise(r=>cv.toBlob(r,"image/png"));
+ $("downloadBA").disabled=false;$("shareBA").disabled=false;
+ markDone("imagen");toast("📸 ¡Tu Antes/Después quedó listo!");return baBlob}
+$("makeBA").onclick=()=>makeBA().catch(()=>toast("Ups, no se pudo crear la imagen. Intenta otra vez."));
+$("downloadBA").onclick=()=>{if(!baBlob)return;const a=document.createElement("a");a.href=URL.createObjectURL(baBlob);
+ a.download="antes-despues-"+state.place+"-"+$("eraA").value+"-"+$("eraB").value+".png";document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("⬇️ Imagen descargada")};
+$("shareBA").onclick=async()=>{if(!baBlob)return;const file=new File([baBlob],"antes-despues.png",{type:"image/png"});
+ const text="🪞 Mira cómo cambia "+placeLabel()+" en La Ciudad en el Espejo del Tiempo. © 2026 Héctor Valencia";
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Antes / Después",text})}catch(e){}}
+ else if(navigator.share){try{await navigator.share({title:"Antes / Después",text})}catch(e){}}
+ else toast("Descarga la imagen y compártela desde tu galería 📸")};
+function shareText(){return encodeURIComponent("🪞 Mira cómo cambia "+placeLabel()+" ("+$("eraA").value+" → "+($("eraB").value==="2026"?"HOY":$("eraB").value)+") en La Ciudad en el Espejo del Tiempo, de Héctor Valencia. Descarga la imagen en la app y compártela aquí.")}
+$("waBtn").onclick=()=>window.open("https://wa.me/?text="+shareText(),"_blank");
+$("fbBtn").onclick=()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(location.href)+"&quote="+shareText(),"_blank");
+
+/* ---------- Modo Abuelo ---------- */
+$("abueloFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ const img=$("abueloImg");if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src);
+ img.src=URL.createObjectURL(f);img.style.display="block";img.style.opacity=$("abueloOpacity").value/100;
+ animateTo(2026);document.querySelector("#espejo").scrollIntoView({behavior:"smooth"});
+ toast("👴 Tu foto familiar sobre HOY. No salió de tu celular.")});
+$("abueloOpacity").addEventListener("input",e=>{$("abueloImg").style.opacity=e.target.value/100});
+$("abueloToday").onclick=()=>{animateTo(2026);document.querySelector("#espejo").scrollIntoView({behavior:"smooth"})};
+$("abueloRemove").onclick=()=>{const img=$("abueloImg");img.style.display="none";if(img.src.startsWith("blob:"))URL.revokeObjectURL(img.src);img.removeAttribute("src");$("abueloFile").value="";toast("Foto quitada de la pantalla")};
+
+/* ---------- IndexedDB local (voces y audio de cápsula) ---------- */
+function openDB(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error("sin IndexedDB"));
+ const req=indexedDB.open("espejo-del-tiempo",1);
+ req.onupgradeneeded=()=>{const db=req.result;
+  if(!db.objectStoreNames.contains("voices"))db.createObjectStore("voices",{keyPath:"id"});
+  if(!db.objectStoreNames.contains("capsuleAudio"))db.createObjectStore("capsuleAudio",{keyPath:"id"})};
+ req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)})}
+async function idbOp(store,mode,fn){const db=await openDB();return new Promise((res,rej)=>{
+ const tx=db.transaction(store,mode),st=tx.objectStore(store),req=fn(st);
+ req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);
+ tx.oncomplete=()=>db.close()})}
+const idbPut=(s,v)=>idbOp(s,"readwrite",st=>st.put(v));
+const idbGetAll=s=>idbOp(s,"readonly",st=>st.getAll());
+const idbGet=(s,k)=>idbOp(s,"readonly",st=>st.get(k));
+const idbDelete=(s,k)=>idbOp(s,"readwrite",st=>st.delete(k));
+function blobToDataURL(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}
+
+/* ---------- Grabadora (voces y cápsula) ---------- */
+let recorder=null,recChunks=[],recKind=null,recStream=null,recTimer=null,recSeconds=0;
+let pendingVoiceBlob=null,pendingCapsuleAudio=null,pendingCapsulePhoto=null;
+async function startRec(kind){if(recorder&&recorder.state==="recording"){toast("Ya estás grabando 🎙️");return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+  toast("Este navegador no deja grabar audio aquí. Prueba en Chrome actualizado 🎙️");return}
+ try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}
+ catch(e){toast("Sin permiso de micrófono no se puede grabar. Actívalo y vuelve a intentar 🎙️");return}
+ recKind=kind;recChunks=[];recSeconds=0;
+ recorder=new MediaRecorder(recStream);
+ recorder.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data)};
+ recorder.onstop=()=>{clearInterval(recTimer);
+  if(recStream)recStream.getTracks().forEach(t=>t.stop());
+  const blob=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"});
+  if(recKind==="voice"){pendingVoiceBlob=blob;$("voiceSave").disabled=false;
+   $("recStatus").innerHTML="✅ Grabación lista ("+recSeconds+" s). Ponle título y toca «Guardar voz»."}
+  else{pendingCapsuleAudio=blob;
+   $("capRecStatus").innerHTML="✅ Voz de la cápsula lista ("+recSeconds+" s). Se guardará cerrada con tu cápsula."}
+  $("recStart").disabled=false;$("recStop").disabled=true;$("capRecStart").disabled=false;$("capRecStop").disabled=true};
+ recorder.start();
+ const statusEl=kind==="voice"?$("recStatus"):$("capRecStatus");statusEl.style.display="block";
+ const tick=()=>{statusEl.innerHTML='<span class="recDot"></span> Grabando… '+recSeconds+" s (máximo 3 minutos)"};
+ tick();recTimer=setInterval(()=>{recSeconds++;tick();if(recSeconds>=180)stopRec()},1000);
+ $("recStart").disabled=true;$("capRecStart").disabled=true;
+ if(kind==="voice")$("recStop").disabled=false;else $("capRecStop").disabled=false}
+function stopRec(){if(recorder&&recorder.state==="recording")recorder.stop()}
+$("recStart").onclick=()=>startRec("voice");$("recStop").onclick=stopRec;
+$("capRecStart").onclick=()=>startRec("capsule");$("capRecStop").onclick=stopRec;
+
+/* ---------- Voces de los abuelos ---------- */
+$("voicePlace").innerHTML=Object.keys(PLACES).map(k=>`<option value="${k}">${PLACES[k].icon} ${PLACES[k].name}</option>`).join("");
+$("voiceSave").onclick=async()=>{if(!activeProfile||!pendingVoiceBlob)return;
+ const title=$("voiceTitle").value.trim()||"Voz de la familia";
+ const item={id:uid(),profileId:activeProfile.id,title,place:$("voicePlace").value,date:new Date().toISOString()};
+ try{await idbPut("voices",Object.assign({},item,{blob:pendingVoiceBlob}))}
+ catch(e){if(pendingVoiceBlob.size>2500000){toast("⚠️ Esta grabación es muy grande para el respaldo local. Graba algo más cortito.");return}
+  item.dataUrl=await blobToDataURL(pendingVoiceBlob);data.voicesFallback.unshift(item);
+  if(!lsSet(dataKey(activeProfile.id),data)){data.voicesFallback.shift();return}}
+ pendingVoiceBlob=null;$("voiceSave").disabled=true;$("voiceTitle").value="";
+ $("recStatus").style.display="none";markDone("voz");renderVoices();
+ toast("🎙️ Voz guardada en tu perfil, solo en este celular")};
+async function renderVoices(){const box=$("voiceList");if(!activeProfile){box.innerHTML="";return}
+ let items=[];
+ try{items=(await idbGetAll("voices")).filter(v=>v.profileId===activeProfile.id)}catch(e){}
+ items=items.concat((data.voicesFallback||[]).map(v=>Object.assign({},v,{fallback:true})));
+ items.sort((a,b)=>b.date.localeCompare(a.date));
+ if(!items.length){box.innerHTML='<p class="small">Todavía no hay voces guardadas en este perfil. La primera es un tesoro 💛</p>';return}
+ box.innerHTML=items.map(v=>`<div class="voiceItem"><b>🎙️ ${escapeHtml(v.title)}</b>
+  <p class="small">${PLACES[v.place]?PLACES[v.place].icon+" "+PLACES[v.place].name:""} · ${new Date(v.date).toLocaleDateString("es-MX")}</p>
+  <audio controls preload="metadata" data-voice-audio="${v.id}"></audio>
+  <div class="row"><button class="btn ghost smallBtn" data-voice-del="${v.id}" data-fallback="${v.fallback?1:0}">🗑️ Borrar voz</button></div></div>`).join("");
+ items.forEach(v=>{const el=box.querySelector(`[data-voice-audio="${v.id}"]`);if(!el)return;
+  el.src=v.fallback?v.dataUrl:URL.createObjectURL(v.blob)});
+ box.querySelectorAll("[data-voice-del]").forEach(b=>b.onclick=async()=>{
+  if(b.dataset.fallback==="1"){data.voicesFallback=data.voicesFallback.filter(v=>v.id!==b.dataset.voiceDel);saveData()}
+  else{try{await idbDelete("voices",b.dataset.voiceDel)}catch(e){}}
+  renderVoices();toast("Voz borrada de este celular")})}
+
+/* ---------- Álbum privado por perfil ---------- */
+function refreshAlbumUI(){const personal=activeProfile&&activeProfile.type==="personal";
+ $("albumPinSetup").style.display=activeProfile&&!personal&&!data.albumPinHash?"block":"none";
+ $("albumPinLogin").style.display=activeProfile&&!albumUnlocked?"block":"none";
+ $("albumOpen").style.display=activeProfile&&albumUnlocked?"block":"none";
+ if(albumUnlocked)renderAlbum();renderCapsules()}
+$("createAlbumPin").onclick=async()=>{const pin=$("albumPinNew").value.trim();
+ if(!/^\d{4}$/.test(pin)){toast("Escribe un PIN de 4 números, socio");return}
+ data.albumPinHash=await hashPin(pin);saveData();albumUnlocked=true;$("albumPinNew").value="";
+ refreshAlbumUI();toast("🔐 PIN del álbum creado (guardado cifrado)")};
+$("enterAlbumPin").onclick=async()=>{const pin=$("albumPinEnter").value.trim();
+ if(await hashPin(pin)===data.albumPinHash){albumUnlocked=true;$("albumPinEnter").value="";refreshAlbumUI();toast("🔓 Álbum abierto")}
+ else toast("PIN incorrecto, inténtalo otra vez")};
+$("lockAlbum").onclick=()=>{if(activeProfile&&activeProfile.type==="personal"){
+  toast("Tu álbum se protege con el PIN de tu perfil: cierra sesión para cerrarlo 🔐");return}
+ albumUnlocked=false;refreshAlbumUI();toast("🔒 Álbum cerrado")};
+function renderAlbum(){const items=data.album||[];
+ $("albumList").innerHTML=items.length?items.map((it,i)=>`<div class="albumItem">${it.img?`<img src="${it.img}" alt="Imagen guardada del Antes/Después">`:""}<p>${it.text?escapeHtml(it.text):""}</p><p class="small">${escapeHtml(it.date||"")} · ${escapeHtml(it.place||"")}</p><button class="btn ghost smallBtn" data-del="${i}">🗑️ Borrar</button></div>`).join("")
+ :'<p class="small">Tu álbum está vacío. Guarda tu primera nota o imagen 💛</p>';
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{data.album.splice(+b.dataset.del,1);saveData();renderAlbum();toast("Borrado de tu álbum")})}
+$("saveNote").onclick=()=>{const txt=$("noteText").value.trim();if(!txt){toast("Escribe tu nota primero ✍️");return}
+ data.album.unshift({text:txt,date:new Date().toLocaleDateString("es-MX"),place:placeLabel()});saveData();
+ $("noteText").value="";renderAlbum();toast("💛 Nota guardada en tu álbum")};
+$("saveCapture").onclick=async()=>{if(!baBlob)await makeBA();if(!baBlob){toast("Primero crea tu imagen Antes/Después 📸");return}
+ const cv=$("baCanvas"),thumb=document.createElement("canvas");thumb.width=540;thumb.height=540;
+ thumb.getContext("2d").drawImage(cv,0,0,540,540);
+ data.album.unshift({img:thumb.toDataURL("image/jpeg",.82),text:"Antes/Después "+$("eraA").value+" → "+$("eraB").value,date:new Date().toLocaleDateString("es-MX"),place:placeLabel()});
+ saveData();renderAlbum();toast("📸 Imagen guardada en tu álbum privado")};
+
+/* ---------- Cápsula con foto y audio ---------- */
+$("capsulePhoto").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=()=>{const scale=Math.min(1,900/Math.max(img.width,img.height));
+  const cv=document.createElement("canvas");cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+  cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  pendingCapsulePhoto=cv.toDataURL("image/jpeg",.82);
+  const prev=$("capsulePhotoPreview");prev.src=pendingCapsulePhoto;prev.style.display="block";
+  URL.revokeObjectURL(url);toast("📷 Foto lista para tu cápsula")};
+ img.src=url});
+$("saveCapsule").onclick=async()=>{if(!activeProfile)return;
+ if(!albumUnlocked){toast("Primero abre tu álbum con tu PIN 🔐");document.querySelector("#album").scrollIntoView({behavior:"smooth"});return}
+ const txt=$("capsuleText").value.trim();
+ if(!txt&&!pendingCapsulePhoto&&!pendingCapsuleAudio){toast("Escribe un mensaje, elige una foto o graba tu voz 💌");return}
+ const cap={id:uid(),text:txt,year:+$("capsuleYear").value,saved:new Date().toISOString(),photo:pendingCapsulePhoto||null,hasAudio:!!pendingCapsuleAudio};
+ if(pendingCapsuleAudio){try{await idbPut("capsuleAudio",{id:cap.id,profileId:activeProfile.id,blob:pendingCapsuleAudio})}
+  catch(e){toast("⚠️ No se pudo guardar el audio en este celular. La cápsula se guardará sin voz.");cap.hasAudio=false}}
+ data.capsules.unshift(cap);if(!lsSet(dataKey(activeProfile.id),data)){data.capsules.shift();return}
+ pendingCapsulePhoto=null;pendingCapsuleAudio=null;$("capsuleText").value="";$("capsulePhoto").value="";
+ $("capsulePhotoPreview").style.display="none";$("capRecStatus").style.display="none";
+ renderCapsules();toast("💌 Cápsula guardada y cerrada hasta "+cap.year)};
+async function renderCapsules(){const box=$("capsuleView");if(!activeProfile){box.innerHTML="";return}
+ const caps=data.capsules||[];
+ if(!caps.length){box.innerHTML='<p class="small">Todavía no tienes cápsula en este perfil. La primera es la más bonita 💛</p>';return}
+ const now=new Date();
+ box.innerHTML=caps.map(cap=>{const open=new Date(cap.year,0,1);
+  if(now>=open){return albumUnlocked
+   ?`<div class="capsuleBox"><div class="big">🎉💌</div><p><b>¡Tu cápsula de ${cap.year} se abrió!</b></p>${cap.text?`<p>${escapeHtml(cap.text)}</p>`:""}${cap.photo?`<img class="capsulePhoto" src="${cap.photo}" alt="Foto de tu cápsula">`:""}${cap.hasAudio?`<audio controls style="width:100%;margin-top:10px" data-cap-audio="${cap.id}"></audio>`:""}<p class="small" style="color:#d7f3f0">Guardada el ${new Date(cap.saved).toLocaleDateString("es-MX")}</p><button class="btn coral smallBtn" data-cap-del="${cap.id}">🗑️ Borrar cápsula</button></div>`
+   :`<div class="capsuleBox"><div class="big">💌</div><p>Tu cápsula de ${cap.year} ya puede abrirse. Abre tu álbum con tu PIN para verla.</p></div>`}
+  const days=Math.ceil((open-now)/864e5),years=Math.floor(days/365),rest=days%365;
+  return `<div class="capsuleBox"><div class="big">💌🔒</div><p><b>Cápsula cerrada</b> · se abre en <b>${cap.year}</b></p>
+   <div class="countdown">Faltan ${years>0?years+" años y ":""}${rest} días</div>
+   <p class="small" style="color:#d7f3f0">${cap.photo?"📷 Lleva foto · ":""}${cap.hasAudio?"🎙️ Lleva tu voz · ":""}El contenido no se muestra antes. Vive solo en este celular.</p>
+   ${albumUnlocked?`<button class="btn coral smallBtn" data-cap-del="${cap.id}">🗑️ Borrar cápsula</button>`:""}</div>`}).join("");
+ box.querySelectorAll("[data-cap-audio]").forEach(async el=>{
+  try{const rec=await idbGet("capsuleAudio",el.dataset.capAudio);
+   if(rec&&rec.blob)el.src=URL.createObjectURL(rec.blob)}catch(e){}});
+ box.querySelectorAll("[data-cap-del]").forEach(b=>b.onclick=async()=>{
+  data.capsules=data.capsules.filter(c=>c.id!==b.dataset.capDel);saveData();
+  try{await idbDelete("capsuleAudio",b.dataset.capDel)}catch(e){}
+  renderCapsules();toast("Cápsula borrada")})}
+
+/* ---------- Mapa de hoy (tiles OpenStreetMap, sin librerías) ---------- */
+const mapState={lat:22.29,lon:-97.85,zoom:10,gps:null,tileErrors:0,tileTotal:0};
+function worldPx(lat,lon,z){const W=256*Math.pow(2,z);
+ const x=(lon+180)/360*W;
+ const s=Math.sin(lat*Math.PI/180);
+ const y=(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*W;return{x,y,W}}
+function renderMap(){const box=$("mapBox"),tiles=$("mapTiles");if(!box||!tiles)return;
+ const w=box.clientWidth||360,h=box.clientHeight||380,z=mapState.zoom;
+ const c=worldPx(mapState.lat,mapState.lon,z);
+ const ox=c.x-w/2,oy=c.y-h/2;
+ const tx0=Math.floor(ox/256),tx1=Math.floor((ox+w)/256),ty0=Math.floor(oy/256),ty1=Math.floor((oy+h)/256);
+ const maxT=Math.pow(2,z);let html="";mapState.tileErrors=0;mapState.tileTotal=0;
+ for(let tx=tx0;tx<=tx1;tx++)for(let ty=ty0;ty<=ty1;ty++){
+  if(ty<0||ty>=maxT)continue;const wx=((tx%maxT)+maxT)%maxT;mapState.tileTotal++;
+  html+=`<img alt="" draggable="false" src="https://tile.openstreetmap.org/${z}/${wx}/${ty}.png" style="left:${tx*256-ox}px;top:${ty*256-oy}px" onerror="mapTileError()">`}
+ tiles.innerHTML=html;$("mapFallback").style.display="none";
+ renderMapMarkers();renderMapList()}
+function mapTileError(){mapState.tileErrors++;
+ if(mapState.tileTotal&&mapState.tileErrors>=Math.ceil(mapState.tileTotal*0.6))$("mapFallback").style.display="block"}
+function project(lat,lon){const box=$("mapBox"),w=box.clientWidth||360,h=box.clientHeight||380;
+ const c=worldPx(mapState.lat,mapState.lon,mapState.zoom),p=worldPx(lat,lon,mapState.zoom);
+ return{x:p.x-c.x+w/2,y:p.y-c.y+h/2}}
+function renderMapMarkers(){const box=$("mapMarkers");if(!box)return;
+ box.innerHTML=Object.keys(COORDS).filter(k=>COORDS[k]).map(k=>{const[lat,lon]=COORDS[k],pt=project(lat,lon);
+  const label=mapState.zoom>=12?PLACES[k].icon+" "+PLACES[k].name.split(" /")[0]:PLACES[k].icon;
+  return `<button class="mapMarker ${k===state.place?"sel":""}" data-marker="${k}" style="left:${pt.x}px;top:${pt.y}px" title="${PLACES[k].name} (ubicación aproximada)" aria-label="${PLACES[k].name}">${label}</button>`}).join("");
+ box.querySelectorAll("[data-marker]").forEach(b=>b.onclick=()=>selectPlace(b.dataset.marker,true));
+ const dot=$("gpsDot");
+ if(mapState.gps){const pt=project(mapState.gps[0],mapState.gps[1]);
+  dot.style.display="block";dot.style.left=pt.x+"px";dot.style.top=pt.y+"px"}
+ else dot.style.display="none"}
+function renderMapList(){$("mapList").innerHTML=Object.keys(PLACES).map(k=>{
+ const c=COORDS[k];
+ return `<div class="mission"><div class="stamp" style="filter:none;opacity:1">${PLACES[k].icon}</div>
+ <div style="flex:1 1 auto"><b>${k==="colonia"&&data.colonia?escapeHtml(data.colonia):PLACES[k].name}</b>
+ <span class="small">${c?("Ubicación aproximada: "+c[0].toFixed(3)+", "+c[1].toFixed(3)):"Sin marcador fijo: es tu calle, tú sabes dónde está 💛"}</span></div>
+ <button class="btn ghost smallBtn" data-mapgo="${k}">🪞 Abrir espejo</button></div>`}).join("");
+ document.querySelectorAll("[data-mapgo]").forEach(b=>b.onclick=()=>selectPlace(b.dataset.mapgo,true))}
+$("mapZoomIn").onclick=()=>{mapState.zoom=Math.min(15,mapState.zoom+1);renderMap()};
+$("mapZoomOut").onclick=()=>{mapState.zoom=Math.max(9,mapState.zoom-1);renderMap()};
+$("gpsBtn").onclick=()=>{if(!navigator.geolocation){toast("Este celular no trae GPS disponible 📍");return}
+ toast("📍 Buscando tu ubicación… acepta el permiso si te lo pide");
+ navigator.geolocation.getCurrentPosition(pos=>{
+  mapState.gps=[pos.coords.latitude,pos.coords.longitude];
+  mapState.lat=pos.coords.latitude;mapState.lon=pos.coords.longitude;
+  mapState.zoom=Math.max(mapState.zoom,13);renderMap();
+  toast("📍 ¡Ahí estás! Tu ubicación no se guardó ni se mandó a ningún lado")},
+  ()=>toast("No se pudo obtener tu ubicación. Revisa el permiso de GPS 📍"),
+  {timeout:10000,maximumAge:60000})};
+$("gmapsBtn").onclick=()=>{const c=COORDS[state.place]||[mapState.lat,mapState.lon];
+ window.open("https://www.google.com/maps/search/?api=1&query="+c[0]+","+c[1],"_blank")};
+/* arrastrar el mapa */
+(function(){const box=$("mapBox");let drag=null;
+ box.addEventListener("pointerdown",e=>{if(e.target.closest(".mapMarker"))return;
+  drag={x:e.clientX,y:e.clientY,lat:mapState.lat,lon:mapState.lon};box.setPointerCapture(e.pointerId)});
+ box.addEventListener("pointermove",e=>{if(!drag)return;
+  const z=mapState.zoom,W=256*Math.pow(2,z);
+  mapState.lon=drag.lon-(e.clientX-drag.x)/W*360;
+  const c=worldPx(drag.lat,drag.lon,z),ny=c.y-(e.clientY-drag.y);
+  const n=Math.PI*(1-2*ny/W);
+  mapState.lat=Math.max(-80,Math.min(80,180/Math.PI*Math.atan(Math.sinh(n))));
+  renderMap()});
+ const end=()=>{drag=null};
+ box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end)})();
+let resizeTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderMap,250)});
+
+/* ---------- Arranque ---------- */
+function refreshAll(){render();refreshAlbumUI();renderVoices();renderMissions();renderProfileBar();renderMap()}
+renderProfileList();renderMap();
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+ navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
