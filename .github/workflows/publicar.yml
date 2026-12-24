@@ -1,4 +1,4 @@
-name: Publicar La Ciudad en el Espejo del Tiempo v1.2
+name: Publicar La Ciudad en el Espejo del Tiempo v1.3
 
 on:
   push:
@@ -32,6 +32,10 @@ jobs:
             cp -r "$item" _site/
           done
           python3 scripts/decode-assets.py _site
+          if [ -d arte ]; then cp -r arte _site/; fi
+          echo "Imágenes fotorrealistas en el sitio:"
+          find _site/arte -name '*.webp' | wc -l
+          ls _site/arte/portada.webp _site/arte/centro-hoy.webp _site/arte/borreguera-hoy.webp
           sha256sum la-ciudad-en-el-espejo-del-tiempo.apk | tee apk-sha256.txt
           ls -lh la-ciudad-en-el-espejo-del-tiempo.apk
 
@@ -49,16 +53,16 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Publicar APK Android v1.2
+      - name: Publicar APK Android v1.3
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2
-          name: La Ciudad en el Espejo del Tiempo v1.2
+          tag_name: v1.3
+          name: La Ciudad en el Espejo del Tiempo v1.3
           body: |
-            Descarga para Android de La Ciudad en el Espejo del Tiempo v1.2.
+            Descarga para Android de La Ciudad en el Espejo del Tiempo v1.3.
             App original © 2026 Héctor Valencia. Todos los derechos reservados.
-            Mira Tampico, Madero y Altamira en 1950, 1980, hoy, 2050 y 2100. v1.2 «sin límite»: arte realista, espejo con cámara, satélite del tiempo (recreación), biblioteca de abuelos, respaldo cifrado con PIN, ranking por barrios, cartel QR por negocio y modo escuela.
-            Pasado = recreación ilustrada original; futuro = escenario «podría».
+            20 zonas de Tampico, Ciudad Madero y Altamira con recreación fotorrealista original basada en la zona, palanca continua 1950-2100 sin cortes, ambiente sonoro por época, capítulos de explorador y sellos por zona. El APK trae las imágenes adentro y funciona sin internet.
+            No son fotos históricas; en zonas con solo imagen de hoy la época se simula con luz y capas, etiquetado en pantalla. Futuro = escenario «podría».
             Prueba gratis. Planes accesibles: Gratis / Vecino $29 / Familia $49 / Negocio $149 al mes.
             SHA-256 del APK: ver archivo apk-sha256.txt adjunto.
           files: |
