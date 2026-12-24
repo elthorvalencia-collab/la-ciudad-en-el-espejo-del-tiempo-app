@@ -29,10 +29,10 @@ import java.io.FileOutputStream;
 import java.io.OutputStream;
 
 /**
- * La Ciudad en el Espejo del Tiempo v1.2 — © 2026 Héctor Valencia.
+ * La Ciudad en el Espejo del Tiempo v1.3 — © 2026 Héctor Valencia.
  * WebView con foto (selector de archivos), micrófono (voces de los abuelos),
  * ubicación opcional (mapa de hoy) y descarga de la imagen Antes/Después.
- * Todo el contenido vive en assets; nada se sube a ningún servidor.
+ * Todo el contenido vive en assets (20 zonas fotorrealistas en arte/, sin internet); nada se sube a ningún servidor.
  */
 public class MainActivity extends Activity {
     private static final int REQ_FILE = 1001;

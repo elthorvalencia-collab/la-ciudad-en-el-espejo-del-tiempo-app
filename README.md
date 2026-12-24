@@ -1,70 +1,74 @@
-# La Ciudad en el Espejo del Tiempo · v1.2 «sin límite»
+# La Ciudad en el Espejo del Tiempo · v1.3 «fotorrealista»
 
 Invento original de **Héctor Valencia** · © 2026 Héctor Valencia · Todos los derechos reservados.
 
 App para mirar Tampico, Ciudad Madero y Altamira en el espejo del tiempo:
-palanca 1950 ← 1980 ← HOY (2026) → 2050 → 2100, con 10 lugares que cambian
-por época. En la v1.2 de prueba **todo es gratis**; planes accesibles propuestos:
-Gratis $0 · Vecino $29/mes · Familia $49/mes · Negocio $149/mes (cada negocio
-por separado).
+palanca continua 1950 ← 1980 ← HOY (2026) → 2050 → 2100, con **20 zonas**
+que cambian poco a poco, sin cortes. En la v1.3 de prueba **todo es gratis**;
+planes accesibles propuestos: Gratis $0 · Vecino $29/mes · Familia $49/mes ·
+Negocio $149/mes (cada negocio por separado).
 
-## Qué trae la v1.2 (sobre la v1.1, sin perder datos ni perfiles)
+## Qué trae la v1.3 (sobre la v1.2, sin perder datos ni perfiles)
 
-1. **Salto visual**: arte original realista (portada + escenas grandes) incrustado
-   y optimizado, con filtros/velos por época (sepia 1950, color 1980, hoy,
-   verde/tecnológico 2050/2100) sobre la escena ilustrada con volumen y luz.
-   Palanca suave con crossfade en los 10 lugares.
-2. **Espejo con cámara**: cámara trasera con velo de época, captura
-   antes/después, guardar en álbum / descargar / compartir; respaldo subir foto.
-   Nada sale del celular; la cámara se apaga al salir.
-3. **Google real encendido**: app registrada a nombre de Héctor Valencia,
-   consentimiento externo en producción, Client ID público en
-   `const GOOGLE_CLIENT_ID` de `index.html` (sin client secret; origen
-   autorizado https://elthorvalencia-collab.github.io). Botón oficial GIS +
-   perfil Google separado con nombre/correo/foto si Google los comparte, sin
-   guardar token. En el APK abre la web segura. Facebook honesto «en registro».
-4. **Satélite del tiempo**: recreación ilustrada honesta del crecimiento por
-   décadas 1950→2100 marcada «recreación» (las capas satelitales históricas
-   públicas revisadas, p. ej. Esri Wayback, exigen licencia de su proveedor; no
-   se usan cuadritos sin licencia clara) + mapa real de hoy OpenStreetMap con
-   crédito y GPS opcional.
-5. **Biblioteca de abuelos**: historias por colonia/lugar con permiso, locales
-   por perfil, compartir; ejemplos solo etiquetados «EJEMPLO» con guion leído
-   por voz, nunca testimonios falsos.
-6. **Respaldo que no se pierde**: exportar/importar álbum + cápsula + voces +
-   perfil en archivo cifrado con PIN (WebCrypto AES-GCM + PBKDF2).
-7. **Ranking ciudad**: reto semanal por barrios, ranking local + compartir
-   resultado (WhatsApp/código). Ranking en vivo con servidor: después, honesto;
-   no se inventan participantes.
-8. **Negocios QR**: generador local propio de cartel QR por negocio ($149/mes,
-   por separado) que abre `?negocio=NOMBRE` con su espejo personalizado.
-9. **Modo escuela**: misiones por edad (6-9, 10-12, 13+), hoja imprimible y
-   certificado PNG descargable con nombre.
+1. **20 zonas/colonias fotorrealistas**: las 10 de la v1.2 + Zona Dorada,
+   Laguna del Chairel, Universidad, Ciudad Madero centro, Altamira centro,
+   colonia Tampico Altamira, Borreguera, Serapio Venegas, Enrique Cárdenas y
+   Kehoe/Las Flores. Cada una con su imagen protagonista (37 recreaciones
+   originales en WebP ligero, carpeta `arte/`, carga perezosa + service
+   worker), buscador y filtro por municipio (Tampico / Ciudad Madero /
+   Altamira / Colonias). Etiqueta visible: «recreación fotorrealista
+   original basada en la zona».
+2. **Paso del tiempo continuo y creíble**: palanca 1950-2100 con crossfade
+   por interpolación entre imágenes de época (1950/1980/hoy/2100 según la
+   zona), filtros de luz/sepia/saturación que cambian poco a poco, capas
+   vivas (agua que brilla, nubes, pájaros, calor), zoom cinematográfico
+   Ken Burns con viñeta y ambiente sonoro WebAudio que evoluciona por
+   lugar y época (agua, pájaros, ciudad, viento; futuro con pad suave).
+   En zonas con solo imagen de hoy, la época se simula con filtros y capas
+   sobre la misma recreación, etiquetado con honestidad. Nada de cortes secos.
+3. **Inmersivo**: portada fotorrealista nueva, narración por voz es-MX con
+   frases por lugar y época, Antes/Después con el arte nuevo.
+4. **Misiones con historia**: capítulos de explorador, títulos/niveles
+   (Vecino curioso → Leyenda de Tampico–Madero–Altamira), sellos por zona
+   nueva (20) y reto semanal actualizado.
+5. **Álbum/cápsula/biblioteca pulidos** (foto de abuelos en la biblioteca),
+   mapa de hoy con 20 marcadores y satélite del tiempo con el río Pánuco
+   fotorrealista + 20 puntos, negocios con cartel QR con portada nueva y
+   modo escuela con misiones de las 20 zonas y certificado con portada.
+6. **Conserva toda la v1.2**: perfiles invitado/PIN/WhatsApp/Google real
+   (Client ID público en `index.html`, sin client secret; en el APK abre la
+   web segura), espejo con cámara, respaldo cifrado con PIN, biblioteca,
+   ranking local, precios Gratis/$29/$49/$149 en prueba gratis.
 
-Conserva todo lo de la v1.1: perfiles invitado/PIN/WhatsApp separados y locales,
-álbum privado, cápsula foto/audio, voces, mapa OSM, reto/sellos, Antes/Después,
-Modo Abuelo y negocios «TU NEGOCIO AQUÍ» sin inventar.
-
-Honestidad: pasado = recreación ilustrada original; futuro = escenario
+Honestidad: cada imagen es **recreación fotorrealista original basada en la
+zona**, no foto histórica ni foto real del lugar; futuro = escenario
 «podría»; dato no confirmado = «por confirmar»; ubicaciones del mapa
-aproximadas; terceros solo públicos/con permiso y crédito.
+aproximadas; terceros solo públicos/con permiso y crédito (OpenStreetMap).
 
 ## Archivos
 
-- `index.html` — la app completa v1.2 (autocontenida salvo tiles OSM y Google si se registra).
+- `index.html` — la app v1.3 (ligera; el arte vive en `arte/`).
+- `arte/*.webp` + `arte/mini/*.webp` — 37 recreaciones fotorrealistas
+  originales (960-1280 px) y miniaturas de las 20 zonas, carga perezosa.
+  En el repo viajan como base64 en partes (`assets*.b64.json`,
+  `apk*.b64`) y GitHub Actions las restaura al publicar (el conector de
+  subida solo acepta texto UTF-8 y rechaza cuerpos grandes).
 - `manifest.webmanifest`, `icon-192.png`, `icon-512.png` — instalable.
-- `descarga.html` — página de descarga Android/iPhone (v1.2).
+- `descarga.html` — página de descarga Android/iPhone (v1.3, con portada).
 - `privacidad.html`, `terminos.html`, `eliminacion-datos.html`.
-- `sw.js` — caché offline (versión v1.2; tiles del mapa no se cachean) + aviso de actualización en la app.
-- `qr-la-ciudad-en-el-espejo-del-tiempo.png`, `cartel-la-ciudad-en-el-espejo-del-tiempo.png` — QR/cartel v1.2.
+- `sw.js` — caché offline v1.3 (núcleo + portada precargados; el arte de
+  cada zona se guarda al primer uso; tiles del mapa no se cachean).
+- `qr-la-ciudad-en-el-espejo-del-tiempo.png`,
+  `cartel-la-ciudad-en-el-espejo-del-tiempo.png` — QR/cartel v1.3 con portada.
 - `AUTORIA.md`, `LICENSE`, `kit-para-compartir.md`.
 
 ## Publicación
 
 - App web / iPhone: https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/
-- APK Android v1.2 (al publicar): https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.2/la-ciudad-en-el-espejo-del-tiempo.apk
-  (versionCode 3, firmado con la misma llave fija de esta app, guardada fuera del repo).
+- APK Android v1.3: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.3/la-ciudad-en-el-espejo-del-tiempo.apk
+  (versionCode 4, firmado con la misma llave fija de esta app, guardada fuera
+  del repo; trae las 20 zonas adentro y funciona sin internet).
 - Repo: `elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app`
-  (GitHub Pages desde `main` vía Actions, release `v1.2`).
-- Google: registrado a nombre de Héctor Valencia y encendido en la v1.2.
+  (GitHub Pages desde `main` vía Actions, release `v1.3`).
+- Google: registrado a nombre de Héctor Valencia y encendido.
   Facebook: sigue «en registro».

@@ -1,7 +1,8 @@
-/* La Ciudad en el Espejo del Tiempo · service worker v1.2 · © 2026 Héctor Valencia */
-const CACHE = "espejo-del-tiempo-v1.2";
+/* La Ciudad en el Espejo del Tiempo · service worker v1.3 · © 2026 Héctor Valencia */
+const CACHE = "espejo-del-tiempo-v1.3";
 const ASSETS = ["./", "index.html", "descarga.html", "privacidad.html", "terminos.html",
-  "eliminacion-datos.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+  "eliminacion-datos.html", "manifest.webmanifest", "icon-192.png", "icon-512.png",
+  "arte/portada.webp", "arte/mini/portada.webp"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -13,13 +14,16 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
-  /* Los tiles del mapa (OpenStreetMap) van directo a internet, sin caché. */
+  /* Los tiles del mapa (OpenStreetMap) y Google van directo a internet, sin caché. */
   if (url.origin !== self.location.origin) return;
+  /* Arte fotorrealista (arte/*.webp): caché al primer uso, carga perezosa por zona. */
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit =>
       hit || fetch(e.request).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put(e.request, copy));
+        }
         return res;
       }).catch(() => caches.match("index.html"))
     )
