@@ -29,7 +29,7 @@ for rel, encoded in manifest.items():
 
 apk_parts = [root / "apk.b64"] + sorted(root.glob("apk-*.b64"))
 apk_parts = [p for p in apk_parts if p.exists()]
-APK_SHA256 = "111fc11b558b27abd87b625610f2d4217e4b50be4ddcbc5315ecd9275719734c"
+APK_SHA256 = "5c3488fca295c532cf5940d186df06fc0a015ece32f2cfcb925a0f5bb9307fef"
 if apk_parts:
     encoded = "".join(p.read_text(encoding="utf-8").strip() for p in apk_parts)
     try:
