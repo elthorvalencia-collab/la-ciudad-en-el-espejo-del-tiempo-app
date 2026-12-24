@@ -87,7 +87,7 @@ aproximadas; terceros solo públicos/con permiso y crédito (INEGI, Sentinel-2 E
 ## Publicación
 
 - App web / iPhone: https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/
-- APK Android v1.6: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.6/la-ciudad-en-el-espejo-del-tiempo.apk
+- APK Android v1.6: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.5/la-ciudad-en-el-espejo-del-tiempo.apk
   (versionCode 5, firmado con la misma llave fija de esta app, guardada fuera
   del repo; trae las 20 zonas adentro y funciona sin internet).
 - Repo: `elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app`
