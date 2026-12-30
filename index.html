@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073b4c">
 <meta name="description" content="La Ciudad en el Espejo del Tiempo: mira 20 zonas de Tampico, Ciudad Madero y Altamira de 1950 a 2100 con recreaciones fotorrealistas originales. Invento original de Héctor Valencia.">
-<title>La Ciudad en el Espejo del Tiempo · v1.7</title>
+<title>La Ciudad en el Espejo del Tiempo · v1.8</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -256,6 +256,12 @@ body.abuelo15 .catBtn{font-size:16px;min-height:72px}
 body.abuelo15 .desc{font-size:22px}
 #dueno15{border:3px solid var(--gold)}
 #dueno15 input[type=password]{letter-spacing:6px;font-size:24px;text-align:center}
+/* v1.8 códigos de regalo 🎁 */
+.plan.regalo{border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,124,134,.25)}
+.regaloBadge{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:5px 12px;font-weight:900;font-size:14px;margin-top:8px}
+.codigoGrande{font-size:clamp(24px,7vw,34px);font-weight:900;letter-spacing:2px;text-align:center;color:var(--navy);background:#fff3d6;border:3px dashed var(--gold);border-radius:18px;padding:16px 8px;margin:12px 0;overflow-wrap:anywhere}
+#codigoRegalo18{text-transform:uppercase;text-align:center;font-weight:900;letter-spacing:2px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
 </style>
 </head>
 <body>
@@ -266,7 +272,7 @@ body.abuelo15 .desc{font-size:22px}
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">¿Quién va a viajar en el tiempo hoy? Elige tu perfil o crea uno nuevo.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas · v1.7 · intro oficial Héctor Valencia</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas · v1.8 · intro oficial Héctor Valencia</div>
 </header>
 <section>
 <h2>👋 Tus perfiles en este celular</h2>
@@ -315,7 +321,7 @@ body.abuelo15 .desc{font-size:22px}
 <div class="logo">🪞🏙️</div>
 <h1>La Ciudad en el Espejo del Tiempo</h1>
 <p class="sub">Párate en una esquina de Tampico, Madero o Altamira y mueve la palanca: mira tu calle antes, hoy… y cómo <b>podría</b> verse mañana.</p>
-<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.7</div>
+<div class="badge">💛 Gratis para explorar · 20 zonas fotorrealistas · v1.8</div>
 <div id="profileBar"></div>
 </header>
 <p class="catHint">👇 Toca un botón de <b>abajo</b> para cambiar de pantalla. Ya no tienes que bajar y bajar para encontrar las cosas.</p>
@@ -673,6 +679,7 @@ body.abuelo15 .desc{font-size:22px}
 <section id="perfil">
 <h2>👤 Mi perfil y mis datos</h2>
 <div id="profileInfo"></div>
+<div id="regaloPerfil18"></div>
 <div class="row">
 <button class="btn ghost" id="switchProfile2">🔄 Cambiar de perfil</button>
 <button class="btn ghost" id="logout2">🚪 Cerrar sesión</button>
@@ -684,12 +691,21 @@ body.abuelo15 .desc{font-size:22px}
 <section id="dueno15"></section>
 <section id="planes">
 <h2>💛 Precios justos y accesibles</h2>
-<p>En esta v1.7 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
+<p>En esta v1.8 de prueba <b>todo es gratis</b>. Estos son los planes propuestos, poquito a poco, pensados para la zona:</p>
 <div class="plans">
-<div class="plan"><h3>Gratis</h3><div class="price">$0</div><p>Explorar las 20 zonas y la palanca continua del tiempo</p></div>
-<div class="plan hot"><h3>Vecino</h3><div class="price" id="priceVecino">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
-<div class="plan"><h3>Familia</h3><div class="price" id="priceFamilia">$49<span class="small">/mes</span></div><p>Perfiles para toda la familia</p></div>
-<div class="plan"><h3>Negocio</h3><div class="price" id="priceNegocio">$149<span class="small">/mes</span></div><p>Tu negocio en el tiempo, por separado</p></div>
+<div class="plan" data-plan18="gratis"><h3>Gratis</h3><div class="price">$0</div><p>Explorar las 20 zonas y la palanca continua del tiempo</p></div>
+<div class="plan hot" data-plan18="vecino"><h3>Vecino</h3><div class="price" id="priceVecino">$29<span class="small">/mes</span></div><p>Álbum, voces, cápsula y retos completos</p></div>
+<div class="plan" data-plan18="familia"><h3>Familia</h3><div class="price" id="priceFamilia">$49<span class="small">/mes</span></div><p>Perfiles para toda la familia</p></div>
+<div class="plan" data-plan18="negocio"><h3>Negocio</h3><div class="price" id="priceNegocio">$149<span class="small">/mes</span></div><p>Tu negocio en el tiempo, por separado</p></div>
+</div>
+<div id="regaloPlanes18"></div>
+<div id="canje18">
+<h3>🎁 Tengo un código de regalo</h3>
+<p class="small">Si Héctor te regaló un pase, escribe aquí tu código y tu plan queda <b>gratis</b> por el tiempo del regalo, en este perfil y en este celular. Necesitas internet para canjearlo; ya canjeado, tu plan vive aquí aunque no tengas conexión.</p>
+<label for="codigoRegalo18">Tu código de regalo</label>
+<input type="text" id="codigoRegalo18" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ESPEJO-XXXX-XXXX">
+<div class="row"><button type="button" class="btn gold" id="btnCanjear18" style="font-size:18px">🎁 Canjear mi regalo</button></div>
+<div id="canjeMsg18" aria-live="polite"></div>
 </div>
 <div id="pagos15"></div>
 <p class="small">Nada de precios altos: ganar por muchos vecinos contentos, no cobrando caro.</p>
@@ -699,9 +715,9 @@ body.abuelo15 .desc{font-size:22px}
 <h2>📜 Créditos y honestidad</h2>
 <p>Cada zona se muestra con su <b>recreación fotorrealista original basada en la zona</b>, hecha para esta app: no son fotos históricas ni fotos reales del lugar. Donde una zona solo tiene imagen de hoy, la época se <b>simula con luz y capas</b> sobre la misma recreación, y así se etiqueta en pantalla. El satélite del tiempo combina el río Pánuco en recreación fotorrealista con capas ilustradas del crecimiento. Cualquier dato no confirmado va como «por confirmar». El futuro es escenario «podría».</p>
 <p>🛰️ <b>Satélite real (v1.5)</b>, solo de fuentes públicas con licencia clara: ortofoto nítida, <b>Fuente: INEGI, Ortofotos 1:10 000 (Mapa Digital de México)</b>, términos de libre uso del INEGI (fecha de vuelo por confirmar); base rápida <b>Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 &amp; 2017)</b>, licencia CC BY 4.0 (es 2016–2017, no hoy); respaldo <b>Imagery: NASA EOSDIS GIBS · Landsat WELD courtesy of the U.S. Geological Survey</b>, dominio público. Calles: © <b>OpenStreetMap</b> contributors. Google Maps solo se abre como enlace externo; no copiamos sus imágenes ni las de Esri sin llave. Ubicaciones aproximadas (por confirmar).</p>
-<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.7</p>
+<p><b>© 2026 Héctor Valencia</b> · Todos los derechos reservados · Invento original · v1.8</p>
 </section>
-<footer>La Ciudad en el Espejo del Tiempo · v1.7<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
+<footer>La Ciudad en el Espejo del Tiempo · v1.8<br>© 2026 Héctor Valencia · Hecho con cariño en Tampico, Tamaulipas 💛
 <p class="footLinks"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="eliminacion-datos.html">Eliminación de datos</a> · <a href="descarga.html">Descargar la app</a></p></footer>
 </div>
 
@@ -1879,10 +1895,10 @@ function qrMatrix(text){
  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
    if(!sessionStorage.getItem("espejo_v12_aviso")){sessionStorage.setItem("espejo_v12_aviso","1");
-    toast("✨ ¡Nueva versión v1.7 lista! Cierra y abre la app para verla completita")}});
+    toast("✨ ¡Nueva versión v1.8 lista! Cierra y abre la app para verla completita")}});
  }
  const seen=localStorage.getItem("espejo_version_seen");
- if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.7! Ahora abre con el intro oficial de Héctor Valencia 🎬"),900);
+ if(seen&&seen!=="1.2")setTimeout(()=>toast("✨ ¡Bienvenido a la v1.8! Ahora trae códigos de regalo 🎁 para tu familia"),900);
  localStorage.setItem("espejo_version_seen","1.2");
 })();
 </script>
@@ -2411,9 +2427,9 @@ window.__v13={places:Object.keys(PLACES),artAt:artAt,paintArt:paintArt,meta:ZONE
 (function(){
  if(localStorage.getItem("espejo_v14_seen")!=="1"){
   localStorage.setItem("espejo_v14_seen","1");localStorage.setItem("espejo_v131_seen","1");
-  setTimeout(()=>toast("✨ ¡v1.7 lista! Intro oficial al abrir y panel de dueño 👑 en Cuenta y letra gigante en Espejo 👇"),1000);
+  setTimeout(()=>toast("✨ ¡v1.8 lista! Códigos de regalo 🎁 en Cuenta → Planes y en tu panel de dueño 👑"),1000);
  }
- localStorage.setItem("espejo_version_seen","1.7");
+ localStorage.setItem("espejo_version_seen","1.8");
 })();
 
 </script>
@@ -3097,6 +3113,21 @@ function panelHTML(){
   '<label for="planNegocio15">Negocio ($/mes, cada negocio por separado)</label><input type="number" id="planNegocio15" min="0" max="100000" step="1" value="'+p.negocio+'">'+
   '<p class="small">Gratis siempre $0 para explorar. Todo sigue gratis en prueba hasta que tú actives cobros.</p>'+
   '<div class="row"><button class="btn gold" type="submit">💛 Guardar precios</button></div></form>'+
+  '<h3>🎁 Códigos de regalo para tu familia</h3>'+
+  '<p class="small">Genera un pase <b>gratis</b> y mándalo por WhatsApp: tu familia no paga. El código se muestra <b>una sola vez</b> (en el servidor solo queda guardado cifrado), así que cópialo o mándalo en ese momento. Generar y canjear necesita internet y que los códigos estén encendidos en el servidor.</p>'+
+  '<form id="formCodigo18"><div class="grid2">'+
+  '<div><label for="codPlan18">Plan de regalo</label><select id="codPlan18">'+
+  '<option value="vecino">Vecino</option><option value="familia" selected>Familia</option><option value="negocio">Negocio</option></select></div>'+
+  '<div><label for="codDuracion18">Duración</label><select id="codDuracion18">'+
+  '<option value="30">30 días</option><option value="180" selected>6 meses</option><option value="365">1 año</option><option value="">Sin vencimiento</option></select></div></div>'+
+  '<div class="grid2"><div><label for="codUsos18">Usos (1 a 100)</label>'+
+  '<input type="number" id="codUsos18" min="1" max="100" step="1" value="1"></div>'+
+  '<div><label for="codNota18">Nota: ¿para quién es?</label>'+
+  '<input type="text" id="codNota18" maxlength="80" placeholder="Ej. Para mi familia"></div></div>'+
+  '<div class="row"><button class="btn gold" type="submit" style="font-size:18px">🎁 Generar código de regalo</button></div></form>'+
+  '<div id="codigoNuevo18" aria-live="polite"></div>'+
+  '<div class="row"><button type="button" class="btn ghost" id="btnListarCodigos18">🎁 Ver mis códigos</button></div>'+
+  '<div id="listaCodigos18"><p class="small">Toca «Ver mis códigos» para ver los que has generado, cuántos usos llevan y apagar el que quieras.</p></div>'+
   '<h3>📣 Anuncio para todos</h3>'+
   '<form id="formAnuncio15"><label for="anuncioTxt15">Texto del anuncio (vacío = sin anuncio)</label>'+
   '<textarea id="anuncioTxt15" maxlength="300" placeholder="Ej. ¡Ya somos más vecinos viajando en el tiempo!">'+esc(CFG.anuncio)+'</textarea>'+
@@ -3215,6 +3246,7 @@ function bindPanel(){
     }else{
       box.innerHTML='<p class="honest">📱 Todavía no: faltan las tablas <b>espejo_*</b> en tu servidor (se pegan una sola vez en Supabase) o no hay internet. Tu panel local sigue trabajando.</p>';
     }};
+  bindCodigos18();
   renderNegociosPanel();renderModeracion();metricasServidor();
 }
 function renderNegociosPanel(){
@@ -3474,10 +3506,227 @@ function mejorarComparador(){
   range.parentNode.insertBefore(nota,range.nextSibling);
 }
 
+
+/* ===== v1.8 · Códigos de regalo 🎁 · © 2026 Héctor Valencia =====
+   El dueño genera pases gratis en su panel 👑 (RPC espejo_generar_codigo,
+   solo con su PIN del servidor) y la familia canjea en Cuenta → Planes
+   (RPC espejo_canjear_codigo, atómica en servidor). El código en claro
+   nunca se guarda: en servidor solo vive su hash SHA-256. Sin conexión o
+   con los códigos aún por encender se dice derecho, sin inventar
+   validación local insegura; el plan ya canjeado sí vive en el perfil
+   local de este celular. */
+var PLANES18={vecino:"Vecino",familia:"Familia",negocio:"Negocio"};
+function durTxt18(d){return d==null?"sin vencimiento":(Number(d)===30?"30 días":Number(d)===180?"6 meses":Number(d)===365?"1 año":Number(d)+" días")}
+function fechaTxt18(iso){if(!iso)return"sin vencimiento";
+  var f=new Date(iso);if(isNaN(f.getTime()))return"por confirmar";
+  return f.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"})}
+function planRegalo18(){
+  try{
+    if(typeof activeProfile==="undefined"||!activeProfile||typeof data==="undefined"||!data)return null;
+    var r=data.planRegalo;
+    if(!r||!PLANES18[r.plan])return null;
+    var vigente=!r.hasta||new Date(r.hasta).getTime()>Date.now();
+    return{plan:r.plan,hasta:r.hasta||null,vigente:vigente};
+  }catch(e){return null}
+}
+function renderRegalo18(){
+  var r=planRegalo18(),html;
+  if(r&&r.vigente)html='<p class="honest">🎁 <b>Plan '+PLANES18[r.plan]+' de regalo</b> '+
+    (r.hasta?"hasta el <b>"+esc(fechaTxt18(r.hasta))+"</b>":"<b>sin vencimiento</b>")+
+    ", gratis en este perfil. ¡A viajar en el tiempo! 🪞</p>";
+  else if(r)html='<p class="honest">🎁 Tu plan '+PLANES18[r.plan]+' de regalo venció el <b>'+
+    esc(fechaTxt18(r.hasta))+"</b>. Si te regalan otro código, canjéalo aquí abajo.</p>";
+  else html="";
+  ["regaloPerfil18","regaloPlanes18"].forEach(function(id){
+    var el=$(id);if(el)el.innerHTML=html});
+  document.querySelectorAll("[data-plan18]").forEach(function(card){
+    var mio=!!(r&&r.vigente&&card.getAttribute("data-plan18")===r.plan);
+    card.classList.toggle("regalo",mio);
+    var b=card.querySelector(".regaloBadge");
+    if(mio&&!b){b=document.createElement("span");b.className="regaloBadge";
+      b.textContent="🎁 Tu plan de regalo";card.appendChild(b)}
+    if(!mio&&b)b.remove();
+  });
+}
+function errorServidor18(e,box){
+  var msg=(e&&e.code==="sin-tablas")
+    ?"🎁 Los códigos de regalo están <b>por encenderse en el servidor</b> todavía. Inténtalo más tarde, socio."
+    :"📴 Sin conexión con el servidor, inténtalo con internet.";
+  if(box)box.innerHTML='<p class="honest">'+msg+"</p>";
+  toast(msg.replace(/<[^>]+>/g,""));
+}
+function normalizarCodigo18(txt){
+  var n=String(txt||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(/^ESPEJO[A-Z2-9]{8}$/.test(n))return"ESPEJO-"+n.slice(6,10)+"-"+n.slice(10,14);
+  return null;
+}
+var canjePendiente18=null;
+function bindCanje18(){
+  var btn=$("btnCanjear18");if(!btn||btn._bind18)return;btn._bind18=true;
+  btn.onclick=function(){
+    var box=$("canjeMsg18"),codigo=normalizarCodigo18($("codigoRegalo18").value);
+    if(typeof activeProfile==="undefined"||!activeProfile){
+      box.innerHTML='<p class="honest">👤 Entra primero con tu perfil para guardar tu regalo en él.</p>';return}
+    if(!codigo){
+      box.innerHTML='<p class="honest">⚠️ Ese código no tiene la forma de los nuestros. Debe verse así: <b>ESPEJO-XXXX-XXXX</b>. Revísalo y vuélvelo a escribir.</p>';return}
+    var r=planRegalo18();
+    if(r&&r.vigente&&canjePendiente18!==codigo){
+      canjePendiente18=codigo;
+      box.innerHTML='<p class="honest">🎁 Ojo: ya tienes el <b>Plan '+PLANES18[r.plan]+' de regalo</b> '+
+        (r.hasta?"hasta el "+esc(fechaTxt18(r.hasta)):"sin vencimiento")+
+        ". Si este código es del <b>mismo plan</b>, tu tiempo se <b>extiende</b>. Si es de <b>otro plan</b>, lo <b>reemplaza</b>. ¿Canjeamos de todos modos?</p>"+
+        '<div class="row"><button type="button" class="btn gold" id="btnCanjeSi18">🎁 Sí, canjear</button>'+
+        '<button type="button" class="btn ghost" id="btnCanjeNo18">Mejor no</button></div>';
+      $("btnCanjeSi18").onclick=function(){canjear18(codigo)};
+      $("btnCanjeNo18").onclick=function(){canjePendiente18=null;
+        box.innerHTML='<p class="honest">👍 No se canjeó nada. Tu plan de regalo sigue como estaba.</p>'};
+      return;
+    }
+    canjear18(codigo);
+  };
+}
+async function canjear18(codigo){
+  var box=$("canjeMsg18"),btn=$("btnCanjear18");
+  canjePendiente18=null;
+  if(btn)btn.disabled=true;
+  box.innerHTML='<p class="small">🎁 Revisando tu código en el servidor…</p>';
+  try{
+    var r=await rpc("espejo_canjear_codigo",{p_codigo:codigo});
+    if(!r||r.ok!==true){
+      var errores={
+        invalido:"⚠️ Ese código no existe o está mal escrito. Revísalo letra por letra y vuélvelo a intentar.",
+        apagado:"⚠️ Ese código está apagado por el dueño y ya no se puede canjear. Pregúntale a Héctor si te manda otro 🎁",
+        agotado:"⚠️ Ese código ya se usó todas sus veces y no le quedan canjes. Pregúntale a Héctor si te manda otro 🎁",
+        vencido:"⚠️ Ese código ya venció su fecha límite para canjearse. Pregúntale a Héctor si te manda otro 🎁"};
+      box.innerHTML='<p class="honest">'+(errores[r&&r.error]||errores.invalido)+"</p>";
+      return;
+    }
+    var antes=planRegalo18(),dur=r.duracion_dias==null?null:Number(r.duracion_dias);
+    var hasta=null;
+    if(dur!=null){
+      var base=Date.now();
+      if(antes&&antes.vigente&&antes.plan===r.plan&&antes.hasta)
+        base=Math.max(base,new Date(antes.hasta).getTime());
+      hasta=new Date(base+dur*86400000).toISOString();
+    }
+    var previo=(typeof data!=="undefined"&&data.planRegalo)||{};
+    data.planRegalo={plan:r.plan,desde:previo.desde||new Date().toISOString(),
+      hasta:hasta,canjeado:new Date().toISOString()};
+    if(typeof saveData==="function")saveData();
+    var inp=$("codigoRegalo18");if(inp)inp.value="";
+    renderRegalo18();
+    box.innerHTML='<p class="honest">🎉 <b>¡Listo! Plan '+esc(PLANES18[r.plan]||r.plan)+
+      " de regalo activado</b> "+(hasta?"hasta el <b>"+esc(fechaTxt18(hasta))+"</b>":"<b>sin vencimiento</b>")+
+      ", gratis en este perfil. ¡A viajar en el tiempo! 🪞💛</p>";
+    toast("🎁 ¡Plan "+(PLANES18[r.plan]||r.plan)+" de regalo activado!");
+  }catch(e){errorServidor18(e,box)}
+  finally{if(btn)btn.disabled=false}
+}
+/* ---------- dueño: generar, listar, apagar ---------- */
+function mensajeRegalo18(codigo,plan,duracion,venceEn){
+  return "🎁 ¡Hola! Te regalo el plan "+PLANES18[plan]+" de «La Ciudad en el Espejo del Tiempo» por "+
+    durTxt18(duracion)+", gratis.\n"+
+    "Abre la app, ve a Cuenta → Planes → «🎁 Tengo un código de regalo» y escribe este código:\n"+
+    codigo+"\n"+
+    (venceEn?"Canjéalo antes del "+fechaTxt18(venceEn)+".\n":"")+
+    "App: "+APP15+"\n© 2026 Héctor Valencia";
+}
+function bindCodigos18(){
+  var form=$("formCodigo18");if(!form)return;
+  form.onsubmit=async function(ev){
+    ev.preventDefault();
+    var box=$("codigoNuevo18");
+    if(sesion.modo!=="servidor"){
+      box.innerHTML='<p class="honest">📴 Para generar códigos necesitas entrar con tu PIN <b>del servidor</b> y tener internet: así el código sirve en cualquier celular y nadie lo puede inventar. Tu panel local sigue trabajando para precios y anuncio.</p>';
+      return;
+    }
+    var plan=$("codPlan18").value,durVal=$("codDuracion18").value;
+    var dur=durVal===""?null:Number(durVal);
+    var usos=Math.max(1,Math.min(100,Math.round(Number($("codUsos18").value)||1)));
+    var nota=$("codNota18").value.trim().slice(0,80);
+    box.innerHTML='<p class="small">🎁 Generando tu código en el servidor…</p>';
+    try{
+      var r=await rpc("espejo_generar_codigo",{p_pin:sesion.pin,p_plan:plan,
+        p_duracion_dias:dur,p_usos:usos,p_nota:nota});
+      if(!r||r.ok!==true){
+        box.innerHTML='<p class="honest">'+(r&&r.error==="pin"
+          ?"⚠️ Tu PIN del servidor ya no coincide. Sal del panel y entra otra vez 👑"
+          :"⚠️ Revisa el plan, la duración y los usos (1 a 100) y vuélvelo a intentar.")+"</p>";
+        return;
+      }
+      var msg=mensajeRegalo18(r.codigo,r.plan,r.duracion_dias,r.vence_en);
+      box.innerHTML='<p class="honest">🎉 <b>Código creado:</b> plan '+esc(PLANES18[r.plan]||r.plan)+
+        " por "+esc(durTxt18(r.duracion_dias))+" · "+Number(r.usos_total)+" uso(s)"+
+        (nota?" · para: "+esc(nota):"")+
+        (r.vence_en?" · canjear antes del "+esc(fechaTxt18(r.vence_en)):"")+
+        ". Se muestra <b>una sola vez</b>: cópialo o mándalo ahorita por WhatsApp.</p>"+
+        '<div class="codigoGrande">'+esc(r.codigo)+"</div>"+
+        '<div class="row"><button type="button" class="btn" id="btnCopiarCodigo18">📋 Copiar código</button>'+
+        '<a class="btn gold" id="btnWhatsCodigo18" target="_blank" rel="noopener" href="https://wa.me/?text='+
+        encodeURIComponent(msg)+'">💬 Mandar por WhatsApp</a></div>';
+      $("btnCopiarCodigo18").onclick=function(){copiar(r.codigo,"📋 Código copiado. Pégalo donde quieras 🎁")};
+      toast("🎁 Código de regalo creado, dueño");
+      listarCodigos18();
+    }catch(e){errorServidor18(e,box)}
+  };
+  var btn=$("btnListarCodigos18");
+  if(btn)btn.onclick=listarCodigos18;
+}
+async function listarCodigos18(){
+  var box=$("listaCodigos18");if(!box)return;
+  if(sesion.modo!=="servidor"){
+    box.innerHTML='<p class="honest">📴 Tus códigos viven en el servidor: entra con tu PIN del servidor y con internet para verlos y apagarlos.</p>';
+    return;
+  }
+  box.innerHTML='<p class="small">🎁 Cargando tus códigos…</p>';
+  try{
+    var r=await rpc("espejo_listar_codigos",{p_pin:sesion.pin});
+    if(!r||r.ok!==true){
+      box.innerHTML='<p class="honest">⚠️ Tu PIN del servidor ya no coincide. Sal del panel y entra otra vez 👑</p>';
+      return;
+    }
+    var lista=Array.isArray(r.codigos)?r.codigos:[];
+    if(!lista.length){
+      box.innerHTML='<p class="small">Todavía no has generado códigos. Genera el primero aquí arriba 🎁</p>';
+      return;
+    }
+    box.innerHTML=lista.map(function(c){
+      var vencido=c.vence_en&&new Date(c.vence_en).getTime()<=Date.now();
+      var agotado=Number(c.usos_usados)>=Number(c.usos_total);
+      var estado=!c.activo?"🔕 Apagado":vencido?"⌛ Vencido para canjear":agotado?"✅ Agotado":"🟢 Activo";
+      return '<div class="rankRow"><div class="who">🎁 Plan '+esc(PLANES18[c.plan]||c.plan)+
+        " por "+esc(durTxt18(c.duracion_dias))+
+        '<br><span class="small">'+estado+" · usos "+Number(c.usos_usados)+"/"+Number(c.usos_total)+
+        (c.nota?" · para: "+esc(c.nota):"")+
+        "<br>creado el "+esc(fechaTxt18(c.creado))+
+        (c.vence_en?" · canjear antes del "+esc(fechaTxt18(c.vence_en)):" · sin fecha límite para canjear")+
+        '</span></div>'+
+        '<button type="button" class="btn '+(c.activo?"coral":"gold")+' smallBtn" data-cod18="'+esc(c.id)+
+        '" data-activo18="'+(c.activo?"1":"0")+'">'+(c.activo?"Apagar":"Reactivar")+"</button></div>";
+    }).join("");
+    box.querySelectorAll("[data-cod18]").forEach(function(b){
+      b.onclick=async function(){
+        var activar=b.getAttribute("data-activo18")!=="1";
+        b.disabled=true;
+        try{
+          var r2=await rpc("espejo_apagar_codigo",{p_pin:sesion.pin,
+            p_id:b.getAttribute("data-cod18"),p_activo:activar});
+          if(r2&&r2.ok===true){toast(activar?"🎁 Código reactivado":"🔕 Código apagado");listarCodigos18()}
+          else{toast("⚠️ No se pudo: revisa tu PIN del servidor 👑");b.disabled=false}
+        }catch(e){errorServidor18(e,null);b.disabled=false}
+      };
+    });
+  }catch(e){errorServidor18(e,box)}
+}
+
 /* ---------- arranque v1.5 ---------- */
 aplicarCfg();renderDueno();renderMejoras();renderMiEsquina();
+bindCanje18();renderRegalo18();
+document.querySelectorAll('[data-go="cuenta"]').forEach(function(b){b.addEventListener("click",function(){setTimeout(renderRegalo18,60)})});
+try{new MutationObserver(function(){renderRegalo18()}).observe($("profileInfo"),{childList:true})}catch(e){}
 renderHistorias();renderRanking15();mejorarComparador();
 cargarConfigServidor();
+window.__v18={planRegalo:planRegalo18,renderRegalo:renderRegalo18};
 window.__v15={cfg:function(){return CFG},sesion:function(){return{activa:sesion.activa,modo:sesion.modo}},
   servidor:function(){return serverState}};
 })();

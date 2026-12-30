@@ -1,6 +1,18 @@
-# La Ciudad en el Espejo del Tiempo · v1.7 «intro oficial Héctor Valencia»
+# La Ciudad en el Espejo del Tiempo · v1.8 «códigos de regalo 🎁»
 
-La v1.7 abre con el intro oficial de Héctor Valencia v22.4 (`hv-intro.js`): un solo ovni, música «Brisa del Golfo», sin saludo, final suave, orientación automática, sonido al primer toque y botón Saltar. © 2026 Héctor Valencia.
+La v1.8 trae **códigos de regalo 🎁**: en su panel 👑 Héctor genera pases
+gratis (plan Vecino/Familia/Negocio, 30 días/6 meses/1 año/sin vencimiento,
+1–100 usos, nota para quién) con formato `ESPEJO-XXXX-XXXX`, copiar y
+mandar por WhatsApp, lista con usos/estado y apagar/reactivar. La familia
+canjea en Cuenta → Planes → «🎁 Tengo un código de regalo» y el plan queda
+gratis en su perfil local por la duración del regalo (mismo plan extiende;
+otro plan reemplaza solo tras confirmar). Servidor:
+`servidor/schema-espejo-codigos.sql` (tabla `espejo_codigos`, solo hash
+SHA-256 del código, canje atómico, RPCs con PIN de dueño; pegar una vez en
+Supabase). Sin conexión o con los códigos por encender, la app lo dice
+derecho y no inventa validación local.
+
+La v1.7 abrió con el intro oficial de Héctor Valencia v22.4 (`hv-intro.js`): un solo ovni, música «Brisa del Golfo», sin saludo, final suave, orientación automática, sonido al primer toque y botón Saltar. © 2026 Héctor Valencia.
 
 Invento original de **Héctor Valencia** · © 2026 Héctor Valencia · Todos los derechos reservados.
 
@@ -87,10 +99,10 @@ aproximadas; terceros solo públicos/con permiso y crédito (INEGI, Sentinel-2 E
 ## Publicación
 
 - App web / iPhone: https://elthorvalencia-collab.github.io/la-ciudad-en-el-espejo-del-tiempo-app/
-- APK Android v1.7: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.5/la-ciudad-en-el-espejo-del-tiempo.apk
-  (versionCode 5, firmado con la misma llave fija de esta app, guardada fuera
+- APK Android v1.8: https://github.com/elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app/releases/download/v1.8/la-ciudad-en-el-espejo-del-tiempo.apk
+  (versionCode 10, firmado con la misma llave fija de esta app, guardada fuera
   del repo; trae las 20 zonas adentro y funciona sin internet).
 - Repo: `elthorvalencia-collab/la-ciudad-en-el-espejo-del-tiempo-app`
-  (GitHub Pages desde `main` vía Actions, release `v1.7`).
+  (GitHub Pages desde `main` vía Actions, release `v1.8`).
 - Google: registrado a nombre de Héctor Valencia y encendido.
   Facebook: sigue «en registro».
